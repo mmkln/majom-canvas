@@ -32,10 +32,7 @@ function getVersionSourceLabel(
   }
 }
 
-function formatVersionTimestamp(
-  value: string,
-  runtime: AppRuntime
-): string {
+function formatVersionTimestamp(value: string, runtime: AppRuntime): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
   return runtime.i18n.formatDate(date, {
@@ -94,7 +91,7 @@ export function openCanvasVersionHistoryModal(
   const renderLoading = (): void => {
     content.innerHTML = '';
     const loading = document.createElement('p');
-    loading.className = 'text-sm text-slate-500';
+    loading.className = 'text-sm text-muted-foreground';
     loading.textContent = i18n.t('canvasHistory.loading');
     content.appendChild(loading);
   };
@@ -103,7 +100,7 @@ export function openCanvasVersionHistoryModal(
     content.innerHTML = '';
     const message = document.createElement('p');
     message.className =
-      'rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700';
+      'rounded-lg border border-destructive-border bg-destructive-subtle px-3 py-2 text-sm text-destructive-emphasis';
     message.textContent = i18n.t('canvasHistory.loadFailed');
     const reloadButton = createTextButton({
       text: i18n.t('canvasHistory.reload'),
@@ -120,7 +117,7 @@ export function openCanvasVersionHistoryModal(
   const renderEmpty = (): void => {
     content.innerHTML = '';
     const message = document.createElement('p');
-    message.className = 'text-sm text-slate-500';
+    message.className = 'text-sm text-muted-foreground';
     message.textContent = i18n.t('canvasHistory.empty');
     content.appendChild(message);
   };
@@ -138,7 +135,7 @@ export function openCanvasVersionHistoryModal(
     versions.forEach((version) => {
       const item = document.createElement('div');
       item.className =
-        'flex items-start gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3';
+        'flex items-start gap-3 rounded-xl border border-border bg-card px-3 py-3';
 
       const meta = document.createElement('div');
       meta.className = 'min-w-0 flex-1';
@@ -147,18 +144,21 @@ export function openCanvasVersionHistoryModal(
       topRow.className = 'flex flex-wrap items-center gap-x-2 gap-y-1';
 
       const timestamp = document.createElement('span');
-      timestamp.className = 'text-sm font-medium text-slate-900';
-      timestamp.textContent = formatVersionTimestamp(version.created_at, runtime);
+      timestamp.className = 'text-sm font-medium text-foreground';
+      timestamp.textContent = formatVersionTimestamp(
+        version.created_at,
+        runtime
+      );
 
       const source = document.createElement('span');
       source.className =
-        'inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600';
+        'inline-flex items-center rounded-full bg-surface-muted px-2 py-0.5 text-xs font-medium text-secondary-foreground';
       source.textContent = getVersionSourceLabel(version.source, runtime);
 
       topRow.append(timestamp, source);
 
       const summary = document.createElement('p');
-      summary.className = 'mt-1 text-sm text-slate-600';
+      summary.className = 'mt-1 text-sm text-secondary-foreground';
       summary.textContent = i18n.t('canvasHistory.summary', {
         nodes: String(version.summary.nodeCount ?? 0),
         relations: String(version.summary.relationCount ?? 0),
@@ -218,7 +218,7 @@ export function openCanvasVersionHistoryModal(
       restoringVersionId = null;
       const message = document.createElement('p');
       message.className =
-        'rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700';
+        'rounded-lg border border-destructive-border bg-destructive-subtle px-3 py-2 text-sm text-destructive-emphasis';
       message.textContent = i18n.t('canvasHistory.restoreFailed');
       if (!loadError) {
         renderVersions();

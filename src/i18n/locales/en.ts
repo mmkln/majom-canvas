@@ -700,6 +700,13 @@ export const en = {
   'profileSettings.language.appLanguage': 'App language',
   'profileSettings.language.saved': 'Language updated.',
   'profileSettings.language.saveError': 'Could not save language changes.',
+  'profileSettings.theme.title': 'Theme',
+  'profileSettings.theme.description':
+    'Choose how Majom appears on this device.',
+  'profileSettings.theme.label': 'Interface theme',
+  'profileSettings.theme.system': 'System',
+  'profileSettings.theme.light': 'Light',
+  'profileSettings.theme.dark': 'Dark',
   'profileSettings.appearance.title': 'Workspace appearance',
   'profileSettings.appearance.description':
     'Pick the wallpaper used as the workspace background.',

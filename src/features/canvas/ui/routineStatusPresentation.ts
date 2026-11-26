@@ -18,8 +18,8 @@ export const ROUTINE_STATUS_ICON_TONE_CLASS: Record<
   Status.Active | Status.Archived,
   string
 > = {
-  [Status.Active]: 'text-blue-600',
-  [Status.Archived]: 'text-slate-500',
+  [Status.Active]: 'text-info-emphasis',
+  [Status.Archived]: 'text-muted-foreground',
 };
 
 export function getRoutineStatusLabel(

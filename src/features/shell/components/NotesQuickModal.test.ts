@@ -403,7 +403,7 @@ describe('NotesQuickModal focus retention', () => {
     expect(updatedLabel?.textContent).toContain('Updated');
     expect(sidebarTitleIcon).not.toBeNull();
     expect(editorContentHost?.className).toContain('flex');
-    expect(editorPinButton?.className).toContain('!text-violet-700');
+    expect(editorPinButton?.className).toContain('!text-primary-emphasis');
 
     modal.destroy();
   });
@@ -423,12 +423,12 @@ describe('NotesQuickModal focus retention', () => {
     const selectedRowTitle = selectedRowButton?.querySelector('p');
 
     expect(selectedRowButton).not.toBeUndefined();
-    expect(selectedRowButton?.className).toContain('bg-violet-50');
+    expect(selectedRowButton?.className).toContain('bg-primary-subtle');
     expect(selectedRowButton?.className).toContain('w-full');
     expect(selectedRowButton?.className).not.toContain('rounded-2xl');
-    expect(selectedRowButton?.className).toContain('text-slate-700');
-    expect(selectedRowButton?.className).not.toContain('text-violet-700');
-    expect(selectedRowTitle?.className).toContain('text-slate-900');
+    expect(selectedRowButton?.className).toContain('text-secondary-foreground');
+    expect(selectedRowButton?.className).not.toContain('text-primary-emphasis');
+    expect(selectedRowTitle?.className).toContain('text-foreground');
 
     modal.destroy();
   });
@@ -566,7 +566,10 @@ describe('NotesQuickModal focus retention', () => {
 
   it('syncs pin for an unselected note when clicking the sidebar pin button', async () => {
     const deferredPin = createDeferred<Note>();
-    const selectedNote = makeNote({ id: 'note-selected', title: 'Selected note' });
+    const selectedNote = makeNote({
+      id: 'note-selected',
+      title: 'Selected note',
+    });
     const sidebarNote = makeNote({ id: 'note-sidebar', title: 'Sidebar note' });
     const { service, pinNote } = createService({
       activeNotes: [selectedNote, sidebarNote],
@@ -659,7 +662,10 @@ describe('NotesQuickModal focus retention', () => {
 
   it('syncs archive for an unselected note when archive is triggered outside the editor session', async () => {
     const deferredArchive = createDeferred<Note>();
-    const selectedNote = makeNote({ id: 'note-selected', title: 'Selected note' });
+    const selectedNote = makeNote({
+      id: 'note-selected',
+      title: 'Selected note',
+    });
     const sidebarNote = makeNote({ id: 'note-sidebar', title: 'Sidebar note' });
     const { service, archiveNote } = createService({
       activeNotes: [selectedNote, sidebarNote],
@@ -789,11 +795,13 @@ describe('NotesQuickModal focus retention', () => {
   });
 
   it('syncs delete for an unselected server-backed note', async () => {
-    const confirmSpy = vi.spyOn(
-      confirmDeleteNoteModalModule,
-      'confirmDeleteNoteModal'
-    ).mockResolvedValue(true);
-    const selectedNote = makeNote({ id: 'note-selected', title: 'Selected note' });
+    const confirmSpy = vi
+      .spyOn(confirmDeleteNoteModalModule, 'confirmDeleteNoteModal')
+      .mockResolvedValue(true);
+    const selectedNote = makeNote({
+      id: 'note-selected',
+      title: 'Selected note',
+    });
     const sidebarNote = makeNote({ id: 'note-sidebar', title: 'Sidebar note' });
     const { service, deleteNote } = createService({
       activeNotes: [selectedNote, sidebarNote],

@@ -118,8 +118,8 @@ export class CanvasMenu {
         if (!open) {
           this.guideOptionsSubmenu?.close();
         }
-        this.menuButton.classList.toggle('bg-indigo-50', open);
-        this.menuButton.classList.toggle('text-indigo-700', open);
+        this.menuButton.classList.toggle('bg-primary-subtle', open);
+        this.menuButton.classList.toggle('text-primary-emphasis', open);
       },
     });
   }
@@ -298,7 +298,7 @@ export class CanvasMenu {
       size: 14,
       strokeWidth: 1.9,
     });
-    chevron.classList.add('shrink-0', 'text-slate-400');
+    chevron.classList.add('shrink-0', 'text-muted-foreground');
     chevron.setAttribute('aria-hidden', 'true');
     trailing.appendChild(chevron);
     return trailing;

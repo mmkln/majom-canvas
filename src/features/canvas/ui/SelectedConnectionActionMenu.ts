@@ -17,10 +17,7 @@ import { isConnection } from '../core/utils/typeGuards.ts';
 import { getViewBounds, isRectVisible } from '../core/utils/viewBounds.ts';
 import { createIcon, type IconName } from './icons.ts';
 import { positionFixedElement } from './overlayPosition.ts';
-import {
-  createIconButton,
-  createSurface,
-} from './primitives/index.ts';
+import { createIconButton, createSurface } from './primitives/index.ts';
 
 type Rect = {
   x: number;
@@ -38,20 +35,22 @@ type ConnectionRelationPresentation = {
 type ActionButtonVariant = 'default' | 'danger';
 
 const ACTION_BUTTON_VARIANT_CLASS: Record<ActionButtonVariant, string> = {
-  default: '!text-slate-500 hover:!bg-slate-100 hover:!text-slate-700',
-  danger: '!text-rose-500 hover:!bg-rose-50 hover:!text-rose-600',
+  default:
+    '!text-muted-foreground hover:!bg-surface-muted hover:!text-secondary-foreground',
+  danger:
+    '!text-destructive-emphasis hover:!bg-destructive-subtle hover:!text-destructive-emphasis',
 };
 
 const RELATION_TRIGGER_PALETTE_CLASSES = [
-  '!bg-blue-50',
-  '!text-blue-700',
-  'hover:!bg-blue-100',
-  '!bg-rose-50',
-  '!text-rose-700',
-  'hover:!bg-rose-100',
-  '!bg-violet-50',
-  '!text-violet-700',
-  'hover:!bg-violet-100',
+  '!bg-info-subtle',
+  '!text-info-emphasis',
+  'hover:!bg-info-subtle',
+  '!bg-destructive-subtle',
+  '!text-destructive-emphasis',
+  'hover:!bg-destructive-subtle',
+  '!bg-primary-subtle',
+  '!text-primary-emphasis',
+  'hover:!bg-primary-subtle',
 ];
 
 function isConnectable(element: ICanvasElement): element is IConnectable {
@@ -160,7 +159,8 @@ export class SelectedConnectionActionMenu {
     this.container.dataset.selectedConnectionMenu = 'true';
 
     this.actionDivider = document.createElement('div');
-    this.actionDivider.className = 'mx-1 h-4 w-px shrink-0 bg-slate-200/70';
+    this.actionDivider.className =
+      'mx-1 h-4 w-px shrink-0 bg-surface-active/70';
 
     this.deleteEverywhereButton = this.createActionButton({
       dataAttribute: 'data-selected-connection-delete-fully',
@@ -182,7 +182,9 @@ export class SelectedConnectionActionMenu {
     this.relationTypeSelect = new DropdownSelectBase({
       size: 'sm',
       value: null,
-      placeholder: this.runtime.i18n.t('selectionMenu.changeConnectionRelation'),
+      placeholder: this.runtime.i18n.t(
+        'selectionMenu.changeConnectionRelation'
+      ),
       portalTarget: document.body,
       hideChevron: true,
       getKey: (item) => item,
@@ -386,12 +388,12 @@ export class SelectedConnectionActionMenu {
     variant: ActionButtonVariant
   ): void {
     button.classList.remove(
-      '!text-slate-500',
-      'hover:!bg-slate-100',
-      'hover:!text-slate-700',
-      '!text-rose-500',
-      'hover:!bg-rose-50',
-      'hover:!text-rose-600'
+      '!text-muted-foreground',
+      'hover:!bg-surface-muted',
+      'hover:!text-secondary-foreground',
+      '!text-destructive-emphasis',
+      'hover:!bg-destructive-subtle',
+      'hover:!text-destructive-emphasis'
     );
     ACTION_BUTTON_VARIANT_CLASS[variant]
       .split(' ')
@@ -429,12 +431,10 @@ export class SelectedConnectionActionMenu {
       .split(' ')
       .filter(Boolean)
       .forEach((token) => trigger.classList.add(token));
-    trigger
-      .querySelectorAll<HTMLDivElement>('div')
-      .forEach((element) => {
-        element.classList.remove('font-medium', 'text-slate-800');
-        element.classList.add('!font-normal', '!text-slate-600');
-      });
+    trigger.querySelectorAll<HTMLDivElement>('div').forEach((element) => {
+      element.classList.remove('font-medium', 'text-foreground');
+      element.classList.add('!font-normal', '!text-secondary-foreground');
+    });
   }
 
   private getRelationPresentation(
@@ -447,7 +447,8 @@ export class SelectedConnectionActionMenu {
           label: this.runtime.i18n.t(
             'planningDetails.goal.relatedGoals.relation.leadsTo'
           ),
-          chipClassName: '!bg-blue-50 !text-blue-700 hover:!bg-blue-100',
+          chipClassName:
+            '!bg-info-subtle !text-info-emphasis hover:!bg-info-subtle',
         };
       case ConnectionRelationType.Blocks:
         return {
@@ -455,7 +456,8 @@ export class SelectedConnectionActionMenu {
           label: this.runtime.i18n.t(
             'planningDetails.goal.relatedGoals.relation.blocks'
           ),
-          chipClassName: '!bg-rose-50 !text-rose-700 hover:!bg-rose-100',
+          chipClassName:
+            '!bg-destructive-subtle !text-destructive-emphasis hover:!bg-destructive-subtle',
         };
       case ConnectionRelationType.RelatesTo:
       default:
@@ -465,7 +467,7 @@ export class SelectedConnectionActionMenu {
             'planningDetails.goal.relatedGoals.relation.relatesTo'
           ),
           chipClassName:
-            '!bg-violet-50 !text-violet-700 hover:!bg-violet-100',
+            '!bg-primary-subtle !text-primary-emphasis hover:!bg-primary-subtle',
         };
     }
   }
@@ -481,7 +483,9 @@ export class SelectedConnectionActionMenu {
     icon.classList.add('shrink-0');
     presentation.chipClassName
       .split(' ')
-      .filter((token) => !token.startsWith('hover:') && !token.startsWith('!bg-'))
+      .filter(
+        (token) => !token.startsWith('hover:') && !token.startsWith('!bg-')
+      )
       .forEach((token) => icon.classList.add(token));
     icon.setAttribute('aria-hidden', 'true');
     return icon;

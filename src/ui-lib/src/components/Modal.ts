@@ -45,12 +45,15 @@ export function createModalShell(
   const overlay = document.createElement('div');
   overlay.setAttribute('data-component', 'ModalOverlay');
   const previousActiveElement =
-    document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
   const closeOnBackdrop = options?.closeOnBackdrop ?? true;
   const closeOnEscape = options?.closeOnEscape ?? true;
   const intent = options?.intent ?? 'info';
   const explicitPresentation =
-    options?.presentation ?? (options?.mobileFullscreen ? 'fullscreen' : undefined);
+    options?.presentation ??
+    (options?.mobileFullscreen ? 'fullscreen' : undefined);
   const overlayController = new OverlayController({
     intent,
     source: 'createModalShell',
@@ -81,13 +84,13 @@ export function createModalShell(
 
   const headerEl = document.createElement('h2');
   headerEl.className =
-    'text-base font-semibold leading-6 tracking-tight text-slate-900';
+    'text-base font-semibold leading-6 tracking-tight text-foreground';
   headerEl.textContent = title;
   headerWrap.appendChild(headerEl);
 
   if (options?.subtitle) {
     const subtitleEl = document.createElement('p');
-    subtitleEl.className = 'mt-1 text-sm leading-5 text-slate-500';
+    subtitleEl.className = 'mt-1 text-sm leading-5 text-muted-foreground';
     subtitleEl.textContent = options.subtitle;
     const subtitleId = `modal-subtitle-${Math.random().toString(36).slice(2, 11)}`;
     subtitleEl.id = subtitleId;
@@ -99,7 +102,7 @@ export function createModalShell(
     const closeButton = document.createElement('button');
     closeButton.type = 'button';
     closeButton.className =
-      'absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-200 md:right-4 md:top-4 md:h-9 md:w-9';
+      'absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-muted hover:text-secondary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:right-4 md:top-4 md:h-9 md:w-9';
     closeButton.setAttribute('aria-label', 'Close dialog');
     closeButton.innerHTML =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l8 8M14 6l-8 8"/></svg>';
@@ -123,7 +126,7 @@ export function createModalShell(
   if (presentation === 'bottom-sheet') {
     const grabber = document.createElement('div');
     grabber.className =
-      'mx-auto mb-3 h-1.5 w-10 shrink-0 rounded-full bg-slate-300/90 md:hidden';
+      'mx-auto mb-3 h-1.5 w-10 shrink-0 rounded-full bg-surface-active/90 md:hidden';
     grabber.setAttribute('aria-hidden', 'true');
     container.appendChild(grabber);
   }

@@ -627,7 +627,7 @@ export class NotesQuickModal {
       tone: 'text',
       size: 'sm',
       className:
-        '!h-9 !px-2.5 whitespace-nowrap !text-slate-600 hover:!bg-slate-100 hover:!text-slate-800',
+        '!h-9 !px-2.5 whitespace-nowrap !text-secondary-foreground hover:!bg-surface-muted hover:!text-foreground',
       title: label,
       ariaLabel: label,
       onClick: () => {
@@ -661,7 +661,7 @@ export class NotesQuickModal {
     if (this.mobilePresentation) {
       const mobilePane = document.createElement('section');
       mobilePane.className =
-        'flex h-full min-h-0 flex-col overflow-hidden bg-white';
+        'flex h-full min-h-0 flex-col overflow-hidden bg-card';
       this.body.appendChild(mobilePane);
       this.mobilePane = mobilePane;
       this.mobileViewComponent = new NotesMobileFullscreenView({
@@ -842,7 +842,7 @@ export class NotesQuickModal {
 
     if (this.loading && !this.hasAnyNotes) {
       const loading = document.createElement('p');
-      loading.className = 'px-4 py-8 text-sm text-slate-500';
+      loading.className = 'px-4 py-8 text-sm text-muted-foreground';
       loading.textContent = this.i18n.t('notes.loading');
       content.appendChild(loading);
       this.sidebarPane.appendChild(content);
@@ -851,7 +851,7 @@ export class NotesQuickModal {
 
     if (this.errorKey && !this.hasAnyNotes) {
       const error = document.createElement('p');
-      error.className = 'px-4 py-8 text-sm text-rose-600';
+      error.className = 'px-4 py-8 text-sm text-destructive-emphasis';
       error.textContent = this.i18n.t(this.errorKey);
       content.appendChild(error);
       this.sidebarPane.appendChild(content);
@@ -860,7 +860,7 @@ export class NotesQuickModal {
 
     if (!this.hasAnyNotes) {
       const empty = document.createElement('div');
-      empty.className = 'px-4 py-10 text-sm leading-6 text-slate-500';
+      empty.className = 'px-4 py-10 text-sm leading-6 text-muted-foreground';
       empty.textContent = this.i18n.t('notes.empty');
       content.appendChild(empty);
       this.sidebarPane.appendChild(content);
@@ -898,7 +898,7 @@ export class NotesQuickModal {
     if (title) {
       const heading = document.createElement('p');
       heading.className =
-        'px-4 pb-2 pt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400';
+        'px-4 pb-2 pt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground';
       heading.textContent = title;
       section.appendChild(heading);
     }
@@ -906,7 +906,7 @@ export class NotesQuickModal {
     if (notes.length === 0) {
       if (emptyText) {
         const empty = document.createElement('p');
-        empty.className = 'px-4 text-sm leading-6 text-slate-400';
+        empty.className = 'px-4 text-sm leading-6 text-muted-foreground';
         empty.textContent = emptyText;
         section.appendChild(empty);
       }
@@ -927,8 +927,8 @@ export class NotesQuickModal {
     button.type = 'button';
     const selected = note.id === this.selectedNoteId;
     button.className = selected
-      ? 'flex w-full flex-col gap-1.5 bg-violet-50 px-4 py-3.5 pr-12 text-left text-slate-700 transition hover:bg-violet-100'
-      : 'flex w-full flex-col gap-1.5 px-4 py-3.5 pr-12 text-left text-slate-700 transition hover:bg-slate-50';
+      ? 'flex w-full flex-col gap-1.5 bg-primary-subtle px-4 py-3.5 pr-12 text-left text-secondary-foreground transition hover:bg-primary-subtle'
+      : 'flex w-full flex-col gap-1.5 px-4 py-3.5 pr-12 text-left text-secondary-foreground transition hover:bg-surface-hover';
     button.addEventListener('click', () => {
       void this.selectNote(note.id);
     });
@@ -940,7 +940,7 @@ export class NotesQuickModal {
     titleWrap.className = 'min-w-0 flex-1';
 
     const title = document.createElement('p');
-    title.className = 'truncate text-sm font-semibold text-slate-900';
+    title.className = 'truncate text-sm font-semibold text-foreground';
     title.textContent = note.title.trim() || this.i18n.t('notes.untitled');
     titleWrap.appendChild(title);
     top.appendChild(titleWrap);
@@ -950,7 +950,7 @@ export class NotesQuickModal {
     let snippetEl: HTMLParagraphElement | null = null;
     if (snippet) {
       const body = document.createElement('p');
-      body.className = 'line-clamp-2 text-sm leading-5 text-slate-500';
+      body.className = 'line-clamp-2 text-sm leading-5 text-muted-foreground';
       body.textContent = snippet;
       button.appendChild(body);
       snippetEl = body;
@@ -959,8 +959,8 @@ export class NotesQuickModal {
     const pinButton = document.createElement('button');
     pinButton.type = 'button';
     pinButton.className = note.is_pinned
-      ? 'absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-xl text-violet-700 transition hover:bg-violet-100 hover:text-violet-800'
-      : 'absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-xl text-slate-400 opacity-0 pointer-events-none transition hover:bg-slate-100 hover:text-slate-700 group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto';
+      ? 'absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-xl text-primary-emphasis transition hover:bg-primary-subtle hover:text-primary-emphasis'
+      : 'absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-xl text-muted-foreground opacity-0 pointer-events-none transition hover:bg-surface-muted hover:text-secondary-foreground group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto';
     pinButton.title = note.is_pinned
       ? this.i18n.t('notes.unpin')
       : this.i18n.t('notes.pin');
@@ -1087,8 +1087,8 @@ export class NotesQuickModal {
     this.sidebarRowsByNoteId.forEach((row, noteId) => {
       const selected = noteId === this.selectedNoteId;
       row.selectButton.className = selected
-        ? 'flex w-full flex-col gap-1.5 bg-violet-50 px-4 py-3.5 pr-12 text-left text-slate-700 transition hover:bg-violet-100'
-        : 'flex w-full flex-col gap-1.5 px-4 py-3.5 pr-12 text-left text-slate-700 transition hover:bg-slate-50';
+        ? 'flex w-full flex-col gap-1.5 bg-primary-subtle px-4 py-3.5 pr-12 text-left text-secondary-foreground transition hover:bg-primary-subtle'
+        : 'flex w-full flex-col gap-1.5 px-4 py-3.5 pr-12 text-left text-secondary-foreground transition hover:bg-surface-hover';
     });
   }
 
@@ -1108,7 +1108,7 @@ export class NotesQuickModal {
         : note.body.trim();
 
     row.titleEl.textContent = titleText;
-    row.titleEl.className = 'truncate text-sm font-semibold text-slate-900';
+    row.titleEl.className = 'truncate text-sm font-semibold text-foreground';
 
     const snippet = bodyText
       ? notesSnippetEngine.createSnippet(bodyText, {
@@ -1120,7 +1120,7 @@ export class NotesQuickModal {
     if (snippet) {
       if (!row.snippetEl) {
         const body = document.createElement('p');
-        body.className = 'line-clamp-2 text-sm leading-5 text-slate-500';
+        body.className = 'line-clamp-2 text-sm leading-5 text-muted-foreground';
         row.selectButton.appendChild(body);
         row.snippetEl = body;
       }
@@ -1139,8 +1139,8 @@ export class NotesQuickModal {
       note.is_pinned ? this.i18n.t('notes.unpin') : this.i18n.t('notes.pin')
     );
     row.pinButton.className = note.is_pinned
-      ? 'absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-xl text-violet-700 transition hover:bg-violet-100 hover:text-violet-800'
-      : 'absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-xl text-slate-400 opacity-0 pointer-events-none transition hover:bg-slate-100 hover:text-slate-700 group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto';
+      ? 'absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-xl text-primary-emphasis transition hover:bg-primary-subtle hover:text-primary-emphasis'
+      : 'absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-xl text-muted-foreground opacity-0 pointer-events-none transition hover:bg-surface-muted hover:text-secondary-foreground group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto';
     row.pinButton.replaceChildren(
       createIcon(note.is_pinned ? 'bookmark-solid' : 'bookmark', {
         size: 14,
@@ -1185,19 +1185,19 @@ export class NotesQuickModal {
 
       const iconWrap = document.createElement('div');
       iconWrap.className =
-        'inline-flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-slate-100 text-slate-500';
+        'inline-flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-surface-muted text-muted-foreground';
       iconWrap.appendChild(
         createIcon('document', { size: 20, strokeWidth: 1.8 })
       );
       empty.appendChild(iconWrap);
 
       const title = document.createElement('p');
-      title.className = 'text-sm font-semibold text-slate-900';
+      title.className = 'text-sm font-semibold text-foreground';
       title.textContent = this.i18n.t('notes.noSelectionTitle');
       empty.appendChild(title);
 
       const body = document.createElement('p');
-      body.className = 'max-w-md text-sm leading-6 text-slate-500';
+      body.className = 'max-w-md text-sm leading-6 text-muted-foreground';
       body.textContent = this.i18n.t('notes.noSelectionBody');
       empty.appendChild(body);
 
@@ -1208,7 +1208,7 @@ export class NotesQuickModal {
     const session = this.ensureEditorSession(note);
     const updated = document.createElement('span');
     updated.className =
-      'block truncate text-xs font-medium uppercase tracking-[0.16em] text-slate-400';
+      'block truncate text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground';
     updated.textContent = session.serverSnapshot
       ? this.formatUpdatedAt(session.serverSnapshot)
       : '';
@@ -1220,7 +1220,8 @@ export class NotesQuickModal {
     titleInput.value = session.draftTitle;
     titleInput.placeholder = this.i18n.t('notes.titlePlaceholder');
     titleInput.className =
-      'w-full border-none bg-transparent px-0 text-[1.35rem] font-semibold tracking-tight text-slate-900 outline-none placeholder:text-slate-300';
+      'w-full border-none bg-transparent px-0 text-[1.35rem] font-semibold tracking-tight text-foreground outline-none placeholder:text-muted-foreground';
+    titleInput.style.color = 'var(--text-primary)';
     titleInput.addEventListener('input', () => {
       session.draftTitle = titleInput.value;
       session.saveState = 'queued';
@@ -1245,9 +1246,9 @@ export class NotesQuickModal {
       },
     });
     pinButton.classList.add(
-      '!text-violet-700',
-      'hover:!bg-violet-100',
-      'hover:!text-violet-800'
+      '!text-primary-emphasis',
+      'hover:!bg-primary-subtle',
+      'hover:!text-primary-emphasis'
     );
     this.editorActionsHost?.append(
       pinButton,
@@ -1317,7 +1318,7 @@ export class NotesQuickModal {
     if (options?.buttonClassName) {
       menuButton.classList.add(...options.buttonClassName.split(' '));
     } else {
-      menuButton.classList.add('text-slate-600');
+      menuButton.classList.add('text-secondary-foreground');
     }
     menuButton.setAttribute('aria-haspopup', 'menu');
     menuButton.setAttribute('aria-expanded', 'false');
@@ -1338,8 +1339,8 @@ export class NotesQuickModal {
       panel: menuPanel,
       onOpenChange: (open) => {
         menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-        menuButton.classList.toggle('bg-slate-100', open);
-        menuButton.classList.toggle('text-slate-900', open);
+        menuButton.classList.toggle('bg-surface-muted', open);
+        menuButton.classList.toggle('text-foreground', open);
       },
     });
     trackedMenu.menu = menuController;
@@ -1404,7 +1405,7 @@ export class NotesQuickModal {
 
   private createActionsMenu(note: Note): HTMLElement {
     return this.createActionMenu(note, 'editor', {
-      buttonClassName: 'text-slate-600',
+      buttonClassName: 'text-secondary-foreground',
     });
   }
 
@@ -1938,7 +1939,9 @@ export class NotesQuickModal {
     const nextPinned = updated.is_pinned;
     void this.runServerBackedNoteMutation(note.id, {
       request: () =>
-        nextPinned ? this.service.pinNote(note.id) : this.service.unpinNote(note.id),
+        nextPinned
+          ? this.service.pinNote(note.id)
+          : this.service.unpinNote(note.id),
       rollback: () => {
         this.applyLocalPinToggle(note.id);
       },

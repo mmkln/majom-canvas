@@ -20,7 +20,8 @@ export type ConfirmUnsavedTaskChangesLabels = {
 
 const DEFAULT_LABELS: ConfirmUnsavedTaskChangesLabels = {
   title: 'Discard unsaved changes?',
-  message: 'You have unsaved changes. If you close now, your edits will be lost.',
+  message:
+    'You have unsaved changes. If you close now, your edits will be lost.',
   keepEditing: 'Keep editing',
   discard: 'Discard',
   saveChanges: 'Save changes',
@@ -48,7 +49,7 @@ export function confirmUnsavedTaskChangesModal(
     });
 
     const message = document.createElement('p');
-    message.className = 'text-sm leading-relaxed text-slate-600';
+    message.className = 'text-sm leading-relaxed text-secondary-foreground';
     message.id = `task-unsaved-message-${Math.random().toString(36).slice(2, 9)}`;
     message.textContent = copy.message;
     container.setAttribute('aria-describedby', message.id);

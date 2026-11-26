@@ -32,7 +32,10 @@ describe('GoalDetailsModal', () => {
         title: 'Improve refunds',
       } as any)
     );
-    vi.spyOn(GoalRelationsApiService.prototype, 'listRelations').mockReturnValue(
+    vi.spyOn(
+      GoalRelationsApiService.prototype,
+      'listRelations'
+    ).mockReturnValue(
       of([
         {
           id: 'goal-rel-1',
@@ -64,11 +67,21 @@ describe('GoalDetailsModal', () => {
           created_at: '2026-04-05T00:00:00Z',
           scale: 2,
           tasks: [],
-          subgoals: { items: [], total_count: 0, completed_count: 0, is_draft: false },
+          subgoals: {
+            items: [],
+            total_count: 0,
+            completed_count: 0,
+            is_draft: false,
+          },
           priority: 'high',
           status: 'in_progress',
           strategies: [],
-          milestones: { items: [], total_count: 0, completed_count: 0, is_draft: false },
+          milestones: {
+            items: [],
+            total_count: 0,
+            completed_count: 0,
+            is_draft: false,
+          },
           tags: [],
         },
         {
@@ -79,11 +92,21 @@ describe('GoalDetailsModal', () => {
           created_at: '2026-04-05T00:00:00Z',
           scale: 2,
           tasks: [],
-          subgoals: { items: [], total_count: 0, completed_count: 0, is_draft: false },
+          subgoals: {
+            items: [],
+            total_count: 0,
+            completed_count: 0,
+            is_draft: false,
+          },
           priority: 'medium',
           status: 'completed',
           strategies: [],
-          milestones: { items: [], total_count: 0, completed_count: 0, is_draft: false },
+          milestones: {
+            items: [],
+            total_count: 0,
+            completed_count: 0,
+            is_draft: false,
+          },
           tags: [],
         },
       ] as any)
@@ -183,7 +206,9 @@ describe('GoalDetailsModal', () => {
       '[data-goal-stories-panel="true"]'
     );
     const storyList = document.querySelector('[data-goal-story-list="true"]');
-    const storyRows = document.querySelectorAll('[data-goal-story-item="true"]');
+    const storyRows = document.querySelectorAll(
+      '[data-goal-story-item="true"]'
+    );
     const statusBadges = document.querySelectorAll('[data-goal-story-status]');
     const actionTriggers = document.querySelectorAll(
       '[data-goal-story-actions-trigger]'
@@ -215,9 +240,10 @@ describe('GoalDetailsModal', () => {
     const relationSelectors = document.querySelectorAll<HTMLButtonElement>(
       '[data-goal-related-goal-relation-selector]'
     );
-    const relatedGoalActionButtons = document.querySelectorAll<HTMLButtonElement>(
-      '[data-goal-related-goal-actions-trigger]'
-    );
+    const relatedGoalActionButtons =
+      document.querySelectorAll<HTMLButtonElement>(
+        '[data-goal-related-goal-actions-trigger]'
+      );
     const relatedGoalOpenButtons = document.querySelectorAll<HTMLButtonElement>(
       '[data-goal-related-goal-open-details]'
     );
@@ -301,9 +327,11 @@ describe('GoalDetailsModal', () => {
     (storyRows[0] as HTMLDivElement).click();
     await flushAsync();
 
-    expect((storyRows[0] as HTMLDivElement).className).toContain('ring-blue-200');
+    expect((storyRows[0] as HTMLDivElement).className).toContain('ring-ring');
 
-    const taskList = document.querySelector('[data-goal-story-task-list="true"]');
+    const taskList = document.querySelector(
+      '[data-goal-story-task-list="true"]'
+    );
     const taskStatusBadges = document.querySelectorAll(
       '[data-goal-story-task-status]'
     );
@@ -375,11 +403,21 @@ describe('GoalDetailsModal', () => {
           created_at: '2026-04-05T00:00:00Z',
           scale: 2,
           tasks: [],
-          subgoals: { items: [], total_count: 0, completed_count: 0, is_draft: false },
+          subgoals: {
+            items: [],
+            total_count: 0,
+            completed_count: 0,
+            is_draft: false,
+          },
           priority: 'high',
           status: 'in_progress',
           strategies: [],
-          milestones: { items: [], total_count: 0, completed_count: 0, is_draft: false },
+          milestones: {
+            items: [],
+            total_count: 0,
+            completed_count: 0,
+            is_draft: false,
+          },
           tags: [],
         },
       ] as any)
@@ -394,7 +432,10 @@ describe('GoalDetailsModal', () => {
         stories: [],
       })
     );
-    vi.spyOn(GoalRelationsApiService.prototype, 'listRelations').mockReturnValue(
+    vi.spyOn(
+      GoalRelationsApiService.prototype,
+      'listRelations'
+    ).mockReturnValue(
       of([
         {
           id: 'goal-rel-1',
@@ -461,11 +502,21 @@ describe('GoalDetailsModal', () => {
           created_at: '2026-04-05T00:00:00Z',
           scale: 2,
           tasks: [],
-          subgoals: { items: [], total_count: 0, completed_count: 0, is_draft: false },
+          subgoals: {
+            items: [],
+            total_count: 0,
+            completed_count: 0,
+            is_draft: false,
+          },
           priority: 'high',
           status: 'in_progress',
           strategies: [],
-          milestones: { items: [], total_count: 0, completed_count: 0, is_draft: false },
+          milestones: {
+            items: [],
+            total_count: 0,
+            completed_count: 0,
+            is_draft: false,
+          },
           tags: [],
         },
       ] as any)
@@ -480,7 +531,10 @@ describe('GoalDetailsModal', () => {
         stories: [],
       })
     );
-    vi.spyOn(GoalRelationsApiService.prototype, 'listRelations').mockReturnValue(
+    vi.spyOn(
+      GoalRelationsApiService.prototype,
+      'listRelations'
+    ).mockReturnValue(
       of([
         {
           id: 'goal-rel-1',
@@ -521,7 +575,9 @@ describe('GoalDetailsModal', () => {
     relationSelector?.click();
 
     const followsOption = Array.from(
-      document.querySelectorAll<HTMLButtonElement>('[data-component="HudDropdownItem"]')
+      document.querySelectorAll<HTMLButtonElement>(
+        '[data-component="HudDropdownItem"]'
+      )
     ).find((item) => item.textContent?.includes('Follows'));
 
     expect(followsOption).not.toBeUndefined();

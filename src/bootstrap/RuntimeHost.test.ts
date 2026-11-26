@@ -13,6 +13,7 @@ vi.mock('../config/env/index.ts', () => ({
   BOARDS_DEV_ENABLED: false,
   CANVAS_PERF_LOG: false,
   FOCUS_BOARD_DEV_ENABLED: true,
+  FLOWS_ENABLED: true,
   GROK_API_KEY: '',
   IS_DEVELOPMENT_MODE: true,
   KANBAN_DEV_ENABLED: true,
@@ -209,21 +210,6 @@ describe('RuntimeHost time clustering island layout', () => {
     document.body.innerHTML = '';
   });
 
-  it('syncs document theme from AppRuntime snapshots and unsubscribes on dispose', () => {
-    const runtime = createAppRuntime({ initialTheme: 'dark' });
-    const host = createRuntimeHost(runtime);
-
-    expect(document.documentElement.dataset.theme).toBe('dark');
-
-    runtime.setTheme('light');
-    expect(document.documentElement.dataset.theme).toBe('light');
-
-    host.dispose();
-
-    runtime.setTheme('dark');
-    expect(document.documentElement.dataset.theme).toBe('light');
-  });
-
   it('mounts one global toast provider for workspace notifications', () => {
     const host = createRuntimeHost();
 
@@ -253,7 +239,9 @@ describe('RuntimeHost time clustering island layout', () => {
     expect(host.workspaceRoot.style.right).toBe('0px');
     expect(host.workspaceRoot.style.borderRadius).toBe('28px');
     expect(host.islandBackdropRoot.style.display).toBe('block');
-    expect(host.islandBackdropRoot.style.background).toBe('rgb(244, 248, 252)');
+    expect(host.islandBackdropRoot.style.background).toBe(
+      'var(--workspace-island-backdrop)'
+    );
     expect(host.timeClusteringIslandRoot.style.display).toBe('block');
     expect(host.timeClusteringIslandRoot.style.left).toBe('0px');
     expect(host.timeClusteringIslandRoot.style.width).toBe('360px');
@@ -295,7 +283,9 @@ describe('RuntimeHost time clustering island layout', () => {
     expect(host.workspaceRoot.style.backgroundImage).toBe(
       'url("https://example.test/wallpaper.webp")'
     );
-    expect(host.workspaceRoot.style.backgroundColor).toBe('rgb(244, 247, 251)');
+    expect(host.workspaceRoot.style.backgroundColor).toBe(
+      'var(--surface-canvas)'
+    );
 
     host.dispose();
   });
@@ -311,7 +301,9 @@ describe('RuntimeHost time clustering island layout', () => {
     expect(host.workspaceRoot.style.backgroundImage).toBe(
       'url("https://example.test/wallpaper.webp")'
     );
-    expect(host.workspaceRoot.style.backgroundColor).toBe('rgb(244, 247, 251)');
+    expect(host.workspaceRoot.style.backgroundColor).toBe(
+      'var(--surface-canvas)'
+    );
     expect(host.workspaceRoot.dataset.workspaceWallpaperHeaderTone).toBe(
       'on-dark'
     );
@@ -325,7 +317,11 @@ describe('RuntimeHost time clustering island layout', () => {
   });
 
   it('uses light-background header tokens for boards without a wallpaper image', () => {
-    const host = getRuntimeHostInternals(createRuntimeHost());
+    const host = getRuntimeHostInternals(
+      createRuntimeHost(
+        createAppRuntime({ initialThemePreference: 'light' })
+      )
+    );
     host.hostVisible = true;
     host.activeView = 'boards';
     host.currentWallpaperUrl = '';

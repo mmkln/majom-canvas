@@ -44,7 +44,8 @@ export const es: AppTranslations = {
   'canvasHistory.source.autosave': 'Autoguardado',
   'canvasHistory.source.restore': 'Restauración',
   'canvasHistory.source.system': 'Sistema',
-  'canvas.titleTooLong': 'El título del canvas no puede superar 100 caracteres.',
+  'canvas.titleTooLong':
+    'El título del canvas no puede superar 100 caracteres.',
   'canvas.updateTitleFailed': 'No se pudo actualizar el título del canvas.',
   'canvasControls.goToFocus': 'Ir al foco',
   'canvasControls.hideMiniMap': 'Ocultar minimapa',
@@ -100,8 +101,7 @@ export const es: AppTranslations = {
     'Suelta el objetivo donde quieras colocarlo.',
   'existingPicker.compactHint.story':
     'Suelta la historia donde quieras colocarla.',
-  'existingPicker.compactHint.task':
-    'Suelta la tarea donde quieras colocarla.',
+  'existingPicker.compactHint.task': 'Suelta la tarea donde quieras colocarla.',
   'existingPicker.compactTitle': 'Colocando en el canvas',
   'existingPicker.dialogTitle.goal': 'Añadir objetivo existente',
   'existingPicker.dialogTitle.story': 'Añadir historia existente',
@@ -155,7 +155,8 @@ export const es: AppTranslations = {
     'Añadir todos los objetivos faltantes ({count})',
   'relatedItems.addAllMissingStories':
     'Añadir todas las historias faltantes ({count})',
-  'relatedItems.addAllMissingTasks': 'Añadir todas las tareas faltantes ({count})',
+  'relatedItems.addAllMissingTasks':
+    'Añadir todas las tareas faltantes ({count})',
   'relatedItems.close': 'Cerrar',
   'relatedItems.empty.noItemsFound': 'No se encontraron elementos',
   'relatedItems.empty.noRelatedItems': 'No hay elementos relacionados',
@@ -284,7 +285,8 @@ export const es: AppTranslations = {
   'planningDetails.goal.addRelation.option.relatesToHint':
     'Estos objetivos están relacionados sin una secuencia estricta.',
   'planningDetails.goal.addRelation.preview': 'Vista previa',
-  'planningDetails.goal.addRelation.previewText.blockedBy': 'está bloqueado por',
+  'planningDetails.goal.addRelation.previewText.blockedBy':
+    'está bloqueado por',
   'planningDetails.goal.addRelation.previewText.blocks': 'bloquea',
   'planningDetails.goal.addRelation.previewText.follows': 'sigue a',
   'planningDetails.goal.addRelation.previewText.leadsTo': 'conduce a',
@@ -321,8 +323,7 @@ export const es: AppTranslations = {
   'planningDetails.goal.relatedGoals.relation.relatesTo': 'Se relaciona con',
   'planningDetails.goal.relatedGoals.statusTitle':
     'Estado del objetivo: {status}',
-  'planningDetails.goal.relatedGoals.title':
-    'Objetivos relacionados ({count})',
+  'planningDetails.goal.relatedGoals.title': 'Objetivos relacionados ({count})',
   'planningDetails.goal.relatedGoals.notOnCanvas':
     'Este objetivo no está en este canvas',
   'planningDetails.goal.relatedGoals.updateFailed':
@@ -337,35 +338,30 @@ export const es: AppTranslations = {
   'planningDetails.goal.scale.smallTitle':
     'Alcance pequeño. Rápido de entregar con dependencias mínimas.',
   'planningDetails.goal.stories.actions': 'Acciones de la historia',
-  'planningDetails.goal.stories.actionsFor':
-    'Acciones de la historia {title}',
+  'planningDetails.goal.stories.actionsFor': 'Acciones de la historia {title}',
   'planningDetails.goal.stories.create': 'Crear historia',
   'planningDetails.goal.stories.edit': 'Editar historia',
   'planningDetails.goal.stories.empty': 'No hay historias en este objetivo.',
   'planningDetails.goal.stories.hide': 'Ocultar historias',
   'planningDetails.goal.stories.loadFailed':
     'No se pudieron cargar las historias del objetivo.',
-  'planningDetails.goal.stories.loading':
-    'Cargando historias del objetivo...',
+  'planningDetails.goal.stories.loading': 'Cargando historias del objetivo...',
   'planningDetails.goal.stories.new': 'Nueva historia',
   'planningDetails.goal.stories.notOnCanvas':
     'Esta historia no está en este canvas',
   'planningDetails.goal.stories.selectOnCanvas': 'Seleccionar en el canvas',
-  'planningDetails.goal.stories.statusTitle':
-    'Estado de la historia: {status}',
+  'planningDetails.goal.stories.statusTitle': 'Estado de la historia: {status}',
   'planningDetails.goal.stories.title': 'Historias',
-  'planningDetails.goal.stories.toggle':
-    'Alternar jerarquía de historias',
+  'planningDetails.goal.stories.toggle': 'Alternar jerarquía de historias',
   'planningDetails.goal.tags.createFailed': 'No se pudo crear la etiqueta.',
-  'planningDetails.goal.tags.loadFailed': 'No se pudieron cargar las etiquetas.',
+  'planningDetails.goal.tags.loadFailed':
+    'No se pudieron cargar las etiquetas.',
   'planningDetails.goal.tasks.empty': 'No hay tareas en esta historia.',
   'planningDetails.goal.tasks.hide': 'Ocultar tareas',
   'planningDetails.goal.tasks.loadFailed':
     'No se pudieron cargar las tareas de la historia.',
-  'planningDetails.goal.tasks.loading':
-    'Cargando tareas de la historia...',
-  'planningDetails.goal.tasks.notOnCanvas':
-    'Esta tarea no está en este canvas',
+  'planningDetails.goal.tasks.loading': 'Cargando tareas de la historia...',
+  'planningDetails.goal.tasks.notOnCanvas': 'Esta tarea no está en este canvas',
   'planningDetails.goal.tasks.statusTitle': 'Estado de la tarea: {status}',
   'planningDetails.goal.tasks.title': 'Tareas',
   'planningDetails.hierarchy.hide': 'Ocultar jerarquía',
@@ -446,8 +442,7 @@ export const es: AppTranslations = {
   'profileSettings.security.saved': 'Contraseña actualizada.',
   'profileSettings.security.updatedDescription':
     'La contraseña de esta cuenta se actualizó.',
-  'profileSettings.security.saveError':
-    'No se pudo actualizar la contraseña.',
+  'profileSettings.security.saveError': 'No se pudo actualizar la contraseña.',
   'profileSettings.security.oldPasswordRequired':
     'La contraseña actual es obligatoria.',
   'profileSettings.security.newPasswordRequired':
@@ -458,8 +453,7 @@ export const es: AppTranslations = {
     'La nueva contraseña debe tener al menos 8 caracteres.',
   'profileSettings.security.passwordHint': 'Usa al menos 8 caracteres.',
   'profileSettings.security.passwordMatch': 'Las contraseñas coinciden.',
-  'profileSettings.security.passwordMismatch':
-    'Las contraseñas no coinciden.',
+  'profileSettings.security.passwordMismatch': 'Las contraseñas no coinciden.',
   'profileSettings.language.title': 'Idioma y región',
   'profileSettings.language.description':
     'Elige el idioma que se usa en toda la interfaz.',
@@ -467,6 +461,13 @@ export const es: AppTranslations = {
   'profileSettings.language.saved': 'Idioma actualizado.',
   'profileSettings.language.saveError':
     'No se pudieron guardar los cambios de idioma.',
+  'profileSettings.theme.title': 'Tema',
+  'profileSettings.theme.description':
+    'Elige cómo aparece Majom en este dispositivo.',
+  'profileSettings.theme.label': 'Tema de la interfaz',
+  'profileSettings.theme.system': 'Sistema',
+  'profileSettings.theme.light': 'Claro',
+  'profileSettings.theme.dark': 'Oscuro',
   'profileSettings.appearance.title': 'Apariencia del workspace',
   'profileSettings.appearance.description':
     'Elige el fondo que se usará como fondo del workspace.',
@@ -484,8 +485,7 @@ export const es: AppTranslations = {
   'profileSettings.appearance.pickerSubtitle':
     'Explora los fondos disponibles y previsualiza el seleccionado antes de aplicarlo al workspace.',
   'profileSettings.appearance.searchPlaceholder': 'Buscar fondos',
-  'profileSettings.appearance.searchResults':
-    'Mostrando {visible} de {total}',
+  'profileSettings.appearance.searchResults': 'Mostrando {visible} de {total}',
   'profileSettings.appearance.searchEmpty':
     'Ningún fondo coincide con la búsqueda actual.',
   'profileSettings.appearance.current': 'Actual',
@@ -506,12 +506,10 @@ export const es: AppTranslations = {
     'La eliminación de la cuenta ya fue solicitada el {date}.',
   'profileSettings.danger.deleteError':
     'No se pudo solicitar la eliminación de la cuenta.',
-  'profileSettings.delete.confirmTitle':
-    '¿Solicitar eliminación de la cuenta?',
+  'profileSettings.delete.confirmTitle': '¿Solicitar eliminación de la cuenta?',
   'profileSettings.delete.confirmMessage':
     '¿Seguro que quieres solicitar la eliminación de "{account}"? Esta acción afecta a toda la cuenta.',
-  'profileSettings.delete.success':
-    'Se solicitó la eliminación de la cuenta.',
+  'profileSettings.delete.success': 'Se solicitó la eliminación de la cuenta.',
   'header.aiAssistant': 'Asistente de IA',
   'header.closeRoutines': 'Cerrar rutinas',
   'header.logout': 'Cerrar sesión',
@@ -553,8 +551,7 @@ export const es: AppTranslations = {
   'habits.error.archive': 'No se pudo archivar la rutina.',
   'habits.error.create': 'No se pudo crear la rutina.',
   'habits.error.delete': 'No se pudo eliminar la rutina.',
-  'habits.error.emptyTitle':
-    'El título de la rutina no puede estar vacío.',
+  'habits.error.emptyTitle': 'El título de la rutina no puede estar vacío.',
   'habits.error.load': 'No se pudieron cargar las rutinas.',
   'habits.error.priority': 'No se pudo actualizar la prioridad de la rutina.',
   'habits.error.rename': 'No se pudo renombrar la rutina.',
@@ -631,11 +628,11 @@ export const es: AppTranslations = {
   'notes.updatedAt': 'Actualizada {date}',
   'loading.canvasFailed':
     'No se pudieron cargar los datos del canvas. Vuelve a intentarlo.',
-  'login.accessLimited': 'El acceso está limitado mientras Majom está en desarrollo temprano.',
+  'login.accessLimited':
+    'El acceso está limitado mientras Majom está en desarrollo temprano.',
   'login.backToOverview': 'Volver al resumen',
   'login.caption': 'Inicia sesión en tu espacio de trabajo de Majom.',
-  'login.errorFallback':
-    'No se pudo iniciar sesión. Inténtalo de nuevo.',
+  'login.errorFallback': 'No se pudo iniciar sesión. Inténtalo de nuevo.',
   'login.password.label': 'Contraseña',
   'login.password.placeholder': 'Contraseña',
   'login.passwordRequired': 'La contraseña es obligatoria.',

@@ -35,7 +35,8 @@ export class LearningStudioHomeView {
 
   constructor(private options: LearningStudioHomeViewOptions) {
     this.element = document.createElement('div');
-    this.element.className = 'mx-auto flex w-full max-w-[1180px] flex-col gap-5';
+    this.element.className =
+      'mx-auto flex w-full max-w-[1180px] flex-col gap-5';
     this.render();
   }
 
@@ -90,6 +91,7 @@ export class LearningStudioHomeView {
 
     const title = document.createElement('h1');
     title.className = pageTitleClass;
+    title.style.color = 'var(--text-primary)';
     title.textContent = i18n.t('learningStudio.home.title');
 
     headingRow.append(title, createManual);
@@ -109,7 +111,7 @@ export class LearningStudioHomeView {
       icon: 'magnifying-glass',
       iconSize: 15,
       iconStrokeWidth: 1.7,
-      iconClassName: 'text-slate-300',
+      iconClassName: 'text-muted-foreground',
       tone: 'muted',
       size: 'sm',
       quietUntilFocus: true,
@@ -118,7 +120,7 @@ export class LearningStudioHomeView {
       placeholder: i18n.t('learningStudio.home.searchPlaceholder'),
       ariaLabel: i18n.t('learningStudio.home.searchLabel'),
       className: 'min-w-[188px] md:max-w-[300px]',
-      inputClassName: 'placeholder:text-slate-300',
+      inputClassName: 'placeholder:text-muted-foreground',
       dataRole: 'learning-studio-home-search',
       onInput: (value) => {
         this.searchQuery = value;
@@ -171,10 +173,12 @@ export class LearningStudioHomeView {
 
     const title = document.createElement('h2');
     title.className = emptyStateTitleClass;
+    title.style.color = 'var(--text-primary)';
     title.textContent = i18n.t('learningStudio.home.emptyTitle');
 
     const body = document.createElement('p');
     body.className = emptyStateBodyClass;
+    body.style.color = 'var(--text-muted)';
     body.textContent = i18n.t('learningStudio.home.emptyBody');
 
     const cta = ActionButton({
@@ -285,14 +289,15 @@ export class LearningStudioHomeView {
 
       const courseTitle = document.createElement('h3');
       courseTitle.className =
-        'text-[15px] font-semibold tracking-tight text-slate-950';
+        'text-[15px] font-semibold tracking-tight text-foreground';
       courseTitle.textContent =
         course.title.trim().length > 0
           ? course.title
           : i18n.t('learningStudio.home.courseTitleFallback');
 
       const description = document.createElement('p');
-      description.className = 'mt-1.5 text-[13px] leading-6 text-slate-500';
+      description.className =
+        'mt-1.5 text-[13px] leading-6 text-muted-foreground';
       description.textContent =
         course.description.trim().length > 0
           ? course.description
@@ -366,12 +371,12 @@ export class LearningStudioHomeView {
   ): string {
     switch (state) {
       case 'published':
-        return 'bg-emerald-400';
+        return 'bg-success';
       case 'archived':
-        return 'bg-rose-400';
+        return 'bg-destructive';
       case 'draft':
       default:
-        return 'bg-sky-400';
+        return 'bg-info';
     }
   }
 

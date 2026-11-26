@@ -139,11 +139,11 @@ const HABIT_PRIORITY_ICON_MAP: Record<
   lowest: 'chevron-double-down',
 };
 const HABIT_PRIORITY_ICON_TONE_CLASS: Record<UiPriority, string> = {
-  highest: 'text-red-500',
-  high: 'text-red-500',
+  highest: 'text-destructive-emphasis',
+  high: 'text-destructive-emphasis',
   medium: 'text-orange-500',
-  low: 'text-sky-500',
-  lowest: 'text-sky-500',
+  low: 'text-info-emphasis',
+  lowest: 'text-info-emphasis',
 };
 
 const TASK_PICKER_ALL_STATUS_OPTION: TaskPickerStatusOption = {
@@ -1227,7 +1227,7 @@ export class FocusBoardView {
     });
 
     const subtitle = document.createElement('p');
-    subtitle.className = 'mt-1 text-sm leading-5 text-slate-500';
+    subtitle.className = 'mt-1 text-sm leading-5 text-muted-foreground';
     this.habitDayModalSubtitle = subtitle;
     header.appendChild(subtitle);
 
@@ -1267,7 +1267,7 @@ export class FocusBoardView {
     this.buildHabitPriorityGroups(state).forEach((group, groupIndex) => {
       if (groupIndex > 0) {
         const divider = document.createElement('div');
-        divider.className = 'my-2 border-t border-slate-200/80';
+        divider.className = 'my-2 border-t border-border/80';
         list.appendChild(divider);
       }
 
@@ -1280,7 +1280,7 @@ export class FocusBoardView {
 
       const label = document.createElement('p');
       label.className =
-        'text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500';
+        'text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground';
       label.textContent = getHabitPriorityLabel(group.priority);
       header.appendChild(label);
       section.appendChild(header);
@@ -1293,7 +1293,7 @@ export class FocusBoardView {
         const row = document.createElement('button');
         row.type = 'button';
         row.className =
-          'flex min-h-[56px] w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-slate-100/80 sm:basis-[calc(50%-0.125rem)] sm:flex-1';
+          'flex min-h-[56px] w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-surface-muted/80 sm:basis-[calc(50%-0.125rem)] sm:flex-1';
         row.dataset.role = 'focus-board-habit-day-row';
         row.dataset.priority = habit.priority;
 
@@ -1311,7 +1311,8 @@ export class FocusBoardView {
         badge.style.flexShrink = '0';
 
         const text = document.createElement('span');
-        text.className = 'min-w-0 text-sm font-medium leading-5 text-slate-700';
+        text.className =
+          'min-w-0 text-sm font-medium leading-5 text-secondary-foreground';
         text.textContent = habit.text;
 
         row.append(checkbox, badge, text);
@@ -1560,11 +1561,11 @@ export class FocusBoardView {
 
         const title = document.createElement('p');
         title.className =
-          'truncate text-sm font-medium leading-5 text-slate-800';
+          'truncate text-sm font-medium leading-5 text-foreground';
         title.textContent = task.text;
 
         const meta = document.createElement('p');
-        meta.className = 'mt-1 text-xs leading-4 text-slate-500';
+        meta.className = 'mt-1 text-xs leading-4 text-muted-foreground';
         if (placement.inBacklog) {
           meta.textContent = 'Уже в беклозі';
         } else if (placement.dayIndex !== null) {
@@ -1609,7 +1610,7 @@ export class FocusBoardView {
 
     if (state.taskPicker.error) {
       const error = document.createElement('p');
-      error.className = 'px-1 text-sm leading-5 text-red-500';
+      error.className = 'px-1 text-sm leading-5 text-destructive-emphasis';
       error.textContent = state.taskPicker.error;
       this.taskPickerList.appendChild(error);
     }
@@ -1693,7 +1694,7 @@ export class FocusBoardView {
     content.appendChild(field.element);
 
     const error = document.createElement('p');
-    error.className = 'text-sm leading-5 text-red-500';
+    error.className = 'text-sm leading-5 text-destructive-emphasis';
     error.textContent = state.taskComposer.error ?? '';
     error.hidden = !state.taskComposer.error;
     this.taskComposerErrorText = error;

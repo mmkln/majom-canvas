@@ -10,9 +10,7 @@ import {
 } from '../primitives/index.ts';
 import { createIcon } from '../icons.ts';
 import { MenuItemGroup } from './MenuItemGroup.ts';
-import {
-  openTopbarDropdown,
-} from './topbarDropdownLayout.ts';
+import { openTopbarDropdown } from './topbarDropdownLayout.ts';
 import { applyCanvasHudCornerPosition } from '../canvasHudLayout.ts';
 
 type CanvasGroup = { id: string; name: string };
@@ -73,7 +71,7 @@ export class CanvasBoardSelector {
 
     const titleIconWrap = document.createElement('span');
     titleIconWrap.className =
-      'inline-flex h-9 pl-1.5 items-center justify-center text-slate-400/70';
+      'inline-flex h-9 pl-1.5 items-center justify-center text-muted-foreground/70';
     const titleIcon = createIcon('map', { size: 22, strokeWidth: 1.8 });
     titleIcon.setAttribute('aria-hidden', 'true');
     titleIconWrap.appendChild(titleIcon);
@@ -114,11 +112,10 @@ export class CanvasBoardSelector {
     });
 
     this.listWrap = document.createElement('div');
-    this.listWrap.className =
-      'min-h-0 overflow-y-auto overscroll-contain';
+    this.listWrap.className = 'min-h-0 overflow-y-auto overscroll-contain';
 
     this.emptyRow = document.createElement('div');
-    this.emptyRow.className = 'px-4 py-3 text-sm text-slate-400';
+    this.emptyRow.className = 'px-4 py-3 text-sm text-muted-foreground';
     this.emptyRow.textContent = 'No boards yet';
     this.listWrap.appendChild(this.emptyRow);
 
@@ -161,8 +158,8 @@ export class CanvasBoardSelector {
       container: this.container,
       panel: this.dropdown,
       onOpenChange: (open) => {
-        this.toggleBtn.classList.toggle('bg-indigo-50', open);
-        this.toggleBtn.classList.toggle('text-indigo-700', open);
+        this.toggleBtn.classList.toggle('bg-primary-subtle', open);
+        this.toggleBtn.classList.toggle('text-primary-emphasis', open);
         if (!open) {
           this.closeItemActionsMenu();
         }
@@ -456,7 +453,9 @@ export class CanvasBoardSelector {
       secondaryLabel: canvas.isFavorite
         ? 'Remove from favourites'
         : 'Add to favourites',
-      secondaryTone: canvas.isFavorite ? 'favorite-active' : 'favorite-inactive',
+      secondaryTone: canvas.isFavorite
+        ? 'favorite-active'
+        : 'favorite-inactive',
       secondaryPressed: canvas.isFavorite,
       secondaryDisabled: isUnavailable,
       secondaryRevealOnHover: !canvas.isFavorite,
@@ -493,7 +492,7 @@ export class CanvasBoardSelector {
   private createPlusIcon(): HTMLSpanElement {
     const plusWrap = document.createElement('span');
     plusWrap.className =
-      'inline-flex items-center justify-center text-indigo-600';
+      'inline-flex items-center justify-center text-primary-emphasis';
     const plus = createIcon('plus', { size: 14, strokeWidth: 2 });
     plus.setAttribute('aria-hidden', 'true');
     plusWrap.appendChild(plus);
@@ -503,20 +502,18 @@ export class CanvasBoardSelector {
   private createCheckIcon(): HTMLSpanElement {
     const check = document.createElement('span');
     check.className =
-      'ml-auto inline-flex items-center justify-center text-indigo-700';
+      'ml-auto inline-flex items-center justify-center text-primary-emphasis';
     const icon = createIcon('check', { size: 14, strokeWidth: 1.8 });
     icon.setAttribute('aria-hidden', 'true');
     check.appendChild(icon);
     return check;
   }
 
-  private createCanvasLeadingIcon(
-    isActive: boolean,
-  ): HTMLSpanElement {
+  private createCanvasLeadingIcon(isActive: boolean): HTMLSpanElement {
     const wrap = document.createElement('span');
     const toneClass = isActive
-        ? 'text-indigo-500'
-        : 'text-slate-400/70';
+      ? 'text-primary-emphasis'
+      : 'text-muted-foreground/70';
     wrap.className = `inline-flex items-center justify-center ${toneClass}`;
     const icon = createIcon('map', { size: 18, strokeWidth: 1.8 });
     icon.setAttribute('aria-hidden', 'true');
@@ -537,7 +534,13 @@ export class CanvasBoardSelector {
     this.itemActionsMenuController.openAt({
       anchor: anchorButton,
       placement: 'right-start',
-      fallbackPlacements: ['left-start', 'right', 'left', 'bottom-end', 'top-end'],
+      fallbackPlacements: [
+        'left-start',
+        'right',
+        'left',
+        'bottom-end',
+        'top-end',
+      ],
       gap: 4,
       margin: 8,
       lockPlacementAfterOpen: true,
@@ -903,7 +906,10 @@ export class CanvasBoardSelector {
       const currentGroupName = canvas.group?.name ?? null;
       const nextGroupId = group?.id ?? null;
       const nextGroupName = group?.name ?? null;
-      if (currentGroupId === nextGroupId && currentGroupName === nextGroupName) {
+      if (
+        currentGroupId === nextGroupId &&
+        currentGroupName === nextGroupName
+      ) {
         return canvas;
       }
       changed = true;
@@ -949,7 +955,10 @@ export class CanvasBoardSelector {
         this.groupExpandedState.set(trimmedId, false);
       });
     } catch (error) {
-      console.warn('Failed to restore collapsed groups from localStorage', error);
+      console.warn(
+        'Failed to restore collapsed groups from localStorage',
+        error
+      );
     }
   }
 
@@ -985,5 +994,4 @@ export class CanvasBoardSelector {
       this.saveCollapsedGroupsToStorage();
     }
   }
-
 }

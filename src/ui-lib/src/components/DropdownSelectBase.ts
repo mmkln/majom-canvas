@@ -49,8 +49,10 @@ export class DropdownSelectBase<T> {
   private readonly controller: AnchoredMenu;
   private selected: T | null;
   private items: T[] = [];
-  private stateMessage: { message: string; tone: DropdownStateMessageTone } | null =
-    null;
+  private stateMessage: {
+    message: string;
+    tone: DropdownStateMessageTone;
+  } | null = null;
 
   constructor(private readonly options: DropdownSelectBaseOptions<T>) {
     this.selected = options.value ?? null;
@@ -173,8 +175,8 @@ export class DropdownSelectBase<T> {
 
     const label = document.createElement('div');
     label.className = this.selected
-      ? 'min-w-0 flex-1 truncate text-sm font-medium text-slate-800'
-      : 'min-w-0 flex-1 truncate text-sm text-slate-500';
+      ? 'min-w-0 flex-1 truncate text-sm font-medium text-secondary-foreground'
+      : 'min-w-0 flex-1 truncate text-sm text-muted-foreground';
     label.textContent = this.selected
       ? this.options.getLabel(this.selected)
       : this.options.placeholder;
@@ -196,7 +198,7 @@ export class DropdownSelectBase<T> {
           strokeWidth: 1.9,
         }
       );
-      chevron.className.baseVal = 'ml-auto shrink-0 text-slate-400';
+      chevron.className.baseVal = 'ml-auto shrink-0 text-muted-foreground';
       chevron.setAttribute('aria-hidden', 'true');
       chevron.classList.add('ml-auto');
       this.trigger.appendChild(chevron);
@@ -223,8 +225,7 @@ export class DropdownSelectBase<T> {
         label: this.options.getLabel(item),
         hint: this.options.getHint?.(item) ?? undefined,
         leading: this.options.renderOptionLeading?.(item) ?? null,
-        trailing:
-          this.options.renderOptionTrailing?.(item, selected) ?? null,
+        trailing: this.options.renderOptionTrailing?.(item, selected) ?? null,
         active: selected,
         onClick: (event) => {
           event.stopPropagation();
@@ -240,10 +241,7 @@ export class DropdownSelectBase<T> {
         },
       });
       row.classList.add('w-full', '!rounded-none');
-      row.setAttribute(
-        'data-dropdown-select-item',
-        this.options.getKey(item)
-      );
+      row.setAttribute('data-dropdown-select-item', this.options.getKey(item));
       this.contentElement.appendChild(row);
     });
   }

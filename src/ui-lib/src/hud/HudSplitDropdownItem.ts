@@ -45,25 +45,25 @@ export type HudSplitDropdownItemOptions = {
 
 const PRIMARY_BASE_CLASS = '!w-auto grow border-0 !rounded-none';
 const PRIMARY_TRANSPARENT_CLASS =
-  '!bg-transparent hover:!bg-indigo-50 group-hover:!bg-indigo-50 focus-visible:!bg-indigo-50 group-focus-within:!bg-indigo-50 group-hover:!text-slate-800 group-focus-within:!text-slate-800';
+  '!bg-transparent hover:!bg-primary-subtle group-hover:!bg-primary-subtle focus-visible:!bg-primary-subtle group-focus-within:!bg-primary-subtle group-hover:!text-secondary-foreground group-focus-within:!text-secondary-foreground';
 
 const SECONDARY_BASE_CLASS =
-  'inline-flex w-11 shrink-0 items-center justify-center border-l border-transparent bg-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200 focus-visible:ring-inset';
+  'inline-flex w-11 shrink-0 items-center justify-center border-l border-transparent bg-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset';
 const SECONDARY_INTERACTIVE_CLASS =
-  'group-hover:border-indigo-100 group-focus-within:border-indigo-100 group-hover:bg-indigo-50 group-focus-within:bg-indigo-50 group-hover:text-indigo-600 group-focus-within:text-indigo-600 hover:!bg-indigo-100 focus-visible:!bg-indigo-100';
+  'group-hover:border-primary-border group-focus-within:border-primary-border group-hover:bg-primary-subtle group-focus-within:bg-primary-subtle group-hover:text-primary-emphasis group-focus-within:text-primary-emphasis hover:!bg-primary-subtle-hover focus-visible:!bg-primary-subtle-hover';
 const SECONDARY_REVEAL_INTERACTION_CLASS =
   'pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto focus-visible:pointer-events-auto';
 const SECONDARY_ICON_REVEAL_CLASS =
   'opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100';
-const SECONDARY_DISABLED_CLASS = `${SECONDARY_BASE_CLASS} text-slate-300 cursor-not-allowed`;
+const SECONDARY_DISABLED_CLASS = `${SECONDARY_BASE_CLASS} text-muted-foreground cursor-not-allowed`;
 
 const SECONDARY_TONE_CLASS: Record<HudSplitSecondaryTone, string> = {
   default:
-    'text-slate-500 hover:!text-indigo-600 focus-visible:!text-indigo-700',
+    'text-muted-foreground hover:!text-primary-emphasis focus-visible:!text-primary-emphasis',
   'favorite-active':
-    '!text-amber-500 hover:!text-amber-500 focus-visible:!text-amber-500 hover:!bg-amber-100 focus-visible:!bg-amber-100',
+    '!text-warning-emphasis hover:!text-warning-emphasis focus-visible:!text-warning-emphasis hover:!bg-warning-subtle focus-visible:!bg-warning-subtle',
   'favorite-inactive':
-    'text-slate-400/55 group-hover:text-amber-500 group-focus-within:text-amber-500 hover:!text-amber-500 focus-visible:!text-amber-500',
+    'text-muted-foreground/55 group-hover:text-warning-emphasis group-focus-within:text-warning-emphasis hover:!text-warning-emphasis focus-visible:!text-warning-emphasis',
 };
 
 export function createHudSplitDropdownItem(
@@ -73,7 +73,7 @@ export function createHudSplitDropdownItem(
   row.setAttribute('data-component', 'HudSplitDropdownItem');
   const isSelected = options.variant === 'selected';
   row.className =
-    `group flex w-full items-stretch overflow-hidden transition-colors ${isSelected ? 'bg-indigo-50' : ''}`.trim();
+    `group flex w-full items-stretch overflow-hidden transition-colors ${isSelected ? 'bg-primary-subtle' : ''}`.trim();
 
   const primary = createHudDropdownItem({
     label: options.label,
@@ -86,7 +86,9 @@ export function createHudSplitDropdownItem(
     disabled: options.disabled,
     leading: options.leading ?? null,
     trailing:
-      isSelected && options.hideSelectedTrailing ? null : (options.trailing ?? null),
+      isSelected && options.hideSelectedTrailing
+        ? null
+        : (options.trailing ?? null),
     onClick: () => options.onPrimaryClick?.(),
   });
   primary.setAttribute('role', 'menuitem');

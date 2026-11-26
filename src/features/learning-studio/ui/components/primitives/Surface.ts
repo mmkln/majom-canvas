@@ -19,10 +19,10 @@ export function Surface(options: SurfaceOptions = {}): HTMLElement {
     tone === 'plain'
       ? ''
       : tone === 'muted'
-        ? 'bg-slate-50'
+        ? 'bg-surface-hover'
         : tone === 'dark'
-          ? 'bg-slate-800 text-white'
-          : 'bg-white';
+          ? 'bg-neutral-solid text-primary-foreground'
+          : 'bg-card';
 
   const radiusClass =
     radius === 'none'

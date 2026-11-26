@@ -118,27 +118,28 @@ const LABEL_PICKER_COPY_REQUIRED: Required<TagPickerFieldCopy> = {
 };
 
 const LABEL_PICKER_HEADER_CLASS =
-  'grid grid-cols-[28px_1fr_28px] items-center gap-2 border-b border-slate-200 px-3 py-2';
+  'grid grid-cols-[28px_1fr_28px] items-center gap-2 border-b border-border px-3 py-2';
 const LABEL_PICKER_ICON_BUTTON_CLASS =
-  'inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70';
+  'inline-flex h-7 w-7 items-center justify-center rounded-md text-secondary-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70';
 const LABEL_PICKER_TITLE_CLASS =
-  'm-0 text-center text-sm font-semibold leading-5 text-slate-700';
-const LABEL_PICKER_BODY_CLASS = 'max-h-[min(640px,calc(100vh-64px))] overflow-y-auto p-3';
+  'm-0 text-center text-sm font-semibold leading-5 text-secondary-foreground';
+const LABEL_PICKER_BODY_CLASS =
+  'max-h-[min(640px,calc(100vh-64px))] overflow-y-auto p-3';
 const LABEL_PICKER_LABEL_CLASS =
-  'm-0 mb-2 text-sm font-semibold leading-5 text-slate-600';
+  'm-0 mb-2 text-sm font-semibold leading-5 text-secondary-foreground';
 const LABEL_PICKER_BUTTON_CLASS =
-  'inline-flex h-9 w-full items-center justify-center rounded-md bg-white px-3 text-sm font-semibold text-slate-600 shadow-[inset_0_0_0_1px_rgba(9,30,66,0.16)] transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 disabled:cursor-not-allowed disabled:opacity-60';
+  'inline-flex h-9 w-full items-center justify-center rounded-md bg-card px-3 text-sm font-semibold text-secondary-foreground shadow-[inset_0_0_0_1px_rgba(9,30,66,0.16)] transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 disabled:cursor-not-allowed disabled:opacity-60';
 const LABEL_PICKER_ROW_CLASS =
   'grid grid-cols-[24px_1fr_28px] items-center gap-2 py-1.5';
 const LABEL_PICKER_CHECK_CLASS =
-  'h-[18px] w-[18px] rounded border border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500/70';
+  'h-[18px] w-[18px] rounded border border-strong-border text-info-emphasis focus:ring-2 focus:ring-ring/70';
 const LABEL_PICKER_SWATCH_CLASS =
   'flex h-8 min-w-0 items-center rounded px-3 text-left text-sm font-medium leading-5';
 const LABEL_PICKER_EDIT_BUTTON_CLASS =
-  'inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70';
+  'inline-flex h-7 w-7 items-center justify-center rounded-md text-secondary-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70';
 const LABEL_PICKER_PALETTE_CLASS = 'grid grid-cols-5 gap-2';
 const LABEL_PICKER_COLOR_TILE_CLASS =
-  'relative h-8 rounded-md shadow-[inset_0_0_0_1px_rgba(9,30,66,0.16)] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70';
+  'relative h-8 rounded-md shadow-[inset_0_0_0_1px_rgba(9,30,66,0.16)] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70';
 
 function normalizeSelectedIds(selectedIds: Iterable<number>): number[] {
   return [...new Set(selectedIds)].sort((left, right) => left - right);
@@ -166,7 +167,9 @@ function resolveTagPickerCopy(
     ...LABEL_PICKER_COPY_REQUIRED,
     ...copy,
     searchPlaceholder:
-      searchPlaceholder ?? copy?.searchPlaceholder ?? LABEL_PICKER_COPY_REQUIRED.searchPlaceholder,
+      searchPlaceholder ??
+      copy?.searchPlaceholder ??
+      LABEL_PICKER_COPY_REQUIRED.searchPlaceholder,
   };
 }
 
@@ -252,8 +255,7 @@ export class TagPickerField {
     this.copy = resolveTagPickerCopy(options.copy, options.searchPlaceholder);
 
     this.element = document.createElement('div');
-    this.element.className =
-      this.variant === 'compact' ? 'relative' : 'w-full';
+    this.element.className = this.variant === 'compact' ? 'relative' : 'w-full';
     this.element.setAttribute('data-component', 'TagPickerField');
 
     if (this.variant === 'compact') {
@@ -270,8 +272,7 @@ export class TagPickerField {
         'flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden';
 
       this.triggerMeta = document.createElement('div');
-      this.triggerMeta.className =
-        'ml-auto flex shrink-0 items-center gap-2';
+      this.triggerMeta.className = 'ml-auto flex shrink-0 items-center gap-2';
 
       this.trigger.append(this.triggerSummary, this.triggerMeta);
       this.trigger.addEventListener('click', (event) => {
@@ -302,7 +303,7 @@ export class TagPickerField {
       this.panel = createSurface({
         className:
           this.variant === 'labels'
-            ? 'w-full min-w-0 bg-white'
+            ? 'w-full min-w-0 bg-card'
             : `w-full min-w-0 ${HUD_SELECTION_PANEL_CLASS}`,
       });
     }
@@ -311,7 +312,7 @@ export class TagPickerField {
     this.selectedSection = document.createElement('div');
     this.selectedSection.dataset.role = 'goal-tag-picker-selected-section';
     this.selectedSection.className =
-      'hidden border-b border-slate-200 px-3.5 py-3';
+      'hidden border-b border-border px-3.5 py-3';
 
     this.selectedSummary = document.createElement('div');
     this.selectedSummary.dataset.role = 'goal-tag-picker-selected-summary';
@@ -324,7 +325,7 @@ export class TagPickerField {
       placeholder:
         this.variant === 'labels'
           ? this.copy.searchPlaceholder
-          : options.searchPlaceholder ?? 'Search tags...',
+          : (options.searchPlaceholder ?? 'Search tags...'),
       className: 'h-9 w-full',
       onInput: (value) => {
         this.query = value;
@@ -481,18 +482,22 @@ export class TagPickerField {
     triggerSummary.replaceChildren();
     triggerMeta.replaceChildren();
 
-    const selectedItems = sortTagsForDisplay(this.items, this.selectedIds).filter(
-      (tag) => this.selectedIds.has(tag.id)
-    );
+    const selectedItems = sortTagsForDisplay(
+      this.items,
+      this.selectedIds
+    ).filter((tag) => this.selectedIds.has(tag.id));
     if (selectedItems.length === 0) {
       const placeholder = document.createElement('span');
-      placeholder.className = 'min-w-0 flex-1 truncate text-sm text-slate-500';
+      placeholder.className =
+        'min-w-0 flex-1 truncate text-sm text-muted-foreground';
       placeholder.textContent = this.placeholder;
       triggerSummary.appendChild(placeholder);
     } else {
       selectedItems
         .slice(0, MAX_VISIBLE_TRIGGER_CHIPS)
-        .forEach((tag) => triggerSummary.appendChild(this.createRemovableChip(tag)));
+        .forEach((tag) =>
+          triggerSummary.appendChild(this.createRemovableChip(tag))
+        );
 
       const overflow = selectedItems.length - MAX_VISIBLE_TRIGGER_CHIPS;
       if (overflow > 0) {
@@ -517,11 +522,11 @@ export class TagPickerField {
     const chevron = createIcon(
       this.menuController?.isOpen() ? 'chevron-up' : 'chevron-down',
       {
-      size: 16,
-      strokeWidth: 1.9,
+        size: 16,
+        strokeWidth: 1.9,
       }
     );
-    chevron.className.baseVal = 'shrink-0 text-slate-400';
+    chevron.className.baseVal = 'shrink-0 text-muted-foreground';
     chevron.setAttribute('aria-hidden', 'true');
     triggerMeta.appendChild(chevron);
   }
@@ -577,9 +582,7 @@ export class TagPickerField {
       const isSelected = this.selectedIds.has(tag.id);
       row.className = [
         'flex items-center justify-between gap-3 px-3.5 py-3 transition-colors',
-        isSelected
-          ? 'bg-indigo-50/65'
-          : 'hover:bg-slate-50',
+        isSelected ? 'bg-primary-subtle/65' : 'hover:bg-surface-hover',
       ].join(' ');
 
       const info = document.createElement('div');
@@ -590,7 +593,8 @@ export class TagPickerField {
       dot.style.backgroundColor = tag.color;
 
       const title = document.createElement('span');
-      title.className = 'truncate text-sm font-medium text-slate-700';
+      title.className =
+        'truncate text-sm font-medium text-secondary-foreground';
       title.textContent = tag.title;
 
       info.append(dot, title);
@@ -619,9 +623,10 @@ export class TagPickerField {
       return;
     }
     this.selectedSummary.replaceChildren();
-    const selectedItems = sortTagsForDisplay(this.items, this.selectedIds).filter(
-      (tag) => this.selectedIds.has(tag.id)
-    );
+    const selectedItems = sortTagsForDisplay(
+      this.items,
+      this.selectedIds
+    ).filter((tag) => this.selectedIds.has(tag.id));
 
     if (selectedItems.length === 0) {
       this.selectedSection.classList.add('hidden');
@@ -674,7 +679,7 @@ export class TagPickerField {
     }
 
     const divider = document.createElement('hr');
-    divider.className = 'my-3 border-0 border-t border-slate-200';
+    divider.className = 'my-3 border-0 border-t border-border';
 
     const colorblindButton = document.createElement('button');
     colorblindButton.type = 'button';
@@ -690,7 +695,7 @@ export class TagPickerField {
   private renderLabelRows(): void {
     if (this.loading) {
       const loading = document.createElement('div');
-      loading.className = 'py-3 text-sm text-slate-500';
+      loading.className = 'py-3 text-sm text-muted-foreground';
       loading.textContent = 'Loading tags...';
       this.list.appendChild(loading);
       return;
@@ -698,7 +703,7 @@ export class TagPickerField {
 
     if (this.errorMessage) {
       const error = document.createElement('div');
-      error.className = 'py-3 text-sm font-medium text-red-600';
+      error.className = 'py-3 text-sm font-medium text-destructive-emphasis';
       error.textContent = this.errorMessage;
       this.list.appendChild(error);
       return;
@@ -706,14 +711,15 @@ export class TagPickerField {
 
     if (this.createErrorMessage) {
       const createError = document.createElement('div');
-      createError.className = 'py-2 text-sm font-medium text-red-600';
+      createError.className =
+        'py-2 text-sm font-medium text-destructive-emphasis';
       createError.textContent = this.createErrorMessage;
       this.list.appendChild(createError);
     }
 
     if (this.filteredItems.length === 0) {
       const empty = document.createElement('div');
-      empty.className = 'py-3 text-sm text-slate-500';
+      empty.className = 'py-3 text-sm text-muted-foreground';
       empty.textContent =
         this.items.length === 0 ? 'No tags available.' : 'No matching tags.';
       this.list.appendChild(empty);
@@ -749,7 +755,10 @@ export class TagPickerField {
       const edit = document.createElement('button');
       edit.type = 'button';
       edit.className = LABEL_PICKER_EDIT_BUTTON_CLASS;
-      edit.setAttribute('aria-label', `Edit ${tag.title || this.copy.labelsLegend}`);
+      edit.setAttribute(
+        'aria-label',
+        `Edit ${tag.title || this.copy.labelsLegend}`
+      );
       edit.setAttribute('data-testid', 'card-label-edit-button');
       edit.append(createIcon('pencil-square', { size: 18, strokeWidth: 1.9 }));
       edit.addEventListener('click', (event) => {
@@ -836,7 +845,7 @@ export class TagPickerField {
     body.className = LABEL_PICKER_BODY_CLASS;
 
     const preview = document.createElement('div');
-    preview.className = 'mb-4 rounded bg-slate-100 px-5 py-6';
+    preview.className = 'mb-4 rounded bg-surface-muted px-5 py-6';
     const previewSwatch = document.createElement('div');
     previewSwatch.className = `${LABEL_PICKER_SWATCH_CLASS} w-full`;
     previewSwatch.style.backgroundColor = draft.color;
@@ -889,20 +898,20 @@ export class TagPickerField {
 
     if (this.editErrorMessage) {
       const error = document.createElement('div');
-      error.className = 'mt-3 text-sm font-medium text-red-600';
+      error.className = 'mt-3 text-sm font-medium text-destructive-emphasis';
       error.textContent = this.editErrorMessage;
       body.append(error);
     }
 
     const divider = document.createElement('hr');
-    divider.className = 'my-4 border-0 border-t border-slate-200';
+    divider.className = 'my-4 border-0 border-t border-border';
     const actions = document.createElement('div');
     actions.className = 'flex items-center justify-between gap-3';
 
     const save = document.createElement('button');
     save.type = 'button';
     save.className =
-      'inline-flex h-9 items-center rounded-md bg-blue-600 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 disabled:cursor-wait disabled:opacity-70';
+      'inline-flex h-9 items-center rounded-md bg-info px-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-info focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 disabled:cursor-wait disabled:opacity-70';
     save.textContent = this.copy.save;
     save.disabled = this.saving || draft.title.trim().length === 0;
     save.addEventListener('click', (event) => {
@@ -916,7 +925,7 @@ export class TagPickerField {
       const deleteButton = document.createElement('button');
       deleteButton.type = 'button';
       deleteButton.className =
-        'inline-flex h-9 items-center rounded-md bg-red-600 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/70 disabled:cursor-wait disabled:opacity-70';
+        'inline-flex h-9 items-center rounded-md bg-destructive px-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-destructive-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 disabled:cursor-wait disabled:opacity-70';
       deleteButton.textContent = this.copy.delete;
       deleteButton.disabled = this.saving;
       deleteButton.addEventListener('click', (event) => {
@@ -951,7 +960,10 @@ export class TagPickerField {
       tile.style.backgroundColor = color;
       tile.setAttribute('role', 'radio');
       tile.setAttribute('aria-label', color);
-      tile.setAttribute('aria-checked', draft.color === color ? 'true' : 'false');
+      tile.setAttribute(
+        'aria-checked',
+        draft.color === color ? 'true' : 'false'
+      );
       tile.setAttribute('data-testid', `color-tile-${color.replace('#', '')}`);
       if (draft.color === color) {
         const check = createIcon('check', { size: 22, strokeWidth: 2.4 });
@@ -1066,7 +1078,7 @@ export class TagPickerField {
     row.dataset.role = 'goal-tag-picker-create';
     row.dataset.createTitle = title;
     row.className =
-      'flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition-colors hover:bg-indigo-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-200/80 disabled:cursor-wait disabled:opacity-70';
+      'flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition-colors hover:bg-primary-subtle/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/80 disabled:cursor-wait disabled:opacity-70';
     row.disabled = this.creating;
     row.addEventListener('click', (event) => {
       event.preventDefault();
@@ -1079,18 +1091,20 @@ export class TagPickerField {
 
     const accent = document.createElement('span');
     accent.className =
-      'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-sm font-semibold text-indigo-600';
+      'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary-subtle-hover text-sm font-semibold text-primary-emphasis';
     accent.textContent = '+';
 
     const copy = document.createElement('div');
     copy.className = 'min-w-0';
 
     const eyebrow = document.createElement('div');
-    eyebrow.className = 'text-[11px] font-semibold uppercase tracking-[0.08em] text-indigo-500';
+    eyebrow.className =
+      'text-[11px] font-semibold uppercase tracking-[0.08em] text-primary-emphasis';
     eyebrow.textContent = 'Create tag';
 
     const label = document.createElement('div');
-    label.className = 'truncate text-sm font-semibold text-slate-800';
+    label.className =
+      'truncate text-sm font-semibold text-secondary-foreground';
     label.textContent = `"${title}"`;
 
     copy.append(eyebrow, label);
@@ -1109,7 +1123,7 @@ export class TagPickerField {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className =
-      'inline-flex min-w-0 max-w-[140px] shrink-0 items-center gap-1.5 rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-medium leading-4 text-slate-700 transition-colors hover:bg-slate-200/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-200/80';
+      'inline-flex min-w-0 max-w-[140px] shrink-0 items-center gap-1.5 rounded-md bg-surface-muted px-2.5 py-1 text-[11px] font-medium leading-4 text-secondary-foreground transition-colors hover:bg-surface-active/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/80';
     chip.dataset.role = 'goal-tag-picker-selected-chip';
     chip.dataset.tagId = String(tag.id);
     chip.setAttribute('aria-label', `Remove ${tag.title}`);
@@ -1123,7 +1137,7 @@ export class TagPickerField {
     appendTagChipContent(chip, tag);
 
     const remove = document.createElement('span');
-    remove.className = 'shrink-0 text-slate-400';
+    remove.className = 'shrink-0 text-muted-foreground';
     remove.textContent = '×';
     chip.appendChild(remove);
 
@@ -1134,7 +1148,7 @@ export class TagPickerField {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className =
-      'inline-flex min-w-0 items-center gap-1.5 rounded-md bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-200/80';
+      'inline-flex min-w-0 items-center gap-1.5 rounded-md bg-surface-muted px-2.5 py-1.5 text-xs font-medium text-secondary-foreground transition-colors hover:bg-surface-active/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/80';
     chip.dataset.role = 'goal-tag-picker-panel-selected-chip';
     chip.dataset.tagId = String(tag.id);
     chip.setAttribute('aria-label', `Remove ${tag.title}`);
@@ -1148,7 +1162,7 @@ export class TagPickerField {
     appendTagChipContent(chip, tag);
 
     const remove = document.createElement('span');
-    remove.className = 'shrink-0 text-slate-400';
+    remove.className = 'shrink-0 text-muted-foreground';
     remove.textContent = '×';
     chip.appendChild(remove);
 
@@ -1173,7 +1187,9 @@ export class TagPickerField {
       if (!created) {
         return;
       }
-      const existingIndex = this.items.findIndex((tag) => tag.id === created.id);
+      const existingIndex = this.items.findIndex(
+        (tag) => tag.id === created.id
+      );
       if (existingIndex >= 0) {
         this.items[existingIndex] = created;
       } else {

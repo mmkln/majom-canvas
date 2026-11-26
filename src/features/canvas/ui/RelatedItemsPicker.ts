@@ -88,8 +88,10 @@ export class RelatedItemsPicker {
     this.header.className = 'mb-2 flex items-center justify-between';
 
     this.titleEl = document.createElement('span');
-    this.titleEl.textContent = this.runtime.i18n.t('relatedItems.title.default');
-    this.titleEl.className = 'text-sm font-semibold text-slate-900';
+    this.titleEl.textContent = this.runtime.i18n.t(
+      'relatedItems.title.default'
+    );
+    this.titleEl.className = 'text-sm font-semibold text-foreground';
 
     this.closeBtn = createIconButton({
       icon: 'x-mark',
@@ -163,9 +165,12 @@ export class RelatedItemsPicker {
 
   public mount(parent: HTMLElement = document.body): void {
     parent.appendChild(this.container);
-    this.disposeRuntimeSubscription = this.runtime.subscribe(() => {
-      this.refreshTranslations();
-    }, { emitCurrent: true });
+    this.disposeRuntimeSubscription = this.runtime.subscribe(
+      () => {
+        this.refreshTranslations();
+      },
+      { emitCurrent: true }
+    );
     this.subscriptions.push(
       this.scene.changes.subscribe(() => this.onSceneChange())
     );
@@ -230,7 +235,9 @@ export class RelatedItemsPicker {
     this.visible = false;
     this.container.style.display = 'none';
     this.loading = false;
-    this.titleEl.textContent = this.runtime.i18n.t('relatedItems.title.default');
+    this.titleEl.textContent = this.runtime.i18n.t(
+      'relatedItems.title.default'
+    );
     this.activeElement = null;
     this.allItems = [];
     this.filteredItems = [];
@@ -297,13 +304,17 @@ export class RelatedItemsPicker {
     const ref = this.getBackendRef(this.activeElement);
     if (!ref) {
       this.loading = false;
-      this.renderEmpty(this.runtime.i18n.t('relatedItems.empty.noRelatedItems'));
+      this.renderEmpty(
+        this.runtime.i18n.t('relatedItems.empty.noRelatedItems')
+      );
       this.updateAddAllButton();
       return;
     }
 
     if (this.activeElement instanceof StoryElement) {
-      this.titleEl.textContent = this.runtime.i18n.t('relatedItems.title.storyTasks');
+      this.titleEl.textContent = this.runtime.i18n.t(
+        'relatedItems.title.storyTasks'
+      );
       this.lookup.getStory(ref).subscribe({
         next: (story: Story) => {
           this.loading = false;
@@ -321,7 +332,9 @@ export class RelatedItemsPicker {
     }
 
     if (this.activeElement instanceof GoalElement) {
-      this.titleEl.textContent = this.runtime.i18n.t('relatedItems.title.goalRelated');
+      this.titleEl.textContent = this.runtime.i18n.t(
+        'relatedItems.title.goalRelated'
+      );
       this.lookup.getGoalRelatedItems(ref).subscribe({
         next: (related) => {
           this.loading = false;
@@ -333,7 +346,9 @@ export class RelatedItemsPicker {
         },
         error: () => {
           this.loading = false;
-          this.renderEmpty(this.runtime.i18n.t('relatedItems.error.loadRelatedItems'));
+          this.renderEmpty(
+            this.runtime.i18n.t('relatedItems.error.loadRelatedItems')
+          );
           this.updateAddAllButton();
         },
       });
@@ -482,7 +497,7 @@ export class RelatedItemsPicker {
     if (loading) {
       const row = document.createElement('div');
       row.textContent = this.runtime.i18n.t('relatedItems.loading');
-      row.className = 'px-2 py-2 text-sm text-slate-500';
+      row.className = 'px-2 py-2 text-sm text-muted-foreground';
       this.list.appendChild(row);
       return;
     }
@@ -493,13 +508,13 @@ export class RelatedItemsPicker {
     this.filteredItems.forEach((item, idx) => {
       const row = document.createElement('div');
       row.className =
-        'flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5';
+        'flex items-center justify-between gap-2 rounded-lg border border-border bg-surface-hover px-2 py-1.5';
 
       const label = document.createElement('div');
       label.className = 'flex min-w-0 flex-col gap-0.5';
       const title = document.createElement('span');
       title.textContent = item.value.title;
-      title.className = 'truncate text-[13px] font-semibold text-slate-800';
+      title.className = 'truncate text-[13px] font-semibold text-foreground';
       const meta = document.createElement('span');
       meta.textContent = item.value.description
         ? item.value.description
@@ -512,7 +527,7 @@ export class RelatedItemsPicker {
             : this.runtime.i18n.t('relatedItems.meta.goal', {
                 id: item.value.id,
               });
-      meta.className = 'truncate text-[11px] text-slate-500';
+      meta.className = 'truncate text-[11px] text-muted-foreground';
       label.appendChild(title);
       label.appendChild(meta);
 
@@ -535,7 +550,7 @@ export class RelatedItemsPicker {
     this.list.innerHTML = '';
     const row = document.createElement('div');
     row.textContent = message;
-    row.className = 'px-2 py-2 text-sm text-slate-500';
+    row.className = 'px-2 py-2 text-sm text-muted-foreground';
     this.list.appendChild(row);
   }
 
@@ -846,7 +861,9 @@ export class RelatedItemsPicker {
       tasksButton.textContent = this.runtime.i18n.t('relatedItems.tab.tasks');
     }
     if (storiesButton) {
-      storiesButton.textContent = this.runtime.i18n.t('relatedItems.tab.stories');
+      storiesButton.textContent = this.runtime.i18n.t(
+        'relatedItems.tab.stories'
+      );
     }
     if (goalsButton) {
       goalsButton.textContent = this.runtime.i18n.t('relatedItems.tab.goals');

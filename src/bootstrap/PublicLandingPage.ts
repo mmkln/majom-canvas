@@ -1,7 +1,4 @@
-import {
-  createIconButton,
-  createTextButton,
-} from '../ui-lib/src/hud/index.ts';
+import { createIconButton, createTextButton } from '../ui-lib/src/hud/index.ts';
 
 type PublicLandingPageOptions = {
   onSignIn: () => void;
@@ -170,14 +167,16 @@ export class PublicLandingPage {
     const fallback = document.createElement('main');
     fallback.id = 'majom-public-landing';
     fallback.className =
-      'fixed inset-0 z-[180] overflow-y-auto bg-white px-6 py-10 text-slate-950';
+      'fixed inset-0 z-[180] overflow-y-auto bg-card px-6 py-10 text-foreground';
 
     const heading = document.createElement('h1');
     heading.className = 'max-w-3xl text-4xl font-semibold leading-tight';
-    heading.textContent = 'Majom is a visual planning workspace for individuals';
+    heading.textContent =
+      'Majom is a visual planning workspace for individuals';
 
     const body = document.createElement('p');
-    body.className = 'mt-4 max-w-2xl text-lg leading-8 text-slate-700';
+    body.className =
+      'mt-4 max-w-2xl text-lg leading-8 text-secondary-foreground';
     body.textContent =
       'Plan goals, tasks, boards, routines, and ideas in one personal canvas before opening the private app workspace.';
 

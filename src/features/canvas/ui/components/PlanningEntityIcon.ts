@@ -18,15 +18,15 @@ const ICON_BY_KIND: Record<PlanningEntityIconKind, IconName> = {
 };
 
 const SOLID_TONE_BY_KIND: Record<PlanningEntityIconKind, string> = {
-  goal: 'bg-violet-600 text-white',
-  story: 'bg-blue-600 text-white',
-  task: 'bg-emerald-600 text-white',
+  goal: 'bg-primary text-primary-foreground',
+  story: 'bg-info text-primary-foreground',
+  task: 'bg-success text-primary-foreground',
 };
 
 const GHOST_TONE_BY_KIND: Record<PlanningEntityIconKind, string> = {
-  goal: 'bg-transparent text-violet-600',
-  story: 'bg-transparent text-blue-600',
-  task: 'bg-transparent text-emerald-600',
+  goal: 'bg-transparent text-primary-emphasis',
+  story: 'bg-transparent text-info-emphasis',
+  task: 'bg-transparent text-success-emphasis',
 };
 
 const SHELL_CLASS_BY_SIZE: Record<PlanningEntityIconSize, string> = {

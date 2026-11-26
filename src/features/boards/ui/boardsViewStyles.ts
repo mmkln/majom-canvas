@@ -319,39 +319,39 @@ export const boardsModalClassNames = {
 
 const BOARDS_VIEW_CSS = `
 :root {
-  --mb-shadow-card: 0 1px 1px rgba(9, 30, 66, 0.25), 0 0 0 1px rgba(9, 30, 66, 0.06);
-  --mb-shadow-list: 0 1px 1px rgba(9, 30, 66, 0.16), 0 0 1px rgba(9, 30, 66, 0.31);
+  --mb-shadow-card: 0 1px 1px color-mix(in srgb, var(--text-primary) 25%, transparent), 0 0 0 1px color-mix(in srgb, var(--text-primary) 6%, transparent);
+  --mb-shadow-list: 0 1px 1px color-mix(in srgb, var(--text-primary) 16%, transparent), 0 0 1px color-mix(in srgb, var(--text-primary) 31%, transparent);
 }
 
 .majom-boards {
-  --mb-text: #172b4d;
-  --mb-board-column-title-text: #44546f;
-  --mb-board-card-title-text: #292A2E;
-  --mb-muted: #44546f;
-  --mb-subtle: #626f86;
-  --mb-list: #f1f2f4;
-  --mb-card: #ffffff;
-  --mb-card-hover: #f7f8f9;
+  --mb-text: var(--text-primary);
+  --mb-board-column-title-text: var(--text-secondary);
+  --mb-board-card-title-text: var(--text-primary);
+  --mb-muted: var(--text-secondary);
+  --mb-subtle: var(--text-muted);
+  --mb-list: var(--surface-muted);
+  --mb-card: var(--surface-base);
+  --mb-card-hover: var(--surface-hover);
   --mb-blue: #0c66e4;
   --mb-blue-hover: #0055cc;
-  --mb-danger: #ae2e24;
-  --mb-danger-soft: #ffeceb;
-  --mb-on-wallpaper-text: var(--workspace-dynamic-text-color, #172b4d);
-  --mb-on-wallpaper-icon: var(--workspace-dynamic-icon-color, #172b4d);
-  --mb-on-wallpaper-bg: var(--workspace-dynamic-header-bg, rgba(255, 255, 255, 0.24));
-  --mb-on-wallpaper-button-bg: var(--workspace-dynamic-button-bg, rgba(9, 30, 66, 0.1));
-  --mb-on-wallpaper-button-bg-hover: var(--workspace-dynamic-button-bg-hover, rgba(9, 30, 66, 0.16));
-  --mb-on-wallpaper-button-bg-active: var(--workspace-dynamic-button-bg-active, rgba(9, 30, 66, 0.22));
+  --mb-danger: var(--status-danger-foreground);
+  --mb-danger-soft: var(--status-danger-subtle);
+  --mb-on-wallpaper-text: var(--workspace-dynamic-text-color, var(--text-primary));
+  --mb-on-wallpaper-icon: var(--workspace-dynamic-icon-color, var(--text-primary));
+  --mb-on-wallpaper-bg: var(--workspace-dynamic-header-bg, color-mix(in srgb, var(--surface-base) 24%, transparent));
+  --mb-on-wallpaper-button-bg: var(--workspace-dynamic-button-bg, color-mix(in srgb, var(--text-primary) 10%, transparent));
+  --mb-on-wallpaper-button-bg-hover: var(--workspace-dynamic-button-bg-hover, color-mix(in srgb, var(--text-primary) 16%, transparent));
+  --mb-on-wallpaper-button-bg-active: var(--workspace-dynamic-button-bg-active, color-mix(in srgb, var(--text-primary) 22%, transparent));
   --mb-header-text: var(--mb-on-wallpaper-text);
   --mb-header-icon: var(--mb-on-wallpaper-icon);
   --mb-header-bg: var(--mb-on-wallpaper-bg);
   --mb-header-button-bg: var(--mb-on-wallpaper-button-bg);
   --mb-header-button-bg-hover: var(--mb-on-wallpaper-button-bg-hover);
   --mb-header-button-bg-active: var(--mb-on-wallpaper-button-bg-active);
-  --mb-button-hover: rgba(9, 30, 66, 0.14);
-  --mb-button-active: rgba(9, 30, 66, 0.2);
-  --mb-list-button-hover: rgba(9, 30, 66, 0.08);
-  --mb-list-button-active: rgba(9, 30, 66, 0.14);
+  --mb-button-hover: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  --mb-button-active: color-mix(in srgb, var(--text-primary) 20%, transparent);
+  --mb-list-button-hover: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  --mb-list-button-active: color-mix(in srgb, var(--text-primary) 14%, transparent);
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -527,11 +527,11 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-board-picker {
-  --mb-board-picker-bg: #f7f8f9;
-  --mb-board-picker-card-bg: #ffffff;
-  --mb-board-picker-card-bg-hover: #ffffff;
-  --mb-board-picker-create-card-bg: #f1f2f4;
-  --mb-board-picker-create-card-bg-hover: #e6e8ec;
+  --mb-board-picker-bg: var(--surface-hover);
+  --mb-board-picker-card-bg: var(--surface-base);
+  --mb-board-picker-card-bg-hover: var(--surface-base);
+  --mb-board-picker-create-card-bg: var(--surface-muted);
+  --mb-board-picker-create-card-bg-hover: var(--surface-active);
   --mb-board-picker-inline-padding: 16px;
   width: min(560px, calc(100vw - 24px));
   max-height: min(640px, calc(100vh - 24px));
@@ -540,8 +540,8 @@ const BOARDS_VIEW_CSS = `
   background: var(--mb-board-picker-bg);
   color: var(--mb-text);
   box-shadow:
-    0 16px 40px rgba(9, 30, 66, 0.2),
-    0 0 0 1px rgba(9, 30, 66, 0.12);
+    0 16px 40px color-mix(in srgb, var(--text-primary) 20%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent);
 }
 
 .majom-boards-board-picker__search-wrap {
@@ -574,11 +574,11 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-board-picker__chip {
   height: 28px;
   flex: 0 0 auto;
-  border: 1px solid rgba(9, 30, 66, 0.14);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
   border-radius: 7px;
   padding: 0 10px;
   color: #566277;
-  background: #ffffff;
+  background: var(--surface-base);
   font-size: 14px;
   font-weight: 600;
   line-height: 26px;
@@ -586,7 +586,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-board-picker__chip:hover {
-  background: #f7f8f9;
+  background: var(--surface-hover);
 }
 
 .majom-boards-board-picker__chip.is-selected {
@@ -660,7 +660,7 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-board-picker__grid .majom-boards-board-picker__card.is-selected:focus-within {
   background: var(--mb-board-picker-card-bg-hover);
   box-shadow:
-    0 1px 2px rgba(9, 30, 66, 0.3),
+    0 1px 2px color-mix(in srgb, var(--text-primary) 30%, transparent),
     0 0 0 2px rgba(12, 102, 228, 0.42);
 }
 
@@ -705,7 +705,7 @@ const BOARDS_VIEW_CSS = `
   background: var(--mb-board-picker-create-card-bg-hover);
   outline: none;
   box-shadow:
-    0 1px 2px rgba(9, 30, 66, 0.3),
+    0 1px 2px color-mix(in srgb, var(--text-primary) 30%, transparent),
     0 0 0 2px rgba(12, 102, 228, 0.42);
 }
 
@@ -716,8 +716,8 @@ const BOARDS_VIEW_CSS = `
   width: 26px;
   min-width: 26px;
   height: 26px;
-  color: rgba(255, 255, 255, 0.9) !important;
-  background: rgba(9, 30, 66, 0.28) !important;
+  color: color-mix(in srgb, var(--surface-base) 90%, transparent) !important;
+  background: color-mix(in srgb, var(--text-primary) 28%, transparent) !important;
   opacity: 0;
 }
 
@@ -731,7 +731,7 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-board-picker__star-button:focus-visible,
 .majom-boards-board-picker__star-button.is-active {
   color: #facc15 !important;
-  background: rgba(9, 30, 66, 0.42) !important;
+  background: color-mix(in srgb, var(--text-primary) 42%, transparent) !important;
 }
 
 .majom-boards-board-picker__actions-button {
@@ -741,8 +741,8 @@ const BOARDS_VIEW_CSS = `
   width: 26px;
   min-width: 26px;
   height: 26px;
-  color: rgba(255, 255, 255, 0.9) !important;
-  background: rgba(9, 30, 66, 0.28) !important;
+  color: color-mix(in srgb, var(--surface-base) 90%, transparent) !important;
+  background: color-mix(in srgb, var(--text-primary) 28%, transparent) !important;
   opacity: 0;
 }
 
@@ -753,8 +753,8 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-board-picker__actions-button:hover,
 .majom-boards-board-picker__actions-button:focus-visible {
-  color: #ffffff !important;
-  background: rgba(9, 30, 66, 0.42) !important;
+  color: var(--surface-base) !important;
+  background: color-mix(in srgb, var(--text-primary) 42%, transparent) !important;
 }
 
 .majom-boards-board-picker-actions {
@@ -776,7 +776,7 @@ const BOARDS_VIEW_CSS = `
   height: 42px;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.92);
+  color: color-mix(in srgb, var(--surface-base) 92%, transparent);
 }
 
 .majom-boards-board-picker__cover--a {
@@ -792,15 +792,15 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-board-picker__cover--d {
-  background: linear-gradient(135deg, #334155, #94a3b8);
+  background: linear-gradient(135deg, var(--text-secondary), var(--text-muted));
 }
 
 .majom-boards-board-picker__cover--e {
-  background: linear-gradient(135deg, #047857, #facc15);
+  background: linear-gradient(135deg, var(--status-success-foreground), #facc15);
 }
 
 .majom-boards-board-picker__cover--f {
-  background: linear-gradient(135deg, #be123c, #fb7185);
+  background: linear-gradient(135deg, var(--status-danger-foreground), var(--status-danger-hover));
 }
 
 .majom-boards-board-picker__cover-initial {
@@ -881,7 +881,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards__column-title-button:hover,
 .majom-boards__column-title-button:focus-visible {
-  background: rgba(9, 30, 66, 0.08);
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
   outline: none;
 }
 
@@ -905,7 +905,7 @@ const BOARDS_VIEW_CSS = `
   border-radius: 4px;
   padding: 5px 8px;
   color: var(--mb-board-column-title-text);
-  background: #ffffff;
+  background: var(--surface-base);
   box-shadow: inset 0 0 0 2px var(--mb-blue);
   font: inherit;
   font-size: 16px;
@@ -947,14 +947,14 @@ const BOARDS_VIEW_CSS = `
 .majom-boards__card:focus-within {
   background: var(--mb-card-hover);
   box-shadow:
-    0 1px 2px rgba(9, 30, 66, 0.3),
+    0 1px 2px color-mix(in srgb, var(--text-primary) 30%, transparent),
     0 0 0 2px rgba(12, 102, 228, 0.42);
 }
 
 .majom-boards__card--mirror:hover,
 .majom-boards__card--mirror:focus-within {
   box-shadow:
-    0 1px 2px rgba(9, 30, 66, 0.3),
+    0 1px 2px color-mix(in srgb, var(--text-primary) 30%, transparent),
     0 0 0 2px rgba(12, 102, 228, 0.62);
 }
 
@@ -990,7 +990,7 @@ const BOARDS_VIEW_CSS = `
   border: 0;
   border-radius: 999px;
   padding: 0;
-  color: #626f86;
+  color: var(--text-muted);
   background: transparent;
   opacity: 0;
   pointer-events: none;
@@ -1009,11 +1009,11 @@ const BOARDS_VIEW_CSS = `
 .majom-boards__card-complete-toggle:hover,
 .majom-boards__card-complete-toggle:focus-visible {
   background: #dcdfe4;
-  color: #172b4d;
+  color: var(--text-primary);
 }
 
 .majom-boards__card-complete-toggle.is-complete {
-  color: #ffffff;
+  color: var(--surface-base);
 }
 
 .majom-boards__card.is-dragging {
@@ -1028,15 +1028,15 @@ const BOARDS_VIEW_CSS = `
   transform: rotate(2deg);
   opacity: 0.94;
   box-shadow:
-    0 12px 28px rgba(9, 30, 66, 0.28),
-    0 0 0 1px rgba(9, 30, 66, 0.08);
+    0 12px 28px color-mix(in srgb, var(--text-primary) 28%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 8%, transparent);
 }
 
 .majom-boards__card-drag-placeholder {
   flex: 0 0 auto;
   border-radius: 8px;
-  background: rgba(9, 30, 66, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.08);
+  background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 8%, transparent);
 }
 
 .majom-boards.is-card-dragging {
@@ -1059,15 +1059,15 @@ const BOARDS_VIEW_CSS = `
   transform: rotate(1deg);
   opacity: 0.96;
   box-shadow:
-    0 16px 32px rgba(9, 30, 66, 0.28),
-    0 0 0 1px rgba(9, 30, 66, 0.08);
+    0 16px 32px color-mix(in srgb, var(--text-primary) 28%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 8%, transparent);
 }
 
 .majom-boards__column-drag-placeholder {
   flex: 0 0 auto;
   border-radius: 12px;
-  background: rgba(9, 30, 66, 0.16);
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.08);
+  background: color-mix(in srgb, var(--text-primary) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 8%, transparent);
 }
 
 .majom-boards.is-column-dragging {
@@ -1144,7 +1144,7 @@ const BOARDS_VIEW_CSS = `
   border-radius: 4px;
   padding: 2px 6px;
   color: var(--mb-muted);
-  background: #f1f2f4;
+  background: var(--surface-muted);
   font-size: 11px;
   font-weight: 700;
   line-height: 16px;
@@ -1157,13 +1157,13 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards__card-badge--neutral {
-  color: #44546f;
-  background: #f1f2f4;
+  color: var(--text-secondary);
+  background: var(--surface-muted);
 }
 
 .majom-boards__card-badge--task {
-  color: #44546f;
-  background: #f1f2f4;
+  color: var(--text-secondary);
+  background: var(--surface-muted);
 }
 
 .majom-boards__card-badge--story {
@@ -1304,8 +1304,8 @@ const BOARDS_VIEW_CSS = `
   border: 0;
   border-radius: 8px;
   color: var(--mb-text);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.16), 0 1px 1px rgba(9, 30, 66, 0.08);
+  background: color-mix(in srgb, var(--surface-base) 96%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 16%, transparent), 0 1px 1px color-mix(in srgb, var(--text-primary) 8%, transparent);
   font: inherit;
   font-size: 16px;
 }
@@ -1350,12 +1350,12 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards__button--primary {
   background: var(--mb-blue);
-  color: #fff;
+  color: var(--surface-base);
 }
 
 .majom-boards__button--primary:hover {
   background: var(--mb-blue-hover);
-  color: #fff;
+  color: var(--surface-base);
 }
 
 .majom-boards__button--quiet {
@@ -1412,19 +1412,19 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-modal {
-  --mb-text: #172b4d;
-  --mb-muted: #44546f;
-  --mb-subtle: #626f86;
+  --mb-text: var(--text-primary);
+  --mb-muted: var(--text-secondary);
+  --mb-subtle: var(--text-muted);
   --mb-blue: #0c66e4;
   --mb-blue-hover: #0055cc;
-  --mb-danger: #ae2e24;
-  --mb-danger-soft: #ffeceb;
-  --mb-button-hover: rgba(9, 30, 66, 0.14);
+  --mb-danger: var(--status-danger-foreground);
+  --mb-danger-soft: var(--status-danger-subtle);
+  --mb-button-hover: color-mix(in srgb, var(--text-primary) 14%, transparent);
   width: min(72rem, calc(100vw - 2rem));
   max-width: min(72rem, calc(100vw - 2rem));
   border-radius: 12px;
   padding: 0;
-  background: #ffffff;
+  background: var(--surface-base);
 }
 
 .majom-boards-modal__body {
@@ -1438,7 +1438,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-modal__meta {
   margin: -4px 0 0;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 13px;
   line-height: 18px;
 }
@@ -1450,7 +1450,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-modal__label {
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 12px;
   font-weight: 700;
   line-height: 16px;
@@ -1461,9 +1461,9 @@ const BOARDS_VIEW_CSS = `
   width: 100%;
   border: 0;
   border-radius: 8px;
-  color: var(--mb-text, #172b4d);
-  background: #f7f8f9;
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.14);
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-hover);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 14%, transparent);
   font: inherit;
   font-size: 16px;
 }
@@ -1483,7 +1483,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-modal__hint {
   margin: 0;
-  color: var(--mb-subtle, #626f86);
+  color: var(--mb-subtle, var(--text-muted));
   font-size: 12px;
   line-height: 18px;
 }
@@ -1498,8 +1498,8 @@ const BOARDS_VIEW_CSS = `
   max-height: min(780px, calc(100vh - 3rem));
   flex-direction: column;
   overflow: hidden;
-  color: var(--mb-text, #172b4d);
-  background: #ffffff;
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-base);
 }
 
 .majom-boards-cardback__topbar {
@@ -1508,9 +1508,9 @@ const BOARDS_VIEW_CSS = `
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 1px solid rgba(9, 30, 66, 0.14);
+  border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
   padding: 10px 12px;
-  background: #ffffff;
+  background: var(--surface-base);
 }
 
 .majom-boards-cardback__topbar-start,
@@ -1529,7 +1529,7 @@ const BOARDS_VIEW_CSS = `
   border: 0;
   border-radius: 6px;
   padding: 6px 10px;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   background: #dfe1e6;
   font-size: 13px;
   font-weight: 700;
@@ -1563,10 +1563,10 @@ const BOARDS_VIEW_CSS = `
   flex-direction: column;
   overflow: hidden;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface-base);
   box-shadow:
-    0 8px 18px rgba(9, 30, 66, 0.18),
-    0 0 0 1px rgba(9, 30, 66, 0.12);
+    0 8px 18px color-mix(in srgb, var(--text-primary) 18%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent);
 }
 
 .majom-boards-cardback__move-popover-header {
@@ -1580,7 +1580,7 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-cardback__move-popover-title {
   grid-column: 2;
   margin: 0;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -1609,14 +1609,14 @@ const BOARDS_VIEW_CSS = `
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0 0 14px;
-  border-bottom: 1px solid rgba(9, 30, 66, 0.14);
+  border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
 }
 
 .majom-boards-cardback__move-tab {
   min-height: 36px;
   border: 0;
   border-bottom: 2px solid transparent;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   background: transparent;
   font: inherit;
   font-size: 14px;
@@ -1630,7 +1630,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__move-section-title {
   margin: 0 0 10px;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -1648,7 +1648,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-cardback__move-label {
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 12px;
   font-weight: 700;
   line-height: 16px;
@@ -1660,9 +1660,9 @@ const BOARDS_VIEW_CSS = `
   border: 0;
   border-radius: 4px;
   padding: 8px 34px 8px 10px;
-  color: var(--mb-text, #172b4d);
-  background: #ffffff;
-  box-shadow: inset 0 0 0 2px rgba(9, 30, 66, 0.14);
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-base);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text-primary) 14%, transparent);
   font: inherit;
   font-size: 16px;
   line-height: 20px;
@@ -1677,7 +1677,7 @@ const BOARDS_VIEW_CSS = `
   display: flex;
   flex-shrink: 0;
   padding: 12px;
-  background: #ffffff;
+  background: var(--surface-base);
 }
 
 .majom-boards-cardback__move-button {
@@ -1690,10 +1690,10 @@ const BOARDS_VIEW_CSS = `
   width: min(304px, calc(100vw - 24px));
   overflow: hidden;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface-base);
   box-shadow:
-    0 8px 18px rgba(9, 30, 66, 0.18),
-    0 0 0 1px rgba(9, 30, 66, 0.12);
+    0 8px 18px color-mix(in srgb, var(--text-primary) 18%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent);
 }
 
 .majom-boards-list-actions__header {
@@ -1707,7 +1707,7 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-list-actions__title {
   grid-column: 2;
   margin: 0;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -1741,7 +1741,7 @@ const BOARDS_VIEW_CSS = `
   justify-content: flex-start;
   border-radius: 0;
   padding: 6px 12px;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   background: transparent;
   box-shadow: none;
   font-size: 14px;
@@ -1751,18 +1751,18 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-list-actions__button:hover:not(:disabled),
 .majom-boards-list-actions__section-button:hover:not(:disabled) {
-  background: #f1f2f4;
+  background: var(--surface-muted);
 }
 
 .majom-boards-list-actions__button:disabled {
-  color: var(--mb-subtle, #626f86);
+  color: var(--mb-subtle, var(--text-muted));
   opacity: 1;
 }
 
 .majom-boards-list-actions__divider {
   height: 1px;
   margin: 8px 0;
-  background: rgba(9, 30, 66, 0.14);
+  background: color-mix(in srgb, var(--text-primary) 14%, transparent);
 }
 
 .majom-boards-list-actions__section {
@@ -1782,9 +1782,9 @@ const BOARDS_VIEW_CSS = `
   margin: 4px 12px 8px;
   border-radius: 8px;
   padding: 12px;
-  color: var(--mb-text, #172b4d);
-  background: #f7f8f9;
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.1);
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-hover);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 10%, transparent);
 }
 
 .majom-boards-list-actions__upgrade-title {
@@ -1796,7 +1796,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-list-actions__upgrade-copy {
   margin: 4px 0 0;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 12px;
   line-height: 18px;
 }
@@ -1876,11 +1876,11 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-import__guide-button {
   min-height: 32px;
-  border: 1px solid rgba(9, 30, 66, 0.16);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent);
   border-radius: 6px;
   padding: 5px 9px;
-  color: var(--mb-text, #172b4d);
-  background: #ffffff;
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-base);
   font: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -1889,8 +1889,8 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-import__guide-button:hover:not(:disabled) {
-  border-color: rgba(9, 30, 66, 0.3);
-  background: #f1f2f4;
+  border-color: color-mix(in srgb, var(--text-primary) 30%, transparent);
+  background: var(--surface-muted);
 }
 
 .majom-boards-import__guide-button:focus-visible {
@@ -1899,7 +1899,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-import__label {
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 12px;
   font-weight: 700;
   line-height: 16px;
@@ -1920,9 +1920,9 @@ const BOARDS_VIEW_CSS = `
   border: 0;
   border-radius: 6px;
   padding: 8px 34px 8px 10px;
-  color: var(--mb-text, #172b4d);
-  background: #ffffff;
-  box-shadow: inset 0 0 0 2px rgba(9, 30, 66, 0.14);
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-base);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text-primary) 14%, transparent);
   font: inherit;
   font-size: 16px;
   line-height: 20px;
@@ -1941,7 +1941,7 @@ const BOARDS_VIEW_CSS = `
   overflow-y: auto;
   border-radius: 8px;
   padding: 0;
-  background: #ffffff;
+  background: var(--surface-base);
 }
 
 .majom-boards-import__review .majom-boards-import__preview {
@@ -1960,7 +1960,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-import__review-eyebrow {
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 11px;
   font-weight: 800;
   line-height: 14px;
@@ -1969,7 +1969,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-import__review-headline {
   margin-top: 3px;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   font-size: 22px;
   font-weight: 800;
   line-height: 28px;
@@ -1977,7 +1977,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-import__preview-title {
   margin: 0;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -1985,7 +1985,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-import__empty {
   margin: 0;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 13px;
   line-height: 20px;
 }
@@ -2009,7 +2009,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-import__plan-group-title {
   margin: 0;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   font-size: 13px;
   font-weight: 800;
   line-height: 18px;
@@ -2036,11 +2036,11 @@ const BOARDS_VIEW_CSS = `
   grid-template-columns: 86px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
-  border-top: 1px solid rgba(9, 30, 66, 0.1);
+  border-top: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
 }
 
 .majom-boards-import__items .majom-boards-import__item:last-child {
-  border-bottom: 1px solid rgba(9, 30, 66, 0.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
 }
 
 .majom-boards-import__item-entity {
@@ -2048,8 +2048,8 @@ const BOARDS_VIEW_CSS = `
   max-width: 100%;
   border-radius: 4px;
   padding: 2px 6px;
-  color: var(--mb-muted, #44546f);
-  background: #f1f2f4;
+  color: var(--mb-muted, var(--text-secondary));
+  background: var(--surface-muted);
   font-size: 11px;
   font-weight: 800;
   line-height: 15px;
@@ -2064,7 +2064,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-import__item-main {
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   font-size: 13px;
   font-weight: 700;
   line-height: 18px;
@@ -2072,7 +2072,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-import__item-meta {
   margin-top: 2px;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 12px;
   line-height: 16px;
 }
@@ -2080,7 +2080,7 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-import__diagnostic {
   border-radius: 6px;
   padding: 8px 10px;
-  background: #f7f8f9;
+  background: var(--surface-hover);
   font-size: 12px;
   line-height: 17px;
   overflow-wrap: anywhere;
@@ -2092,8 +2092,8 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-import__diagnostic--error {
-  color: #ae2e24;
-  background: #ffeceb;
+  color: var(--status-danger-foreground);
+  background: var(--status-danger-subtle);
 }
 
 .majom-boards-import__message {
@@ -2110,7 +2110,7 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-import__action-button {
   min-height: 40px;
   min-width: 112px;
-  border: 1px solid rgba(9, 30, 66, 0.2);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 20%, transparent);
   border-radius: 6px;
   padding: 8px 14px;
   font: inherit;
@@ -2121,21 +2121,21 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-import__action-button--secondary {
-  color: var(--mb-text, #172b4d);
-  background: #ffffff;
-  box-shadow: 0 1px 1px rgba(9, 30, 66, 0.08);
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-base);
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--text-primary) 8%, transparent);
 }
 
 .majom-boards-import__action-button--secondary:hover:not(:disabled) {
-  background: #f7f8f9;
-  border-color: rgba(9, 30, 66, 0.32);
+  background: var(--surface-hover);
+  border-color: color-mix(in srgb, var(--text-primary) 32%, transparent);
 }
 
 .majom-boards-import__action-button--primary {
   border-color: #0c66e4;
-  color: #ffffff;
+  color: var(--surface-base);
   background: #0c66e4;
-  box-shadow: 0 1px 2px rgba(9, 30, 66, 0.18);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 18%, transparent);
 }
 
 .majom-boards-import__action-button--primary:hover:not(:disabled) {
@@ -2151,7 +2151,7 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-import__action-button:disabled {
   border-color: #dcdfe4;
   color: #7e8794;
-  background: #f1f2f4;
+  background: var(--surface-muted);
   box-shadow: none;
   cursor: not-allowed;
 }
@@ -2171,7 +2171,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-export__meta {
   margin: 0;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 13px;
   font-weight: 700;
   line-height: 18px;
@@ -2190,10 +2190,10 @@ const BOARDS_VIEW_CSS = `
   width: min(232px, calc(100vw - 24px));
   overflow: hidden;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface-base);
   box-shadow:
-    0 8px 18px rgba(9, 30, 66, 0.18),
-    0 0 0 1px rgba(9, 30, 66, 0.12);
+    0 8px 18px color-mix(in srgb, var(--text-primary) 18%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent);
 }
 
 .majom-boards-card-actions__body {
@@ -2219,7 +2219,7 @@ const BOARDS_VIEW_CSS = `
   gap: 8px;
   border-radius: 0;
   padding: 7px 12px;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   background: transparent;
   box-shadow: none;
   font-size: 14px;
@@ -2228,28 +2228,28 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-card-actions__button:hover:not(:disabled) {
-  background: #f1f2f4;
+  background: var(--surface-muted);
 }
 
 .majom-boards-card-actions__button:disabled {
-  color: var(--mb-subtle, #626f86);
+  color: var(--mb-subtle, var(--text-muted));
   opacity: 1;
 }
 
 .majom-boards-card-actions__divider {
   height: 1px;
   margin: 8px 0;
-  background: rgba(9, 30, 66, 0.14);
+  background: color-mix(in srgb, var(--text-primary) 14%, transparent);
 }
 
 .majom-boards-cardback__icon-button {
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   background: transparent;
   box-shadow: none;
 }
 
 .majom-boards-cardback__icon-button:hover {
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   background: var(--mb-button-hover);
 }
 
@@ -2271,8 +2271,8 @@ const BOARDS_VIEW_CSS = `
   display: none;
   min-width: 0;
   overflow-y: auto;
-  border-left: 1px solid rgba(9, 30, 66, 0.12);
-  background: #f7f8f9;
+  border-left: 1px solid color-mix(in srgb, var(--text-primary) 12%, transparent);
+  background: var(--surface-hover);
   padding: 12px;
 }
 
@@ -2293,7 +2293,7 @@ const BOARDS_VIEW_CSS = `
   align-items: flex-start;
   justify-content: center;
   padding-top: 5px;
-  color: var(--mb-subtle, #626f86);
+  color: var(--mb-subtle, var(--text-muted));
 }
 
 .majom-boards-cardback__section-main {
@@ -2311,7 +2311,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__section-title {
   margin: 0;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   font-size: 16px;
   font-weight: 700;
   line-height: 24px;
@@ -2332,7 +2332,7 @@ const BOARDS_VIEW_CSS = `
   border: 0;
   border-radius: 999px;
   padding: 0;
-  color: var(--mb-subtle, #626f86);
+  color: var(--mb-subtle, var(--text-muted));
   background: transparent;
   box-shadow: none;
   cursor: pointer;
@@ -2341,12 +2341,12 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__done-button:hover,
 .majom-boards-cardback__done-button:focus-visible {
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   background: #dcdfe4;
 }
 
 .majom-boards-cardback__done-button.is-complete {
-  color: #ffffff;
+  color: var(--surface-base);
 }
 
 .majom-boards__completion-mark {
@@ -2356,7 +2356,7 @@ const BOARDS_VIEW_CSS = `
   height: 18px;
   border: 2px solid currentColor;
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--surface-base);
 }
 
 .majom-boards__card-complete-toggle.is-complete .majom-boards__completion-mark,
@@ -2372,7 +2372,7 @@ const BOARDS_VIEW_CSS = `
   top: 2px;
   width: 5px;
   height: 9px;
-  border: solid #ffffff;
+  border: solid var(--surface-base);
   border-width: 0 2px 2px 0;
   content: '';
   transform: rotate(45deg);
@@ -2386,7 +2386,7 @@ const BOARDS_VIEW_CSS = `
   border-radius: 8px;
   padding: 8px 10px;
   resize: vertical;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   background: transparent;
   font: inherit;
   font-size: 24px;
@@ -2395,7 +2395,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-cardback__title-editor:focus-visible {
-  background: #ffffff;
+  background: var(--surface-base);
   box-shadow: inset 0 0 0 2px rgba(12, 102, 228, 0.55);
   outline: none;
 }
@@ -2418,13 +2418,13 @@ const BOARDS_VIEW_CSS = `
   justify-content: flex-start;
   gap: 8px;
   border-radius: 8px;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   background: #e9ebee;
   box-shadow: none;
 }
 
 .majom-boards-cardback__quick-action-button:hover:not(:disabled) {
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   background: #dfe1e6;
 }
 
@@ -2443,7 +2443,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__labels-title {
   margin: 0 0 6px;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 13px;
   font-weight: 700;
   line-height: 18px;
@@ -2484,25 +2484,25 @@ const BOARDS_VIEW_CSS = `
   width: 32px;
   height: 32px;
   border-radius: 6px;
-  color: var(--mb-muted, #44546f);
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.18);
+  color: var(--mb-muted, var(--text-secondary));
+  background: var(--surface-base);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 18%, transparent);
 }
 
 .majom-boards-cardback__label-add-button:hover,
 .majom-boards-cardback__label-add-button[aria-expanded='true'] {
-  color: var(--mb-text, #172b4d);
-  background: #f7f8f9;
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-hover);
 }
 
 .majom-boards-cardback__label-picker-popover {
   width: min(304px, calc(100vw - 24px));
   overflow: hidden;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface-base);
   box-shadow:
-    0 8px 18px rgba(9, 30, 66, 0.18),
-    0 0 0 1px rgba(9, 30, 66, 0.12);
+    0 8px 18px color-mix(in srgb, var(--text-primary) 18%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent);
 }
 
 .majom-boards-cardback__entity-links-host {
@@ -2513,7 +2513,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__entity-links-message {
   margin: 0;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 13px;
   line-height: 20px;
 }
@@ -2541,14 +2541,14 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__entity-link-item:hover,
 .majom-boards-cardback__entity-link-item:focus-within {
-  background: #f7f8f9;
+  background: var(--surface-hover);
 }
 
 .majom-boards-cardback__entity-link-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
 }
 
 .majom-boards-cardback__entity-link-content {
@@ -2560,7 +2560,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__entity-link-title {
   overflow: hidden;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
@@ -2570,7 +2570,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__entity-link-meta {
   overflow: hidden;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 12px;
   line-height: 16px;
   text-overflow: ellipsis;
@@ -2580,7 +2580,7 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-cardback__entity-link-menu-trigger {
   width: 28px;
   height: 28px;
-  color: var(--mb-subtle, #626f86);
+  color: var(--mb-subtle, var(--text-muted));
   opacity: 0;
   background: transparent;
   box-shadow: none;
@@ -2594,18 +2594,18 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__entity-link-menu-trigger:hover,
 .majom-boards-cardback__entity-link-menu-trigger[aria-expanded='true'] {
-  color: var(--mb-text, #172b4d);
-  background: #f1f2f4;
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-muted);
 }
 
 .majom-boards-cardback__entity-link-menu {
   width: min(232px, calc(100vw - 24px));
   overflow: hidden;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface-base);
   box-shadow:
-    0 8px 18px rgba(9, 30, 66, 0.18),
-    0 0 0 1px rgba(9, 30, 66, 0.12);
+    0 8px 18px color-mix(in srgb, var(--text-primary) 18%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent);
 }
 
 .majom-boards-cardback__entity-link-menu-list {
@@ -2624,7 +2624,7 @@ const BOARDS_VIEW_CSS = `
   justify-content: flex-start;
   gap: 8px;
   border-radius: 0;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   background: transparent;
   box-shadow: none;
   font-size: 14px;
@@ -2632,11 +2632,11 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-cardback__entity-link-menu-button:hover:not(:disabled) {
-  background: #f1f2f4;
+  background: var(--surface-muted);
 }
 
 .majom-boards-cardback__entity-link-menu-button--danger {
-  color: #ae2e24;
+  color: var(--status-danger-foreground);
 }
 
 .majom-boards-cardback__entity-link-menu-button--danger:hover:not(:disabled) {
@@ -2673,7 +2673,7 @@ const BOARDS_VIEW_CSS = `
   border: 0;
   border-radius: 6px;
   padding: 6px 8px;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   background: transparent;
   text-align: left;
   cursor: pointer;
@@ -2681,22 +2681,22 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__entity-link-picker-button:hover:not(:disabled),
 .majom-boards-cardback__entity-link-picker-button:focus-visible {
-  background: #f1f2f4;
+  background: var(--surface-muted);
   outline: none;
 }
 
 .majom-boards-cardback__entity-link-picker-button:disabled {
-  color: var(--mb-subtle, #626f86);
+  color: var(--mb-subtle, var(--text-muted));
   cursor: not-allowed;
 }
 
 .majom-boards-cardback__checklist-popover {
   width: min(382px, calc(100vw - 24px));
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface-base);
   box-shadow:
-    0 8px 18px rgba(9, 30, 66, 0.18),
-    0 0 0 1px rgba(9, 30, 66, 0.12);
+    0 8px 18px color-mix(in srgb, var(--text-primary) 18%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent);
 }
 
 .majom-boards-cardback__checklist-popover-header {
@@ -2710,7 +2710,7 @@ const BOARDS_VIEW_CSS = `
   grid-column: 2;
   margin: 0;
   overflow: hidden;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -2723,7 +2723,7 @@ const BOARDS_VIEW_CSS = `
   grid-column: 3;
   width: 32px;
   height: 32px;
-  color: var(--mb-subtle, #626f86);
+  color: var(--mb-subtle, var(--text-muted));
 }
 
 .majom-boards-cardback__checklist-popover-form {
@@ -2737,7 +2737,7 @@ const BOARDS_VIEW_CSS = `
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 12px;
   font-weight: 700;
   line-height: 16px;
@@ -2758,14 +2758,14 @@ const BOARDS_VIEW_CSS = `
   min-height: 40px;
   border-radius: 6px;
   background: #0c66e4;
-  color: #ffffff;
+  color: var(--surface-base);
   font-weight: 700;
   box-shadow: none;
 }
 
 .majom-boards-cardback__checklist-popover-submit:hover:not(:disabled) {
   background: #0055cc;
-  color: #ffffff;
+  color: var(--surface-base);
 }
 
 .majom-boards-cardback__checklists-host {
@@ -2779,7 +2779,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-cardback__checklists-message {
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 13px;
   line-height: 20px;
 }
@@ -2798,7 +2798,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-cardback__checklist > .majom-boards-cardback__section-icon {
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
 }
 
 .majom-boards-cardback__checklist-header {
@@ -2811,7 +2811,7 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-cardback__checklist-title {
   margin: 0;
   overflow-wrap: anywhere;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -2828,14 +2828,14 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-cardback__checklist-action-button {
   min-height: 40px;
   border-radius: 8px;
-  color: var(--mb-muted, #44546f);
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.14);
+  color: var(--mb-muted, var(--text-secondary));
+  background: var(--surface-base);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 14%, transparent);
 }
 
 .majom-boards-cardback__checklist-action-button:hover:not(:disabled) {
-  color: var(--mb-text, #172b4d);
-  background: #f7f8f9;
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-hover);
 }
 
 .majom-boards-cardback__checklist-progress-row {
@@ -2847,7 +2847,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-cardback__checklist-progress {
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
@@ -2858,7 +2858,7 @@ const BOARDS_VIEW_CSS = `
   right: 2px;
   width: 28px;
   height: 28px;
-  color: var(--mb-subtle, #626f86);
+  color: var(--mb-subtle, var(--text-muted));
   opacity: 0;
   background: transparent;
   box-shadow: none;
@@ -2872,18 +2872,18 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__checkitem-menu-trigger:hover,
 .majom-boards-cardback__checkitem-menu-trigger[aria-expanded='true'] {
-  color: var(--mb-text, #172b4d);
-  background: #f1f2f4;
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-muted);
 }
 
 .majom-boards-cardback__checkitem-menu {
   width: min(220px, calc(100vw - 24px));
   overflow: hidden;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface-base);
   box-shadow:
-    0 8px 18px rgba(9, 30, 66, 0.18),
-    0 0 0 1px rgba(9, 30, 66, 0.12);
+    0 8px 18px color-mix(in srgb, var(--text-primary) 18%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent);
 }
 
 .majom-boards-cardback__checkitem-menu-list {
@@ -2901,7 +2901,7 @@ const BOARDS_VIEW_CSS = `
   min-height: 34px;
   justify-content: flex-start;
   border-radius: 0;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   background: transparent;
   box-shadow: none;
   font-size: 14px;
@@ -2909,7 +2909,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-cardback__checkitem-menu-button:hover:not(:disabled) {
-  color: #ae2e24;
+  color: var(--status-danger-foreground);
   background: #fbeae5;
 }
 
@@ -2961,7 +2961,7 @@ const BOARDS_VIEW_CSS = `
   border-radius: 6px;
   padding: 6px 38px 6px 8px;
   overflow-wrap: anywhere;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   background: transparent;
   font-size: 14px;
   line-height: 20px;
@@ -2971,12 +2971,12 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__checkitem-title:hover,
 .majom-boards-cardback__checkitem-title:focus-visible {
-  background: #f1f2f4;
+  background: var(--surface-muted);
   outline: none;
 }
 
 .majom-boards-cardback__checkitem-title.is-complete {
-  color: var(--mb-subtle, #626f86);
+  color: var(--mb-subtle, var(--text-muted));
   text-decoration: line-through;
 }
 
@@ -2987,8 +2987,8 @@ const BOARDS_VIEW_CSS = `
   border: 0;
   border-radius: 6px;
   padding: 6px 38px 6px 8px;
-  color: var(--mb-text, #172b4d);
-  background: #ffffff;
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-base);
   box-shadow: inset 0 0 0 2px var(--mb-blue, #0c66e4);
   font: inherit;
   font-size: 16px;
@@ -3005,9 +3005,9 @@ const BOARDS_VIEW_CSS = `
   justify-self: start;
   min-height: 40px;
   border-radius: 8px;
-  color: var(--mb-muted, #44546f);
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.14);
+  color: var(--mb-muted, var(--text-secondary));
+  background: var(--surface-base);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 14%, transparent);
 }
 
 .majom-boards-cardback__checkitem-composer {
@@ -3023,9 +3023,9 @@ const BOARDS_VIEW_CSS = `
   border: 0;
   border-radius: 8px;
   padding: 8px 12px;
-  color: var(--mb-text, #172b4d);
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.34);
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-base);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 34%, transparent);
   font: inherit;
   min-width: 0;
   font-size: 16px;
@@ -3055,7 +3055,7 @@ const BOARDS_VIEW_CSS = `
 
 .majom-boards-cardback__checkitem-meta-button {
   gap: 6px;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   background: transparent;
   box-shadow: none;
 }
@@ -3067,9 +3067,9 @@ const BOARDS_VIEW_CSS = `
   border-radius: 8px;
   padding: 12px;
   resize: vertical;
-  color: var(--mb-text, #172b4d);
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.14);
+  color: var(--mb-text, var(--text-primary));
+  background: var(--surface-base);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 14%, transparent);
   font: inherit;
   font-size: 16px;
   line-height: 22px;
@@ -3078,9 +3078,9 @@ const BOARDS_VIEW_CSS = `
 .majom-boards-cardback__placeholder-panel {
   border-radius: 8px;
   padding: 14px 16px;
-  color: var(--mb-muted, #44546f);
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.08);
+  color: var(--mb-muted, var(--text-secondary));
+  background: var(--surface-base);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 8%, transparent);
   font-size: 13px;
   line-height: 20px;
 }
@@ -3097,9 +3097,9 @@ const BOARDS_VIEW_CSS = `
   width: 100%;
   min-height: 40px;
   justify-content: flex-start;
-  color: var(--mb-muted, #44546f);
-  background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(9, 30, 66, 0.12);
+  color: var(--mb-muted, var(--text-secondary));
+  background: var(--surface-base);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent);
 }
 
 .majom-boards-cardback__activity-list {
@@ -3115,7 +3115,7 @@ const BOARDS_VIEW_CSS = `
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr);
   gap: 10px;
-  color: var(--mb-muted, #44546f);
+  color: var(--mb-muted, var(--text-secondary));
   font-size: 13px;
   line-height: 20px;
 }
@@ -3127,8 +3127,8 @@ const BOARDS_VIEW_CSS = `
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  color: #ffffff;
-  background: #44546f;
+  color: var(--surface-base);
+  background: var(--text-secondary);
   font-size: 12px;
   font-weight: 700;
 }
@@ -3142,7 +3142,7 @@ const BOARDS_VIEW_CSS = `
   position: fixed;
   inset: 0;
   z-index: 280;
-  background: rgba(9, 30, 66, 0.52);
+  background: color-mix(in srgb, var(--text-primary) 52%, transparent);
 }
 
 .majom-boards-quick-editor {
@@ -3165,17 +3165,17 @@ const BOARDS_VIEW_CSS = `
   width: 256px;
   overflow: hidden;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface-base);
   box-shadow:
-    0 8px 18px rgba(9, 30, 66, 0.22),
-    0 1px 1px rgba(9, 30, 66, 0.2),
-    0 0 0 1px rgba(9, 30, 66, 0.08);
+    0 8px 18px color-mix(in srgb, var(--text-primary) 22%, transparent),
+    0 1px 1px color-mix(in srgb, var(--text-primary) 20%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 8%, transparent);
 }
 
 .majom-boards-quick-editor__card--mirror {
   box-shadow:
-    0 8px 18px rgba(9, 30, 66, 0.22),
-    0 1px 1px rgba(9, 30, 66, 0.2),
+    0 8px 18px color-mix(in srgb, var(--text-primary) 22%, transparent),
+    0 1px 1px color-mix(in srgb, var(--text-primary) 20%, transparent),
     0 0 0 2px rgba(12, 102, 228, 0.46);
 }
 
@@ -3190,7 +3190,7 @@ const BOARDS_VIEW_CSS = `
   border-radius: 6px;
   padding: 0;
   resize: vertical;
-  color: var(--mb-text, #172b4d);
+  color: var(--mb-text, var(--text-primary));
   background: transparent;
   font: inherit;
   font-size: 14px;
@@ -3199,7 +3199,7 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-quick-editor__title:focus-visible {
-  background: #ffffff;
+  background: var(--surface-base);
   box-shadow: inset 0 0 0 2px rgba(12, 102, 228, 0.55);
   outline: none;
 }
@@ -3239,23 +3239,23 @@ const BOARDS_VIEW_CSS = `
   gap: 6px;
   border-radius: 4px;
   padding: 6px 10px;
-  color: #292a2e;
-  background: #f7f8f9;
+  color: var(--text-primary);
+  background: var(--surface-hover);
   box-shadow:
-    0 2px 6px rgba(9, 30, 66, 0.24),
-    0 0 0 1px rgba(9, 30, 66, 0.12);
+    0 2px 6px color-mix(in srgb, var(--text-primary) 24%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-primary) 12%, transparent);
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
 }
 
 .majom-boards-quick-editor__button:hover:not(:disabled) {
-  color: #172b4d;
-  background: #ffffff;
+  color: var(--text-primary);
+  background: var(--surface-base);
 }
 
 .majom-boards-quick-editor__button:disabled {
-  color: #292a2e;
+  color: var(--text-primary);
   opacity: 1;
 }
 
@@ -3264,16 +3264,16 @@ const BOARDS_VIEW_CSS = `
 }
 
 .majom-boards-quick-editor__button--danger {
-  color: #ae2e24;
+  color: var(--status-danger-foreground);
   background: #fff7f6;
   box-shadow:
-    0 2px 6px rgba(9, 30, 66, 0.18),
+    0 2px 6px color-mix(in srgb, var(--text-primary) 18%, transparent),
     0 0 0 1px rgba(174, 46, 36, 0.18);
 }
 
 .majom-boards-quick-editor__button--danger:hover:not(:disabled) {
   color: #5d1f1a;
-  background: #ffeceb;
+  background: var(--status-danger-subtle);
 }
 
 .majom-boards-quick-editor__new-badge {

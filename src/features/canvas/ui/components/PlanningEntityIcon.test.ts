@@ -18,14 +18,14 @@ describe('PlanningEntityIcon', () => {
     });
 
     expect(solidStory.getAttribute('data-entity-kind')).toBe('story');
-    expect(solidStory.className).toContain('bg-blue-600');
-    expect(solidStory.className).toContain('text-white');
+    expect(solidStory.className).toContain('bg-info');
+    expect(solidStory.className).toContain('text-primary-foreground');
 
     expect(ghostTask.getAttribute('data-entity-kind')).toBe('task');
-    expect(ghostTask.className).toContain('text-emerald-600');
+    expect(ghostTask.className).toContain('text-success-emphasis');
     expect(ghostTask.className).toContain('bg-transparent');
 
     expect(ghostGoal.getAttribute('data-entity-kind')).toBe('goal');
-    expect(ghostGoal.className).toContain('text-violet-600');
+    expect(ghostGoal.className).toContain('text-primary-emphasis');
   });
 });

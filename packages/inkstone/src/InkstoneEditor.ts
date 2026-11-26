@@ -59,8 +59,10 @@ class InkstoneEditor implements InkstoneEditorHandle {
 
   constructor(private readonly options: InkstoneEditorOptions) {
     this.engine =
-      options.engine ?? createInkstoneMarkdownEngine({ normalizeLineEndings: true });
-    this.mirrorRenderer = options.mirrorRenderer ?? createInkstoneMirrorRenderer();
+      options.engine ??
+      createInkstoneMarkdownEngine({ normalizeLineEndings: true });
+    this.mirrorRenderer =
+      options.mirrorRenderer ?? createInkstoneMirrorRenderer();
     this.element = document.createElement('div');
     this.element.className = options.hostClassName ?? 'flex min-h-0 flex-1';
     this.element.style.position = 'relative';
@@ -113,7 +115,7 @@ class InkstoneEditor implements InkstoneEditorHandle {
     this.input.style.height = '100%';
     this.input.style.background = 'transparent';
     this.input.style.color = 'transparent';
-    this.input.style.caretColor = '#0f172a';
+    this.input.style.caretColor = 'var(--text-primary, #0f172a)';
     this.input.style.zIndex = '1';
     this.input.style.whiteSpace = 'pre-wrap';
     this.input.style.wordBreak = 'break-word';
@@ -189,7 +191,11 @@ class InkstoneEditor implements InkstoneEditorHandle {
     this.syncHostMetadata();
     this.options.onDocumentChange?.(this.documentSnapshot);
 
-    if (shouldRestoreSelection && selectionStart !== null && selectionEnd !== null) {
+    if (
+      shouldRestoreSelection &&
+      selectionStart !== null &&
+      selectionEnd !== null
+    ) {
       this.input.setSelectionRange(selectionStart, selectionEnd);
     }
   }
@@ -300,8 +306,10 @@ class InkstoneEditor implements InkstoneEditorHandle {
   private syncDocumentFromInput(): void {
     this.documentSnapshot = this.engine.parse(this.input.value);
     if (this.input.value !== this.documentSnapshot.normalized) {
-      const start = this.input.selectionStart ?? this.documentSnapshot.normalized.length;
-      const end = this.input.selectionEnd ?? this.documentSnapshot.normalized.length;
+      const start =
+        this.input.selectionStart ?? this.documentSnapshot.normalized.length;
+      const end =
+        this.input.selectionEnd ?? this.documentSnapshot.normalized.length;
       this.input.value = this.documentSnapshot.normalized;
       this.input.setSelectionRange(start, end);
     }
@@ -336,7 +344,10 @@ class InkstoneEditor implements InkstoneEditorHandle {
     };
   }
 
-  private restoreInputScrollState(scrollState: { top: number; left: number }): void {
+  private restoreInputScrollState(scrollState: {
+    top: number;
+    left: number;
+  }): void {
     this.input.scrollTop = scrollState.top;
     this.input.scrollLeft = scrollState.left;
     this.syncMirrorScroll();
@@ -366,7 +377,6 @@ class InkstoneEditor implements InkstoneEditorHandle {
       }
       return;
     }
-
   }
 
   private toggleTaskAtLineStart(lineStart: number): void {

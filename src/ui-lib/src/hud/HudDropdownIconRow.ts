@@ -40,7 +40,8 @@ export function createHudDropdownIconRow(
   const row = document.createElement('div');
   row.setAttribute('data-component', 'HudDropdownIconRow');
   row.setAttribute('role', 'presentation');
-  row.className = `${HUD_MENU_ICON_ROW_CLASS} ${options.className ?? ''}`.trim();
+  row.className =
+    `${HUD_MENU_ICON_ROW_CLASS} ${options.className ?? ''}`.trim();
 
   options.actions.forEach((action) => {
     const tone = action.tone ?? 'default';
@@ -69,9 +70,7 @@ export function createHudDropdownIconRow(
       strokeWidth: action.iconStrokeWidth ?? 1.9,
     });
     if (action.iconClassName) {
-      icon.classList.add(
-        ...action.iconClassName.split(/\s+/).filter(Boolean)
-      );
+      icon.classList.add(...action.iconClassName.split(/\s+/).filter(Boolean));
     }
     icon.setAttribute('aria-hidden', 'true');
     button.appendChild(icon);

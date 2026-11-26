@@ -88,7 +88,7 @@ export class LearningStudioBuildInspectorView {
   private render(): void {
     const { i18n } = this.options.runtime;
     const aside = document.createElement('aside');
-    aside.className = 'flex h-full min-h-0 flex-col bg-white';
+    aside.className = 'flex h-full min-h-0 flex-col bg-card';
     aside.dataset.role = 'learning-studio-build-inspector';
 
     const body = document.createElement('div');
@@ -108,10 +108,10 @@ export class LearningStudioBuildInspectorView {
 
     if (this.options.showHeader ?? true) {
       const header = document.createElement('div');
-      header.className = 'border-b border-slate-200 px-4 py-3';
+      header.className = 'border-b border-border px-4 py-3';
 
       const title = document.createElement('h3');
-      title.className = 'text-sm font-semibold text-slate-950';
+      title.className = 'text-sm font-semibold text-foreground';
       title.textContent = i18n.t('learningStudio.authoring.inspectorTitle');
 
       header.append(title);
@@ -130,11 +130,11 @@ export class LearningStudioBuildInspectorView {
     section.className = 'space-y-4';
 
     const title = document.createElement('h4');
-    title.className = 'text-base font-semibold text-slate-950';
+    title.className = 'text-base font-semibold text-foreground';
     title.textContent = i18n.t('learningStudio.build.inspectorCourseTitle');
 
     const list = document.createElement('div');
-    list.className = 'space-y-2 text-sm text-slate-600';
+    list.className = 'space-y-2 text-sm text-secondary-foreground';
 
     [
       i18n.t('learningStudio.home.courseStatsModules', {
@@ -169,11 +169,11 @@ export class LearningStudioBuildInspectorView {
     section.className = 'space-y-4';
 
     const title = document.createElement('h4');
-    title.className = 'text-base font-semibold text-slate-950';
+    title.className = 'text-base font-semibold text-foreground';
     title.textContent = i18n.t('learningStudio.build.inspectorModuleTitle');
 
     const meta = document.createElement('p');
-    meta.className = 'text-sm text-slate-600';
+    meta.className = 'text-sm text-secondary-foreground';
     meta.textContent = i18n.t('learningStudio.overview.moduleLessons', {
       count: String(inspector.lessonCount),
     });
@@ -207,11 +207,11 @@ export class LearningStudioBuildInspectorView {
 
     const badge = document.createElement('span');
     badge.className =
-      'inline-flex items-center rounded-full border border-slate-200 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-600';
+      'inline-flex items-center rounded-full border border-border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary-foreground';
     badge.textContent = this.getUnitTypeLabel(inspector.type);
 
     const title = document.createElement('h4');
-    title.className = 'text-base font-semibold text-slate-950';
+    title.className = 'text-base font-semibold text-foreground';
     title.textContent = i18n.t('learningStudio.build.inspectorUnitTitle');
 
     section.append(
@@ -250,17 +250,17 @@ export class LearningStudioBuildInspectorView {
   ): HTMLElement {
     const { i18n } = this.options.runtime;
     const section = document.createElement('section');
-    section.className = 'space-y-3 border-t border-slate-200 pt-4';
+    section.className = 'space-y-3 border-t border-border pt-4';
 
     const title = document.createElement('h5');
-    title.className = 'text-sm font-semibold text-slate-950';
+    title.className = 'text-sm font-semibold text-foreground';
     title.textContent = i18n.t('learningStudio.build.prerequisitesTitle');
 
     section.append(title);
 
     if (inspector.availablePrerequisites.length === 0) {
       const empty = document.createElement('p');
-      empty.className = 'text-sm text-slate-500';
+      empty.className = 'text-sm text-muted-foreground';
       empty.textContent = i18n.t('learningStudio.build.prerequisitesEmpty');
       section.append(empty);
       return section;
@@ -271,7 +271,8 @@ export class LearningStudioBuildInspectorView {
 
     inspector.availablePrerequisites.forEach((lesson) => {
       const label = document.createElement('label');
-      label.className = 'flex items-start gap-3 text-sm text-slate-700';
+      label.className =
+        'flex items-start gap-3 text-sm text-secondary-foreground';
 
       const input = document.createElement('input');
       input.type = 'checkbox';
@@ -297,14 +298,14 @@ export class LearningStudioBuildInspectorView {
   ): HTMLElement {
     const { i18n } = this.options.runtime;
     const section = document.createElement('section');
-    section.className = 'space-y-3 border-t border-slate-200 pt-4';
+    section.className = 'space-y-3 border-t border-border pt-4';
     section.dataset.role = `learning-studio-build-content-${inspector.id}`;
 
     const header = document.createElement('div');
     header.className = 'flex items-center justify-between gap-3';
 
     const title = document.createElement('h5');
-    title.className = 'text-sm font-semibold text-slate-950';
+    title.className = 'text-sm font-semibold text-foreground';
     title.textContent = i18n.t('learningStudio.build.contentTitle');
 
     const addControls = document.createElement('div');
@@ -312,7 +313,7 @@ export class LearningStudioBuildInspectorView {
 
     const addType = document.createElement('select');
     addType.className =
-      'rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-700 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100';
+      'rounded-lg border border-border bg-card px-2 py-1.5 text-sm text-secondary-foreground outline-none focus:border-info-border focus:ring-2 focus:ring-ring';
     addType.dataset.role = `learning-studio-build-content-add-type-${inspector.id}`;
 
     this.getAvailableBlockTypes(inspector).forEach((type) => {
@@ -325,7 +326,7 @@ export class LearningStudioBuildInspectorView {
     const addButton = document.createElement('button');
     addButton.type = 'button';
     addButton.className =
-      'rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50';
+      'rounded-lg border border-border px-2.5 py-1.5 text-sm font-medium text-secondary-foreground transition hover:border-strong-border hover:bg-surface-hover';
     addButton.dataset.role = `learning-studio-build-content-add-${inspector.id}`;
     addButton.textContent = i18n.t('learningStudio.build.blockAdd');
     addButton.addEventListener('click', () => {
@@ -341,14 +342,14 @@ export class LearningStudioBuildInspectorView {
 
     if (inspector.blocks.length === 0) {
       const empty = document.createElement('p');
-      empty.className = 'text-sm text-slate-500';
+      empty.className = 'text-sm text-muted-foreground';
       empty.textContent = i18n.t('learningStudio.build.contentEmpty');
       section.append(empty);
       return section;
     }
 
     const list = document.createElement('div');
-    list.className = 'divide-y divide-slate-200';
+    list.className = 'divide-y divide-border';
 
     inspector.blocks
       .slice()
@@ -363,7 +364,7 @@ export class LearningStudioBuildInspectorView {
 
         const type = document.createElement('select');
         type.className =
-          'min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-700 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100';
+          'min-w-0 flex-1 rounded-lg border border-border bg-card px-2 py-1.5 text-sm text-secondary-foreground outline-none focus:border-info-border focus:ring-2 focus:ring-ring';
         type.dataset.role = `learning-studio-build-block-type-${block.id}`;
 
         LESSON_BLOCK_TYPES.forEach((value) => {
@@ -414,7 +415,7 @@ export class LearningStudioBuildInspectorView {
           text.value = block.text;
           text.dataset.role = `learning-studio-build-block-text-${block.id}`;
           text.className =
-            'w-full rounded-xl border border-slate-200 px-3 py-2 text-sm leading-6 text-slate-900 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100';
+            'w-full rounded-xl border border-border px-3 py-2 text-sm leading-6 text-foreground outline-none transition focus:border-info-border focus:ring-2 focus:ring-ring';
           text.addEventListener('change', () => {
             this.options.onUpdateLessonBlockText(
               inspector.id,
@@ -426,7 +427,7 @@ export class LearningStudioBuildInspectorView {
         } else {
           const refSelect = document.createElement('select');
           refSelect.className =
-            'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100';
+            'w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-secondary-foreground outline-none focus:border-info-border focus:ring-2 focus:ring-ring';
           refSelect.dataset.role = `learning-studio-build-block-ref-${block.id}`;
 
           const refs =
@@ -479,14 +480,15 @@ export class LearningStudioBuildInspectorView {
     field.className = 'grid gap-1.5';
 
     const label = document.createElement('span');
-    label.className = 'text-xs font-medium uppercase tracking-[0.08em] text-slate-500';
+    label.className =
+      'text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground';
     label.textContent = labelText;
 
     const input = document.createElement('input');
     input.value = value;
     input.dataset.role = dataRole;
     input.className =
-      'w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100';
+      'w-full rounded-xl border border-border px-3 py-2 text-sm text-foreground outline-none transition focus:border-info-border focus:ring-2 focus:ring-ring';
     input.addEventListener('change', () => {
       onCommit(input.value.trim());
     });
@@ -505,7 +507,8 @@ export class LearningStudioBuildInspectorView {
     field.className = 'grid gap-1.5';
 
     const label = document.createElement('span');
-    label.className = 'text-xs font-medium uppercase tracking-[0.08em] text-slate-500';
+    label.className =
+      'text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground';
     label.textContent = labelText;
 
     const textarea = document.createElement('textarea');
@@ -513,7 +516,7 @@ export class LearningStudioBuildInspectorView {
     textarea.rows = 4;
     textarea.dataset.role = dataRole;
     textarea.className =
-      'w-full rounded-xl border border-slate-200 px-3 py-2 text-sm leading-6 text-slate-900 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-100';
+      'w-full rounded-xl border border-border px-3 py-2 text-sm leading-6 text-foreground outline-none transition focus:border-info-border focus:ring-2 focus:ring-ring';
     textarea.addEventListener('change', () => {
       onCommit(textarea.value.trim());
     });
@@ -534,8 +537,8 @@ export class LearningStudioBuildInspectorView {
     button.textContent = label;
     button.className = `rounded-md px-2 py-1 text-xs font-medium transition ${
       danger
-        ? 'text-rose-600 hover:bg-rose-50'
-        : 'text-slate-600 hover:bg-slate-100'
+        ? 'text-destructive-emphasis hover:bg-destructive-subtle'
+        : 'text-secondary-foreground hover:bg-surface-muted'
     } disabled:cursor-not-allowed disabled:opacity-40`;
     button.addEventListener('click', onClick);
     return button;

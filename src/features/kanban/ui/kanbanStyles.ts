@@ -3,20 +3,20 @@ const STYLE_ID = 'kanban-board-styles';
 const STYLES = `
 #kanban-root {
   --kb-bg-1: #eef5ff;
-  --kb-bg-2: #f8fafc;
-  --kb-panel: rgba(255, 255, 255, 0.82);
-  --kb-border: rgba(148, 163, 184, 0.28);
-  --kb-text: #0f172a;
-  --kb-muted: #64748b;
-  --kb-accent: #2563eb;
-  --kb-success: #059669;
+  --kb-bg-2: var(--surface-hover);
+  --kb-panel: color-mix(in srgb, var(--surface-base) 82%, transparent);
+  --kb-border: color-mix(in srgb, var(--text-muted) 28%, transparent);
+  --kb-text: var(--text-primary);
+  --kb-muted: var(--text-muted);
+  --kb-accent: var(--status-info);
+  --kb-success: var(--status-success);
   --kb-warn: #ea580c;
-  --kb-danger: #dc2626;
+  --kb-danger: var(--status-danger);
   --kb-column-text: #4b5563;
-  --kb-header-text: #0f172a;
+  --kb-header-text: var(--text-primary);
   --kb-header-bg: rgba(243, 244, 246, 0.86);
-  --kb-header-border: rgba(148, 163, 184, 0.28);
-  --kb-header-toggle-hover: rgba(15, 23, 42, 0.08);
+  --kb-header-border: color-mix(in srgb, var(--text-muted) 28%, transparent);
+  --kb-header-toggle-hover: color-mix(in srgb, var(--text-primary) 8%, transparent);
   position: relative;
   width: 100%;
   height: 100%;
@@ -36,7 +36,7 @@ const STYLES = `
 
 .kb-button {
   border: 1px solid var(--kb-border);
-  background: #ffffff;
+  background: var(--surface-base);
   color: var(--kb-text);
   border-radius: 10px;
   padding: 0 12px;
@@ -47,7 +47,7 @@ const STYLES = `
 }
 
 .kb-button:hover {
-  background: #f8fafc;
+  background: var(--surface-hover);
 }
 
 .kb-board-scroll {
@@ -184,16 +184,16 @@ const STYLES = `
   line-height: 1.5rem;
 }
 
-.text-black {
+.text-foreground {
   color: #000;
 }
 
-.text-gray-600 {
+.text-secondary-foreground {
   color: #4b5563;
 }
 
-.bg-gray-100 {
-  background-color: #f3f4f6;
+.bg-surface-muted {
+  background-color: var(--surface-muted);
 }
 
 .backdrop-blur-lg {
@@ -242,11 +242,11 @@ const STYLES = `
   overflow: hidden;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.2),
-    rgba(255, 255, 255, 0.1)
+    color-mix(in srgb, var(--surface-base) 20%, transparent),
+    color-mix(in srgb, var(--surface-base) 10%, transparent)
   );
   backdrop-filter: blur(10px) brightness(1.2);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid color-mix(in srgb, var(--surface-base) 30%, transparent);
 }
 
 .advanced-glass-effect::before {
@@ -258,8 +258,8 @@ const STYLES = `
   height: 200%;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.4),
-    rgba(255, 255, 255, 0)
+    color-mix(in srgb, var(--surface-base) 40%, transparent),
+    color-mix(in srgb, var(--surface-base) 0%, transparent)
   );
   animation: shimmer 3s infinite;
   pointer-events: none;
@@ -386,11 +386,11 @@ const STYLES = `
 .kb-event-time {
   margin-top: 2px;
   font-size: 11px;
-  color: #1d4ed8;
+  color: var(--status-info-foreground);
 }
 
 .kb-story-group {
-  background: rgba(255, 255, 255, 0.75);
+  background: color-mix(in srgb, var(--surface-base) 75%, transparent);
   border-radius: 0.5rem;
   padding: 0.25rem;
   backdrop-filter: blur(24px);
@@ -426,8 +426,8 @@ const STYLES = `
 }
 
 .kb-story-toggle {
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid color-mix(in srgb, var(--text-muted) 28%, transparent);
+  background: color-mix(in srgb, var(--text-muted) 14%, transparent);
   color: #6b7280;
   border-radius: 8px;
   height: 20px;
@@ -440,7 +440,7 @@ const STYLES = `
 }
 
 .kb-story-toggle:hover {
-  background: rgba(148, 163, 184, 0.24);
+  background: color-mix(in srgb, var(--text-muted) 24%, transparent);
 }
 
 .kb-story-toggle svg {
@@ -455,49 +455,49 @@ const STYLES = `
 }
 
 .kb-card {
-  border: 1px solid rgba(148, 163, 184, 0.28);
+  border: 1px solid color-mix(in srgb, var(--text-muted) 28%, transparent);
   border-radius: 0.375rem;
   padding: 0.875rem 0.75rem;
-  background: #ffffff;
+  background: var(--surface-base);
   display: flex;
   flex-direction: column;
   gap: 0;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text-primary) 10%, transparent);
   transition: box-shadow 120ms ease;
 }
 
 .kb-card:hover {
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--text-primary) 12%, transparent);
 }
 
 .kb-card-status-completed {
   border-color: rgba(5, 150, 105, 0.35);
-  background: #ffffff;
+  background: var(--surface-base);
 }
 
 .kb-card-status-active {
   border-color: rgba(37, 99, 235, 0.3);
-  background: #ffffff;
+  background: var(--surface-base);
 }
 
 .kb-card-status-cancelled {
   border-color: rgba(234, 179, 8, 0.38);
-  background: #ffffff;
+  background: var(--surface-base);
 }
 
 .kb-card-status-overdue-today {
   border-color: rgba(234, 179, 8, 0.42);
-  background: #ffffff;
+  background: var(--surface-base);
 }
 
 .kb-card-status-overdue-past {
   border-color: rgba(220, 38, 38, 0.4);
-  background: #ffffff;
+  background: var(--surface-base);
 }
 
 .kb-card-status-default {
-  border-color: rgba(148, 163, 184, 0.3);
-  background: #ffffff;
+  border-color: color-mix(in srgb, var(--text-muted) 30%, transparent);
+  background: var(--surface-base);
 }
 
 .kb-task-meta-row,
@@ -542,7 +542,7 @@ const STYLES = `
 .kb-title-input:focus {
   outline: none;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
-  background: rgba(255, 255, 255, 0.75);
+  background: color-mix(in srgb, var(--surface-base) 75%, transparent);
   padding: 0 4px;
 }
 
@@ -554,7 +554,7 @@ const STYLES = `
 
 .kb-select {
   border: 1px solid var(--kb-border);
-  background: rgba(255, 255, 255, 0.82);
+  background: color-mix(in srgb, var(--surface-base) 82%, transparent);
   border-radius: 6px;
   font-size: 10px;
   line-height: 1.1;
@@ -683,7 +683,7 @@ const STYLES = `
   margin-top: 4px;
   height: 4px;
   border-radius: 9999px;
-  background: rgba(148, 163, 184, 0.25);
+  background: color-mix(in srgb, var(--text-muted) 25%, transparent);
   overflow: hidden;
 }
 
@@ -697,7 +697,7 @@ const STYLES = `
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background: rgba(255, 255, 255, 0.75);
+  background: color-mix(in srgb, var(--surface-base) 75%, transparent);
   border-radius: 0.5rem;
   padding: 0.25rem;
   backdrop-filter: blur(24px);

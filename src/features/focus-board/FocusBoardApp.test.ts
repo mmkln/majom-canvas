@@ -158,7 +158,7 @@ describe('FocusBoardApp', () => {
         document.querySelector('svg[data-icon-name="chevron-double-up"]')
       ).not.toBeNull();
       expect(rows[0]?.className).toContain('sm:basis-[calc(50%-0.125rem)]');
-      expect(rows[0]?.className).toContain('hover:bg-slate-100/80');
+      expect(rows[0]?.className).toContain('hover:bg-surface-muted/80');
       expect(rows[0]?.className).not.toContain('bg-white');
       expect(rows[0]?.className).not.toContain('border');
       expect(rows[0]?.className).not.toContain('shadow');

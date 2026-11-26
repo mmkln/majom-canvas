@@ -39,7 +39,7 @@ export function confirmDeleteCanvasModal(
 
     const canvasLabel = options.canvasTitle?.trim() || 'this canvas';
     const message = document.createElement('p');
-    message.className = 'text-sm leading-relaxed text-slate-600';
+    message.className = 'text-sm leading-relaxed text-secondary-foreground';
     message.id = `confirm-delete-canvas-message-${Math.random().toString(36).slice(2, 9)}`;
     container.setAttribute('aria-describedby', message.id);
     message.textContent = `Are you sure you want to delete "${canvasLabel}"? This action cannot be undone.`;
@@ -48,7 +48,7 @@ export function confirmDeleteCanvasModal(
     if (options.isLastCanvas) {
       const note = document.createElement('p');
       note.className =
-        'mt-3 rounded-lg border border-amber-200/70 bg-amber-50 px-3 py-2 text-xs text-amber-700';
+        'mt-3 rounded-lg border border-warning-border/70 bg-warning-subtle px-3 py-2 text-xs text-warning-emphasis';
       note.textContent =
         'This is your last canvas. A new empty canvas will be created automatically.';
       body.appendChild(note);

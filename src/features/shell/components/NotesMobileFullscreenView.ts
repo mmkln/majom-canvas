@@ -1,10 +1,11 @@
 import { createIcon } from '../../canvas/ui/icons.ts';
-import {
-  type InkstoneEditorHandle,
-} from '@majom/inkstone';
+import { type InkstoneEditorHandle } from '@majom/inkstone';
 import { createIconButton } from '../../../ui-lib/src/hud/index.ts';
 import type { I18nService } from '../../../i18n/index.ts';
-import type { Note, NoteSummary } from '../../../majom-wrapper/interfaces/index.ts';
+import type {
+  Note,
+  NoteSummary,
+} from '../../../majom-wrapper/interfaces/index.ts';
 import { createNotesBodyEditor } from '../notes/createNotesBodyEditor.ts';
 
 type MobileMenuScope = 'sidebar' | 'editor';
@@ -82,7 +83,7 @@ export class NotesMobileFullscreenView {
     } else {
       const iconWrap = document.createElement('div');
       iconWrap.className =
-        'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600';
+        'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-secondary-foreground';
       iconWrap.appendChild(
         createIcon('document', {
           size: 18,
@@ -97,7 +98,7 @@ export class NotesMobileFullscreenView {
 
     const title = document.createElement('h2');
     title.className =
-      'min-w-0 truncate text-base font-semibold leading-6 tracking-tight text-slate-900';
+      'min-w-0 truncate text-base font-semibold leading-6 tracking-tight text-foreground';
     title.textContent = i18n.t('notes.modal.title');
     titleStack.appendChild(title);
     titleRow.appendChild(titleStack);
@@ -126,7 +127,7 @@ export class NotesMobileFullscreenView {
       headerActions.appendChild(pinButton);
       headerActions.appendChild(
         this.options.createActionMenu(note, 'editor', {
-          buttonClassName: 'text-slate-600',
+          buttonClassName: 'text-secondary-foreground',
         })
       );
     }
@@ -155,7 +156,7 @@ export class NotesMobileFullscreenView {
   private renderList(state: NotesMobileFullscreenViewState): HTMLElement {
     const { i18n } = this.options;
     const content = document.createElement('div');
-    content.className = 'flex min-h-0 flex-1 flex-col bg-white';
+    content.className = 'flex min-h-0 flex-1 flex-col bg-card';
 
     const scroll = document.createElement('div');
     scroll.className = 'min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-3';
@@ -163,7 +164,7 @@ export class NotesMobileFullscreenView {
 
     if (state.loading && !state.hasAnyNotes) {
       const loading = document.createElement('p');
-      loading.className = 'px-1 py-8 text-sm text-slate-500';
+      loading.className = 'px-1 py-8 text-sm text-muted-foreground';
       loading.textContent = i18n.t('notes.loading');
       scroll.appendChild(loading);
       return content;
@@ -171,7 +172,7 @@ export class NotesMobileFullscreenView {
 
     if (state.errorText && !state.hasAnyNotes) {
       const error = document.createElement('p');
-      error.className = 'px-1 py-8 text-sm text-rose-600';
+      error.className = 'px-1 py-8 text-sm text-destructive-emphasis';
       error.textContent = state.errorText;
       scroll.appendChild(error);
       return content;
@@ -184,7 +185,7 @@ export class NotesMobileFullscreenView {
 
       const iconWrap = document.createElement('div');
       iconWrap.className =
-        'inline-flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-slate-100 text-slate-500';
+        'inline-flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-surface-muted text-muted-foreground';
       iconWrap.appendChild(
         createIcon('document', {
           size: 20,
@@ -194,7 +195,7 @@ export class NotesMobileFullscreenView {
       empty.appendChild(iconWrap);
 
       const title = document.createElement('p');
-      title.className = 'text-sm font-semibold text-slate-900';
+      title.className = 'text-sm font-semibold text-foreground';
       title.textContent = i18n.t('notes.empty');
       empty.appendChild(title);
 
@@ -205,7 +206,9 @@ export class NotesMobileFullscreenView {
     const activeSection = document.createElement('section');
     activeSection.className = 'space-y-2';
     state.activeNotes.forEach((note) => {
-      activeSection.appendChild(this.renderListItem(note, state.selectedNote?.id ?? null));
+      activeSection.appendChild(
+        this.renderListItem(note, state.selectedNote?.id ?? null)
+      );
     });
     scroll.appendChild(activeSection);
 
@@ -215,7 +218,7 @@ export class NotesMobileFullscreenView {
 
       const heading = document.createElement('p');
       heading.className =
-        'px-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400';
+        'px-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground';
       heading.textContent = i18n.t('notes.tab.archived', {
         count: state.summary.archived,
       });
@@ -231,12 +234,12 @@ export class NotesMobileFullscreenView {
 
     const footer = document.createElement('div');
     footer.className =
-      'shrink-0 border-t border-slate-200 bg-white/95 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur';
+      'shrink-0 border-t border-border bg-card/95 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur';
 
     const createButton = document.createElement('button');
     createButton.type = 'button';
     createButton.className =
-      'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 px-4 text-sm font-semibold text-white transition active:scale-[0.99] active:bg-slate-800';
+      'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-neutral-solid px-4 text-sm font-semibold text-primary-foreground transition active:scale-[0.99] active:bg-neutral-solid';
     const createIconEl = createIcon('pencil-square', {
       size: 18,
       strokeWidth: 1.8,
@@ -254,13 +257,16 @@ export class NotesMobileFullscreenView {
     return content;
   }
 
-  private renderListItem(note: Note, selectedNoteId: string | null): HTMLElement {
+  private renderListItem(
+    note: Note,
+    selectedNoteId: string | null
+  ): HTMLElement {
     const { i18n } = this.options;
     const row = document.createElement('div');
     row.className =
       note.id === selectedNoteId
-        ? 'flex min-h-16 items-start gap-2 rounded-2xl bg-slate-100 px-3 py-3'
-        : 'flex min-h-16 items-start gap-2 rounded-2xl px-3 py-3 transition active:scale-[0.995] active:bg-slate-100';
+        ? 'flex min-h-16 items-start gap-2 rounded-2xl bg-surface-muted px-3 py-3'
+        : 'flex min-h-16 items-start gap-2 rounded-2xl px-3 py-3 transition active:scale-[0.995] active:bg-surface-muted';
 
     const selectButton = document.createElement('button');
     selectButton.type = 'button';
@@ -270,15 +276,17 @@ export class NotesMobileFullscreenView {
     });
 
     const title = document.createElement('p');
-    title.className = 'truncate text-[0.95rem] font-semibold text-slate-900';
+    title.className = 'truncate text-[0.95rem] font-semibold text-foreground';
     title.textContent = note.title.trim() || i18n.t('notes.untitled');
     selectButton.appendChild(title);
 
     const bodyText = note.body.trim();
     if (bodyText) {
-      const snippet = bodyText.length > 120 ? `${bodyText.slice(0, 117)}...` : bodyText;
+      const snippet =
+        bodyText.length > 120 ? `${bodyText.slice(0, 117)}...` : bodyText;
       const body = document.createElement('p');
-      body.className = 'mt-1 line-clamp-2 text-sm leading-5 text-slate-500';
+      body.className =
+        'mt-1 line-clamp-2 text-sm leading-5 text-muted-foreground';
       body.textContent = snippet;
       selectButton.appendChild(body);
     }
@@ -300,7 +308,7 @@ export class NotesMobileFullscreenView {
     actions.appendChild(pinButton);
     actions.appendChild(
       this.options.createActionMenu(note, 'sidebar', {
-        buttonClassName: 'text-slate-500',
+        buttonClassName: 'text-muted-foreground',
       })
     );
 
@@ -312,7 +320,7 @@ export class NotesMobileFullscreenView {
     const { i18n } = this.options;
     const note = state.selectedNote;
     const wrap = document.createElement('div');
-    wrap.className = 'flex min-h-0 flex-1 flex-col bg-white';
+    wrap.className = 'flex min-h-0 flex-1 flex-col bg-card';
 
     if (!note) {
       return wrap;
@@ -328,7 +336,7 @@ export class NotesMobileFullscreenView {
     titleInput.value = state.titleValue;
     titleInput.placeholder = i18n.t('notes.titlePlaceholder');
     titleInput.className =
-      'w-full border-none bg-transparent px-0 text-[1.7rem] font-semibold tracking-tight text-slate-900 outline-none placeholder:text-slate-300';
+      'w-full border-none bg-transparent px-0 text-[1.7rem] font-semibold tracking-tight text-foreground outline-none placeholder:text-muted-foreground';
     titleInput.addEventListener('input', () => {
       this.options.onTitleInput(titleInput.value);
     });
@@ -351,7 +359,7 @@ export class NotesMobileFullscreenView {
     this.options.onBodyInputMount(this.bodyEditor.getInputElement());
 
     const metaRow = document.createElement('div');
-    metaRow.className = 'mt-4 px-1 text-xs text-slate-400';
+    metaRow.className = 'mt-4 px-1 text-xs text-muted-foreground';
     const updated = document.createElement('span');
     updated.textContent = state.updatedText;
     metaRow.appendChild(updated);

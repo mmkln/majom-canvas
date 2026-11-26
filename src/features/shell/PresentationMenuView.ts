@@ -31,7 +31,7 @@ const PRESENTATION_MENU_HANDLE_HIDE_SCALE = 0.88;
 const PRESENTATION_MENU_HANDLE_HIDE_TRANSLATE_Y_PX = 10;
 const PRESENTATION_MENU_ICON_STROKE_WIDTH = 2.25;
 const PRESENTATION_MENU_ACCESSORY_BUTTON_CLASS =
-  'rounded-[9px] text-slate-600 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100';
+  'rounded-[9px] text-secondary-foreground hover:bg-surface-hover hover:text-foreground active:bg-surface-muted';
 
 type PresentationMenuViewCallbacks = {
   onIntentZoneEnter: () => void;
@@ -146,7 +146,9 @@ export class PresentationMenuView {
       className: `hidden shrink-0 relative overflow-visible ${PRESENTATION_MENU_ACCESSORY_BUTTON_CLASS}`,
     });
     this.pinButton.dataset.role = 'presentation-menu-pin';
-    this.pinButton.style.display = this.autoCollapseEnabled ? 'inline-flex' : 'none';
+    this.pinButton.style.display = this.autoCollapseEnabled
+      ? 'inline-flex'
+      : 'none';
     this.pinIndicator = document.createElement('span');
     this.pinIndicator.setAttribute('aria-hidden', 'true');
     this.pinIndicator.style.position = 'absolute';
@@ -164,8 +166,7 @@ export class PresentationMenuView {
     this.pinButton.append(this.pinIndicator);
 
     this.controlsAccessory = document.createElement('div');
-    this.controlsAccessory.dataset.role =
-      'presentation-menu-panel-accessory';
+    this.controlsAccessory.dataset.role = 'presentation-menu-panel-accessory';
     this.controlsAccessory.style.display = 'inline-flex';
     this.controlsAccessory.style.alignItems = 'center';
     this.controlsAccessory.style.gap = '6px';
@@ -232,7 +233,11 @@ export class PresentationMenuView {
     this.element.style.transform = 'translateX(-50%)';
     this.element.style.zIndex = '45';
     this.element.style.pointerEvents = 'none';
-    this.element.append(this.controls.element, this.intentZone, this.handleDock);
+    this.element.append(
+      this.controls.element,
+      this.intentZone,
+      this.handleDock
+    );
     this.controls.element.style.willChange = 'transform, opacity';
     this.controls.element.style.transformOrigin = 'center bottom';
 
@@ -252,8 +257,14 @@ export class PresentationMenuView {
       'mouseleave',
       this.callbacks.onIntentZoneLeave
     );
-    this.handleButton.addEventListener('mouseenter', this.callbacks.onPeekEnter);
-    this.handleButton.addEventListener('mouseleave', this.callbacks.onPeekLeave);
+    this.handleButton.addEventListener(
+      'mouseenter',
+      this.callbacks.onPeekEnter
+    );
+    this.handleButton.addEventListener(
+      'mouseleave',
+      this.callbacks.onPeekLeave
+    );
     this.handleButton.addEventListener('click', this.callbacks.onHandleClick);
     this.pinButton.addEventListener('click', this.callbacks.onPinClick);
     this.element.addEventListener(
@@ -296,9 +307,18 @@ export class PresentationMenuView {
       'mouseleave',
       this.callbacks.onIntentZoneLeave
     );
-    this.handleButton.removeEventListener('mouseenter', this.callbacks.onPeekEnter);
-    this.handleButton.removeEventListener('mouseleave', this.callbacks.onPeekLeave);
-    this.handleButton.removeEventListener('click', this.callbacks.onHandleClick);
+    this.handleButton.removeEventListener(
+      'mouseenter',
+      this.callbacks.onPeekEnter
+    );
+    this.handleButton.removeEventListener(
+      'mouseleave',
+      this.callbacks.onPeekLeave
+    );
+    this.handleButton.removeEventListener(
+      'click',
+      this.callbacks.onHandleClick
+    );
     this.pinButton.removeEventListener('click', this.callbacks.onPinClick);
     this.element.removeEventListener(
       'click',
@@ -348,9 +368,14 @@ export class PresentationMenuView {
       })
     );
 
-    this.handleButton.title = this.runtime.i18n.t('workspaceControls.showControls');
+    this.handleButton.title = this.runtime.i18n.t(
+      'workspaceControls.showControls'
+    );
     this.handleButton.setAttribute('aria-label', this.handleButton.title);
-    this.handleButton.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    this.handleButton.setAttribute(
+      'aria-expanded',
+      expanded ? 'true' : 'false'
+    );
     this.handleButton.style.width = peek
       ? `${PRESENTATION_MENU_PEEK_HANDLE_WIDTH_PX}px`
       : `${PRESENTATION_MENU_HIDDEN_HANDLE_WIDTH_PX}px`;
@@ -387,7 +412,8 @@ export class PresentationMenuView {
       ? 'translateX(-50%) translateY(0px) scale(1)'
       : `translateX(-50%) translateY(${PRESENTATION_MENU_HANDLE_HIDE_TRANSLATE_Y_PX}px) scale(${PRESENTATION_MENU_HANDLE_HIDE_SCALE})`;
 
-    this.intentZone.style.display = this.autoCollapseEnabled && peek ? 'block' : 'none';
+    this.intentZone.style.display =
+      this.autoCollapseEnabled && peek ? 'block' : 'none';
 
     setIconButtonContent(
       this.pinButton,
@@ -405,11 +431,11 @@ export class PresentationMenuView {
     this.pinButton.setAttribute('aria-pressed', pinned ? 'true' : 'false');
     this.pinButton.style.display =
       this.autoCollapseEnabled && expanded ? 'inline-flex' : 'none';
-    this.pinButton.classList.toggle('bg-indigo-50', pinned);
-    this.pinButton.classList.toggle('text-indigo-700', pinned);
-    this.pinButton.classList.toggle('hover:bg-indigo-50', pinned);
-    this.pinButton.classList.toggle('hover:text-indigo-700', pinned);
-    this.pinButton.classList.toggle('active:bg-indigo-100', pinned);
+    this.pinButton.classList.toggle('bg-primary-subtle', pinned);
+    this.pinButton.classList.toggle('text-primary-emphasis', pinned);
+    this.pinButton.classList.toggle('hover:bg-primary-subtle', pinned);
+    this.pinButton.classList.toggle('hover:text-primary-emphasis', pinned);
+    this.pinButton.classList.toggle('active:bg-primary-subtle', pinned);
     this.pinIndicator.style.opacity = pinned ? '1' : '0';
     this.pinIndicator.style.transform = pinned
       ? 'translateX(-50%) scaleX(1)'

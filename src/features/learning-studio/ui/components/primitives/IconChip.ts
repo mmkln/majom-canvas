@@ -1,4 +1,7 @@
-import { createIcon, type IconName } from '../../../../../ui-lib/src/hud/icons.ts';
+import {
+  createIcon,
+  type IconName,
+} from '../../../../../ui-lib/src/hud/icons.ts';
 
 type IconChipTone =
   | 'neutral'
@@ -22,16 +25,16 @@ export function IconChip(options: IconChipOptions): HTMLSpanElement {
   const tone = options.tone ?? 'neutral';
   const toneClass =
     tone === 'dark'
-      ? 'bg-slate-900 text-white'
+      ? 'bg-neutral-solid text-primary-foreground'
       : tone === 'info'
-        ? 'bg-sky-100 text-sky-600'
+        ? 'bg-info-subtle text-info-emphasis'
         : tone === 'success'
-          ? 'bg-emerald-100 text-emerald-600'
+          ? 'bg-success-subtle text-success-emphasis'
           : tone === 'warning'
-            ? 'bg-amber-100 text-amber-600'
+            ? 'bg-warning-subtle text-warning-emphasis'
             : tone === 'danger'
-              ? 'bg-rose-100 text-rose-600'
-              : 'bg-slate-100 text-slate-600';
+              ? 'bg-destructive-subtle text-destructive-emphasis'
+              : 'bg-surface-muted text-secondary-foreground';
 
   const element = document.createElement('span');
   element.className = [

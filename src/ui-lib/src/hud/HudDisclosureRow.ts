@@ -61,13 +61,12 @@ export function createHudDisclosureRow(
   label.textContent = options.label;
   textWrap.appendChild(label);
 
-  const description = typeof options.description === 'string'
-    ? options.description.trim()
-    : '';
+  const description =
+    typeof options.description === 'string' ? options.description.trim() : '';
   if (description.length > 0) {
     const descriptionEl = document.createElement('span');
     descriptionEl.className =
-      'text-[13px] font-normal leading-5 text-slate-500';
+      'text-[13px] font-normal leading-5 text-muted-foreground';
     descriptionEl.textContent = description;
     textWrap.appendChild(descriptionEl);
   }

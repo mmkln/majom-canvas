@@ -79,8 +79,7 @@ export const rue: AppTranslations = {
   'profileSettings.account.lastName': 'Призвище',
   'profileSettings.account.username': 'Юзернейм',
   'profileSettings.account.email': 'Email',
-  'profileSettings.account.currentUsernameDescription':
-    'Теперішнє: {username}',
+  'profileSettings.account.currentUsernameDescription': 'Теперішнє: {username}',
   'profileSettings.account.currentDetailsDescription': '{username} · {email}',
   'profileSettings.account.panelDescription':
     'Зміньте имя, призвище, юзернейм і email, котры ся ужывають на тім рахунку.',
@@ -109,10 +108,8 @@ export const rue: AppTranslations = {
   'profileSettings.security.saveError': 'Не удало ся змінити гесло.',
   'profileSettings.security.oldPasswordRequired':
     'Теперішнє гесло є обовязкове.',
-  'profileSettings.security.newPasswordRequired':
-    'Нове гесло є обовязкове.',
-  'profileSettings.security.confirmPasswordRequired':
-    'Потвердьте нове гесло.',
+  'profileSettings.security.newPasswordRequired': 'Нове гесло є обовязкове.',
+  'profileSettings.security.confirmPasswordRequired': 'Потвердьте нове гесло.',
   'profileSettings.security.passwordMinLength':
     'Нове гесло мусить мати найменше 8 знаків.',
   'profileSettings.security.passwordHint': 'Ужыйте найменше 8 знаків.',
@@ -123,8 +120,14 @@ export const rue: AppTranslations = {
     'Выбери язык, котрый буде ужывати ся в цїлій аплікації.',
   'profileSettings.language.appLanguage': 'Язык аплікації',
   'profileSettings.language.saved': 'Язык змінено.',
-  'profileSettings.language.saveError':
-    'Не подало ся уложити зміны языка.',
+  'profileSettings.language.saveError': 'Не подало ся уложити зміны языка.',
+  'profileSettings.theme.title': 'Тема',
+  'profileSettings.theme.description':
+    'Выбери, як Majom має выглядати на цьому пристрою.',
+  'profileSettings.theme.label': 'Тема інтерфейсу',
+  'profileSettings.theme.system': 'Системна',
+  'profileSettings.theme.light': 'Світла',
+  'profileSettings.theme.dark': 'Темна',
   'profileSettings.appearance.title': 'Выгляд workspace-у',
   'profileSettings.appearance.description':
     'Выбери тло, котре буде ужывати ся у workspace-і.',
@@ -142,8 +145,7 @@ export const rue: AppTranslations = {
   'profileSettings.appearance.pickerSubtitle':
     'Переглянь доступны тла і подиви ся на выбране перед приміньом у workspace-і.',
   'profileSettings.appearance.searchPlaceholder': 'Шукати тла',
-  'profileSettings.appearance.searchResults':
-    'Показано {visible} з {total}',
+  'profileSettings.appearance.searchResults': 'Показано {visible} з {total}',
   'profileSettings.appearance.searchEmpty':
     'Нич не пасує до теперішнёго пошуку.',
   'profileSettings.appearance.current': 'Теперішнє',
@@ -151,8 +153,7 @@ export const rue: AppTranslations = {
   'profileSettings.appearance.selected': 'Выбране',
   'profileSettings.appearance.selectWallpaper': 'Выбрати тло {id}',
   'profileSettings.appearance.saved': 'Тло змінено.',
-  'profileSettings.appearance.saveError':
-    'Не подало ся уложити зміны тла.',
+  'profileSettings.appearance.saveError': 'Не подало ся уложити зміны тла.',
   'profileSettings.danger.title': 'Небезпечна зона',
   'profileSettings.danger.description':
     'Тут суть деструктивны дїї над рахунком, котры хоснують явне підтверджіня.',
@@ -183,8 +184,7 @@ export const rue: AppTranslations = {
   'header.toggleTimeClusteringPanel':
     'Указати або скрыти панель часовых кластерів',
   'habits.confirmArchive': 'Архівовати звык "{title}"?',
-  'habits.create.description':
-    'Додай звык, котрый хочеш робити день у день.',
+  'habits.create.description': 'Додай звык, котрый хочеш робити день у день.',
   'habits.create.placeholder': 'Назва звыку',
   'habits.create.title': 'Новый звык',
   'habits.createFirst': 'Створити першый звык',
@@ -214,8 +214,7 @@ export const rue: AppTranslations = {
   'habits.error.priority': 'Не подало ся змінити пріорітет звыку.',
   'habits.error.rename': 'Не подало ся змінити назву звыку.',
   'habits.error.restore': 'Не подало ся вернути звык.',
-  'habits.error.toggleCompletion':
-    'Не подало ся змінити статус звыку.',
+  'habits.error.toggleCompletion': 'Не подало ся змінити статус звыку.',
   'habits.loading': 'Загружають ся звыкы...',
   'habits.manage.description':
     'Міняй назвы звыків, справляй недавну історію та керуй архівом, не нарушуючи днешный ритм.',
@@ -285,7 +284,8 @@ export const rue: AppTranslations = {
   'notes.updatedAt': 'Обновлено {date}',
   'loading.canvasFailed':
     'Не подало ся загрузити данны canvas-у. Спробуй знова.',
-  'login.accessLimited': 'Приступ є теперь обмедженый, покы Majom є в раннім розвою.',
+  'login.accessLimited':
+    'Приступ є теперь обмедженый, покы Majom є в раннім розвою.',
   'login.backToOverview': 'Назад до перегляду',
   'login.caption': 'Увыйди до свого робочого простору Majom.',
   'login.errorFallback': 'Не подало ся увыйти до системы. Спробуй знова.',
@@ -362,8 +362,7 @@ export const rue: AppTranslations = {
     'Указати або скрыти панель часовых кластерів',
   'workspaceControls.unpinControls': 'Відшпилити контролі workspace-у',
   'workspaceControls.workspaceView': 'Погляд workspace-у',
-  'energyStats.chartAriaLabel':
-    'Тренд енерґії за остатнї {days} днї',
+  'energyStats.chartAriaLabel': 'Тренд енерґії за остатнї {days} днї',
   'energyStats.empty': 'Дакус не є записів о енерґії.',
   'energyStats.error': 'Не подало ся загрузити статистику енерґії.',
   'energyStats.loading': 'Загружає ся статистика енерґії...',

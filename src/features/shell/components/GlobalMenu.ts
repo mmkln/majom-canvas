@@ -138,8 +138,8 @@ export class GlobalMenu {
       container: this.element,
       panel: this.panel,
       onOpenChange: (open) => {
-        this.button.classList.toggle('bg-indigo-50', open);
-        this.button.classList.toggle('text-indigo-700', open);
+        this.button.classList.toggle('bg-primary-subtle', open);
+        this.button.classList.toggle('text-primary-emphasis', open);
         if (!open) {
           this.localeSubmenu?.close();
         }
@@ -152,9 +152,12 @@ export class GlobalMenu {
   public mount(): void {
     if (this.mounted) return;
     this.controller.mount();
-    this.disposeRuntimeSubscription = this.runtime.subscribe(() => {
-      this.refreshTranslations();
-    }, { emitCurrent: true });
+    this.disposeRuntimeSubscription = this.runtime.subscribe(
+      () => {
+        this.refreshTranslations();
+      },
+      { emitCurrent: true }
+    );
     this.authController.initialize();
     this.stateSubscription = this.authController.state$.subscribe((state) => {
       this.authState = state;
@@ -191,7 +194,10 @@ export class GlobalMenu {
 
   private refreshTranslations(): void {
     this.button.title = this.i18n.t('header.openGlobalMenu');
-    this.button.setAttribute('aria-label', this.i18n.t('header.openGlobalMenu'));
+    this.button.setAttribute(
+      'aria-label',
+      this.i18n.t('header.openGlobalMenu')
+    );
     if (this.controller.isOpen()) {
       this.renderMenu();
     }

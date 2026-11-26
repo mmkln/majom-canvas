@@ -202,16 +202,28 @@ export class HudSegmentedControl<T> {
       if (icon) {
         const customIconColor = entry.option.iconColorClassName?.trim();
         if (customIconColor && !isDisabled) {
-          toggleClassNames(icon, 'text-indigo-400 text-slate-500', false);
+          toggleClassNames(
+            icon,
+            'text-primary-emphasis text-muted-foreground',
+            false
+          );
           toggleClassNames(icon, customIconColor, true);
         } else {
-          toggleClassNames(icon, 'text-indigo-400', isActive && !isDisabled);
-          toggleClassNames(icon, 'text-slate-500', !isActive && !isDisabled);
+          toggleClassNames(
+            icon,
+            'text-primary-emphasis',
+            isActive && !isDisabled
+          );
+          toggleClassNames(
+            icon,
+            'text-muted-foreground',
+            !isActive && !isDisabled
+          );
           if (customIconColor) {
             toggleClassNames(icon, customIconColor, false);
           }
         }
-        toggleClassNames(icon, 'text-slate-300', isDisabled);
+        toggleClassNames(icon, 'text-muted-foreground', isDisabled);
       }
     });
   }

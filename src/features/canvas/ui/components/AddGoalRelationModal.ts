@@ -15,7 +15,11 @@ import {
   setTextButtonState,
 } from '../primitives/index.ts';
 import { createIcon } from '../icons.ts';
-import { AddGoalRelationController, type AddGoalRelationSearchPage, type AddGoalRelationSelection } from '../addGoalRelationController.ts';
+import {
+  AddGoalRelationController,
+  type AddGoalRelationSearchPage,
+  type AddGoalRelationSelection,
+} from '../addGoalRelationController.ts';
 import {
   getGoalRelationSemanticOptions,
   type GoalRelationSemanticOption,
@@ -83,7 +87,7 @@ export class AddGoalRelationModal {
     });
     const currentGoalValue = document.createElement('div');
     currentGoalValue.className =
-      'rounded-2xl bg-slate-100/80 px-3.5 py-3 text-sm font-medium text-slate-700';
+      'rounded-2xl bg-surface-muted/80 px-3.5 py-3 text-sm font-medium text-secondary-foreground';
     currentGoalValue.textContent = this.options.currentGoalTitle;
     currentGoalField.setControl(currentGoalValue);
     content.appendChild(currentGoalField.element);
@@ -94,7 +98,9 @@ export class AddGoalRelationModal {
     const getRelationIconClassName = (
       option: (typeof relationOptions)[number] | null
     ): string =>
-      option?.value === 'relates_to' ? 'shrink-0 text-slate-500' : 'shrink-0';
+      option?.value === 'relates_to'
+        ? 'shrink-0 text-muted-foreground'
+        : 'shrink-0';
 
     const relationSelect = new StaticDropdownSelect({
       value: null as (typeof relationOptions)[number] | null,
@@ -111,7 +117,7 @@ export class AddGoalRelationModal {
         });
         leadingIcon.className.baseVal = selected
           ? getRelationIconClassName(selected)
-          : 'shrink-0 text-slate-400';
+          : 'shrink-0 text-muted-foreground';
         leadingIcon.setAttribute('aria-hidden', 'true');
 
         if (selected) {
@@ -126,7 +132,7 @@ export class AddGoalRelationModal {
 
         const placeholder = document.createElement('div');
         placeholder.className =
-          'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100';
+          'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-surface-muted';
         placeholder.appendChild(leadingIcon);
         return placeholder;
       },
@@ -153,7 +159,9 @@ export class AddGoalRelationModal {
       label: runtime.i18n.t('planningDetails.goal.addRelation.targetGoal'),
     });
     const goalSelect = new SearchDropdownSelect<Goal>({
-      placeholder: runtime.i18n.t('planningDetails.goal.addRelation.chooseGoal'),
+      placeholder: runtime.i18n.t(
+        'planningDetails.goal.addRelation.chooseGoal'
+      ),
       searchPlaceholder: runtime.i18n.t(
         'planningDetails.goal.addRelation.searchPlaceholder'
       ),
@@ -163,7 +171,9 @@ export class AddGoalRelationModal {
       loadingLabel: runtime.i18n.t(
         'planningDetails.goal.addRelation.searchLoading'
       ),
-      emptyLabel: runtime.i18n.t('planningDetails.goal.addRelation.searchEmpty'),
+      emptyLabel: runtime.i18n.t(
+        'planningDetails.goal.addRelation.searchEmpty'
+      ),
       hintLabel: runtime.i18n.t('planningDetails.goal.addRelation.searchHint'),
       errorFallbackLabel: runtime.i18n.t(
         'planningDetails.goal.addRelation.searchFailed'
@@ -231,8 +241,9 @@ export class AddGoalRelationModal {
       const state = controller.getState();
       goalSelect.setSelected(state.selectedGoal);
       relationSelect.setSelected(
-        relationOptions.find((option) => option.value === state.selectedSemantic) ??
-          null
+        relationOptions.find(
+          (option) => option.value === state.selectedSemantic
+        ) ?? null
       );
       syncMessage();
       syncCreateButton();

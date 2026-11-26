@@ -54,8 +54,7 @@ export class SearchSelect extends Component<SearchSelectProps> {
       variant: 'default',
       value: initialLabel,
       placeholder: this.props.placeholder ?? 'Search items...',
-      className:
-        '!h-12 !rounded-xl !px-3.5 !text-sm !leading-5 !shadow-none',
+      className: '!h-12 !rounded-xl !px-3.5 !text-sm !leading-5 !shadow-none',
       onInput: (value: string) => this.filterItems(value),
     });
 

@@ -68,7 +68,10 @@ function createCollapsedButton(
   });
 
   if (options.collapsedIcon) {
-    const icon = createIcon(options.collapsedIcon, { size: 15, strokeWidth: 2 });
+    const icon = createIcon(options.collapsedIcon, {
+      size: 15,
+      strokeWidth: 2,
+    });
     icon.setAttribute('aria-hidden', 'true');
     button.replaceChildren(
       icon,
@@ -80,9 +83,10 @@ function createCollapsedButton(
   return button;
 }
 
-function createExpandedForm(
-  options: InlineComposerOptions
-): { form: HTMLFormElement; textarea: HTMLTextAreaElement } {
+function createExpandedForm(options: InlineComposerOptions): {
+  form: HTMLFormElement;
+  textarea: HTMLTextAreaElement;
+} {
   const form = document.createElement('form');
   form.className = options.classNames.expandedForm;
   markDragIgnored(form, options.dragIgnoreDatasetKey);

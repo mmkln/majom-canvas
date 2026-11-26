@@ -256,7 +256,7 @@ function setMenuButtonIconOnly(
 
 function syncHeaderMenuButtonOpenState(menu: MenuButton, open: boolean): void {
   const button = menu.getButtonElement();
-  button.classList.remove('!bg-slate-100', '!text-slate-800');
+  button.classList.remove('!bg-surface-muted', '!text-foreground');
   button.dataset.boardsHeaderMenuOpen = open ? 'true' : 'false';
 }
 
@@ -5359,7 +5359,7 @@ export class BoardsView {
       );
 
       const message = document.createElement('p');
-      message.className = 'text-sm leading-relaxed text-slate-600';
+      message.className = 'text-sm leading-relaxed text-secondary-foreground';
       message.id = `delete-card-confirm-message-${Math.random()
         .toString(36)
         .slice(2, 9)}`;

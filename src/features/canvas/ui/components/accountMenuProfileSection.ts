@@ -10,7 +10,7 @@ export function createAccountMenuProfileSection(
 ): HTMLElement[] {
   if (isUserLoading) {
     const loadingRow = document.createElement('div');
-    loadingRow.className = 'px-4 py-3 text-sm text-slate-500';
+    loadingRow.className = 'px-4 py-3 text-sm text-muted-foreground';
     loadingRow.textContent = options.loadingLabel ?? 'Loading account...';
     return [loadingRow, createDivider()];
   }
@@ -24,11 +24,11 @@ export function createAccountMenuProfileSection(
 
   const userName = document.createElement('div');
   userName.className =
-    'truncate text-sm font-semibold leading-5 tracking-tight text-slate-900';
+    'truncate text-sm font-semibold leading-5 tracking-tight text-foreground';
   userName.textContent = user.username;
 
   const userEmail = document.createElement('div');
-  userEmail.className = 'truncate text-sm leading-5 text-slate-500';
+  userEmail.className = 'truncate text-sm leading-5 text-muted-foreground';
   userEmail.textContent = user.email;
 
   userInfo.append(userName, userEmail);

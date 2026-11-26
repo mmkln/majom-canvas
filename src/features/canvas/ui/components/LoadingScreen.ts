@@ -55,7 +55,7 @@ export class LoadingScreen {
 
     this.root = document.createElement('div');
     this.root.className =
-      'fixed inset-0 z-[205] hidden items-center justify-center bg-[linear-gradient(to_bottom,#ffffff,#f8fafc)] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]';
+      'fixed inset-0 z-[205] hidden items-center justify-center bg-[linear-gradient(to_bottom,var(--surface-base),var(--surface-canvas))] px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]';
     this.root.style.left = GLOBAL_APP_SIDEBAR_OFFSET_CSS_VALUE;
 
     const content = document.createElement('section');
@@ -71,17 +71,17 @@ export class LoadingScreen {
 
     const lineTrack = document.createElement('div');
     lineTrack.className =
-      'relative h-1.5 w-full max-w-56 overflow-hidden rounded-full bg-slate-200';
+      'relative h-1.5 w-full max-w-56 overflow-hidden rounded-full bg-surface-active';
 
     this.lineFill = document.createElement('div');
     this.lineFill.className =
-      'majom-loading-line-fill absolute left-0 top-0 h-full w-2/5 rounded-full bg-slate-700/85';
+      'majom-loading-line-fill absolute left-0 top-0 h-full w-2/5 rounded-full bg-muted-foreground/85';
     this.lineFill.style.animation = 'majom-loading-slide 1.05s linear infinite';
     lineTrack.appendChild(this.lineFill);
 
     this.message = document.createElement('p');
     this.message.className =
-      'mt-3 hidden text-center text-xs leading-5 text-rose-700';
+      'mt-3 hidden text-center text-xs leading-5 text-destructive-emphasis';
 
     this.actions = document.createElement('div');
     this.actions.className = 'mt-2 hidden';
@@ -89,7 +89,7 @@ export class LoadingScreen {
     this.retryButton = document.createElement('button');
     this.retryButton.type = 'button';
     this.retryButton.className =
-      'inline-flex h-10 items-center justify-center rounded-md border border-slate-300 px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100';
+      'inline-flex h-10 items-center justify-center rounded-md border border-strong-border px-4 text-sm font-medium text-secondary-foreground transition-colors hover:bg-surface-muted';
     this.retryButton.textContent = this.i18n.t('common.retry');
     this.actions.appendChild(this.retryButton);
 
@@ -136,13 +136,13 @@ export class LoadingScreen {
     const loading = this.state === 'loading';
 
     if (loading) {
-      this.lineFill.classList.remove('bg-rose-600/85');
-      this.lineFill.classList.add('bg-slate-700/85');
+      this.lineFill.classList.remove('bg-destructive/85');
+      this.lineFill.classList.add('bg-muted-foreground/85');
       this.lineFill.style.animation =
         'majom-loading-slide 1.05s linear infinite';
     } else {
-      this.lineFill.classList.remove('bg-slate-700/85');
-      this.lineFill.classList.add('bg-rose-600/85');
+      this.lineFill.classList.remove('bg-muted-foreground/85');
+      this.lineFill.classList.add('bg-destructive/85');
       this.lineFill.style.animation = 'none';
       this.lineFill.style.transform = 'translateX(0)';
       this.lineFill.style.width = '100%';
@@ -162,9 +162,12 @@ export class LoadingScreen {
       parent.appendChild(this.root);
     }
     if (!this.disposeRuntimeSubscription) {
-      this.disposeRuntimeSubscription = this.runtime.subscribe(() => {
-        this.refreshTranslations();
-      }, { emitCurrent: true });
+      this.disposeRuntimeSubscription = this.runtime.subscribe(
+        () => {
+          this.refreshTranslations();
+        },
+        { emitCurrent: true }
+      );
     }
     this.root.classList.remove('hidden');
     this.root.classList.add('flex');

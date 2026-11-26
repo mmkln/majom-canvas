@@ -108,7 +108,7 @@ describe('AiAssistantStructuredResultModel', () => {
         readinessScore: 55,
         findings: [],
       })
-    ).toBe('#b91c1c');
+    ).toBe('var(--status-danger-foreground)');
   });
 
   it('builds button models with shared CTA state semantics', () => {
@@ -197,7 +197,11 @@ describe('AiAssistantStructuredResultModel', () => {
       },
     ];
 
-    const entryModel = buildAiAssistantActionEntryModel(actions[0], context, true);
+    const entryModel = buildAiAssistantActionEntryModel(
+      actions[0],
+      context,
+      true
+    );
     const groupModel = buildAiAssistantGroupedActionCardModel(
       actions,
       context,
@@ -228,5 +232,4 @@ describe('AiAssistantStructuredResultModel', () => {
       },
     });
   });
-
 });

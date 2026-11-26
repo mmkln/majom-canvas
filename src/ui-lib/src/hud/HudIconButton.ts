@@ -79,7 +79,8 @@ class HudIconButton extends HudButtonBase {
     });
     icon.setAttribute('aria-hidden', 'true');
     if (options.iconClassName) {
-      icon.className.baseVal = `${icon.className.baseVal} ${options.iconClassName}`.trim();
+      icon.className.baseVal =
+        `${icon.className.baseVal} ${options.iconClassName}`.trim();
     }
     this.contentSlot.appendChild(icon);
     this.getElement().appendChild(this.contentSlot);
@@ -150,7 +151,9 @@ export function setHudIconButtonContent(
     return;
   }
 
-  const slot = button.querySelector<HTMLElement>('[data-hud-icon-button-content="true"]');
+  const slot = button.querySelector<HTMLElement>(
+    '[data-hud-icon-button-content="true"]'
+  );
   if (slot) {
     slot.replaceChildren(content);
     return;

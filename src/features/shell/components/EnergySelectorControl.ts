@@ -190,7 +190,10 @@ export class EnergySelectorControl {
       panel: this.energyMenuPanel,
       onOpenChange: (open) => {
         this.menuOpen = open;
-        this.energyButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+        this.energyButton.setAttribute(
+          'aria-expanded',
+          open ? 'true' : 'false'
+        );
         if (open) {
           this.renderEnergyMenuItems();
         }
@@ -247,9 +250,8 @@ export class EnergySelectorControl {
   }
 
   private createInlineButton(): HTMLButtonElement {
-    const metrics = CONTROL_METRICS[
-      this.variant === 'header' ? 'header' : 'floating'
-    ];
+    const metrics =
+      CONTROL_METRICS[this.variant === 'header' ? 'header' : 'floating'];
     const button = document.createElement('button');
     button.type = 'button';
     button.title = this.i18n.t('workspaceControls.selectEnergy');
@@ -310,7 +312,10 @@ export class EnergySelectorControl {
   private renderEnergyMenuItems(): void {
     const energyState = this.runtime.getEnergyState();
     const header = this.createPickerHeader(energyState.level);
-    const options = this.createOptionGrid(energyState.level, energyState.saving);
+    const options = this.createOptionGrid(
+      energyState.level,
+      energyState.saving
+    );
     const statsItem = createDropdownItem({
       label: this.i18n.t('workspaceControls.openEnergyStats'),
       className: '!mt-0',
@@ -348,24 +353,26 @@ export class EnergySelectorControl {
     group.className = 'flex flex-col gap-2.5 px-3 pb-3';
 
     const shell = document.createElement('div');
-    shell.className = 'relative rounded-[20px] bg-slate-100/90 px-3 py-2.5';
+    shell.className = 'relative rounded-[20px] bg-surface-muted/90 px-3 py-2.5';
 
     const terminal = document.createElement('div');
     terminal.setAttribute('aria-hidden', 'true');
     terminal.className =
-      'pointer-events-none absolute right-[-4px] top-1/2 h-5 w-1.5 -translate-y-1/2 rounded-r-full bg-slate-300/90';
+      'pointer-events-none absolute right-[-4px] top-1/2 h-5 w-1.5 -translate-y-1/2 rounded-r-full bg-surface-active/90';
 
     const rail = document.createElement('div');
     rail.className = 'grid grid-cols-5 items-end gap-1.5';
 
     const hint = document.createElement('div');
-    hint.className = 'flex items-center justify-center gap-1.5 text-xs font-medium text-slate-600';
+    hint.className =
+      'flex items-center justify-center gap-1.5 text-xs font-medium text-secondary-foreground';
     const hintEmoji = document.createElement('span');
     hintEmoji.className = 'text-base leading-none';
     const hintLabel = document.createElement('span');
     hint.append(hintEmoji, hintLabel);
 
-    const buttons: Array<{ level: EnergyLevel; button: HTMLButtonElement }> = [];
+    const buttons: Array<{ level: EnergyLevel; button: HTMLButtonElement }> =
+      [];
     const fallbackLevel = currentLevel ?? EnergyLevel.NEUTRAL;
 
     const applyPreviewLevel = (level: EnergyLevel): void => {
@@ -373,10 +380,13 @@ export class EnergySelectorControl {
       const previewIndex = ENERGY_LEVELS.indexOf(level);
       buttons.forEach(({ level: buttonLevel, button }, index) => {
         const active = index <= previewIndex;
-        button.style.background = active ? fillColor : 'rgba(226, 232, 240, 0.92)';
+        button.style.background = active
+          ? fillColor
+          : 'rgba(226, 232, 240, 0.92)';
         button.style.boxShadow = 'none';
         button.style.opacity = active ? '1' : '0.82';
-        button.style.transform = buttonLevel === level ? 'scaleY(1.03)' : 'none';
+        button.style.transform =
+          buttonLevel === level ? 'scaleY(1.03)' : 'none';
         button.style.filter = buttonLevel === level ? 'saturate(1.03)' : 'none';
         button.dataset.active = active ? 'true' : 'false';
         button.dataset.current = buttonLevel === level ? 'true' : 'false';
@@ -398,7 +408,7 @@ export class EnergySelectorControl {
       button.title = `${ENERGY_HINT_EMOJI[level]} ${this.getEnergyLabel(level)}`;
       button.setAttribute('aria-label', this.getEnergyLabel(level));
       button.className =
-        'h-14 min-w-0 self-end rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 disabled:cursor-default disabled:opacity-60';
+        'h-14 min-w-0 self-end rounded-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:opacity-60';
       button.style.transition = BATTERY_BAR_TRANSITION;
       button.style.transformOrigin = 'center bottom';
       button.addEventListener('mouseenter', () => {
@@ -467,9 +477,8 @@ export class EnergySelectorControl {
     if (this.variant === 'sidebar') {
       return;
     }
-    const metrics = CONTROL_METRICS[
-      this.variant === 'header' ? 'header' : 'floating'
-    ];
+    const metrics =
+      CONTROL_METRICS[this.variant === 'header' ? 'header' : 'floating'];
     const tone = level ? ENERGY_TONES[level] : null;
     let background = 'transparent';
     if (this.menuOpen) {
@@ -480,9 +489,10 @@ export class EnergySelectorControl {
       background = tone.triggerBackground;
     }
     this.energyButton.style.background = background;
-    this.energyButton.style.color = this.menuOpen || this.triggerHovered
-      ? metrics.hoverColor
-      : metrics.inactiveColor;
+    this.energyButton.style.color =
+      this.menuOpen || this.triggerHovered
+        ? metrics.hoverColor
+        : metrics.inactiveColor;
   }
 
   private createEnergyVisual(
@@ -551,11 +561,17 @@ export class EnergySelectorControl {
       strokeWidth: shellStroke,
       radius: shellRadius,
     });
-    appendRect(compact ? 20.55 : 20.7, compact ? 9 : 9.25, compact ? 1.95 : 1.7, compact ? 6 : 5.5, {
-      fill: outlineColor,
-      radius: compact ? 1 : 0.9,
-      opacity: compact ? 1 : 0.9,
-    });
+    appendRect(
+      compact ? 20.55 : 20.7,
+      compact ? 9 : 9.25,
+      compact ? 1.95 : 1.7,
+      compact ? 6 : 5.5,
+      {
+        fill: outlineColor,
+        radius: compact ? 1 : 0.9,
+        opacity: compact ? 1 : 0.9,
+      }
+    );
 
     const barWidth = compact ? 2.28 : 2.2;
     const barGap = compact ? 0.6 : 0.7;
@@ -564,11 +580,17 @@ export class EnergySelectorControl {
     const barHeight = compact ? 7.8 : 6.4;
     const barRadius = compact ? 1 : 0.9;
     for (let index = 0; index < 5; index += 1) {
-      appendRect(startX + index * (barWidth + barGap), barY, barWidth, barHeight, {
-        fill: index < filledBars ? fillColor : emptyBarColor,
-        radius: barRadius,
-        opacity: index < filledBars ? 1 : compact ? 0.92 : 1,
-      });
+      appendRect(
+        startX + index * (barWidth + barGap),
+        barY,
+        barWidth,
+        barHeight,
+        {
+          fill: index < filledBars ? fillColor : emptyBarColor,
+          radius: barRadius,
+          opacity: index < filledBars ? 1 : compact ? 0.92 : 1,
+        }
+      );
     }
 
     return svg;

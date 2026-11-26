@@ -9,6 +9,7 @@ vi.mock('../config/environment.ts', () => ({
 
 vi.mock('../config/env/index.ts', () => ({
   BOARDS_DEV_ENABLED: false,
+  FLOWS_ENABLED: false,
   IS_DEVELOPMENT_MODE: true,
   KANBAN_DEV_ENABLED: true,
   LEARNING_STUDIO_DEV_ENABLED: true,
@@ -44,7 +45,9 @@ describe('GlobalAppHeader sidebar energy placement', () => {
         }),
       },
     });
-    const header = new GlobalAppHeader(runtime) as unknown as GlobalAppHeaderAccess;
+    const header = new GlobalAppHeader(
+      runtime
+    ) as unknown as GlobalAppHeaderAccess;
 
     expect(header.element).not.toBeNull();
     expect(header.menuContainer).not.toBeNull();
@@ -55,7 +58,8 @@ describe('GlobalAppHeader sidebar energy placement', () => {
       ) ?? []
     );
     const chatButton = buttons.find(
-      (button) => button.getAttribute('aria-label') === 'Toggle AI assistant panel'
+      (button) =>
+        button.getAttribute('aria-label') === 'Toggle AI assistant panel'
     );
     const energyButton = buttons.find(
       (button) => button.getAttribute('aria-label') === 'Select energy'
@@ -90,7 +94,9 @@ describe('GlobalAppHeader sidebar energy placement', () => {
       activeCount: 6,
     });
 
-    const routinesButton = (header as GlobalAppHeaderAccess).menuContainer?.querySelector<HTMLButtonElement>(
+    const routinesButton = (
+      header as GlobalAppHeaderAccess
+    ).menuContainer?.querySelector<HTMLButtonElement>(
       'button[aria-label="Open routines"]'
     );
     const badge = routinesButton?.querySelector<HTMLSpanElement>(

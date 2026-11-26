@@ -6,10 +6,7 @@ import {
 } from '../../../ui-lib/src/hud/index.ts';
 import { StaticDropdownSelect } from '../../../ui-lib/src/components/StaticDropdownSelect.ts';
 import { createIcon } from '../../canvas/ui/icons.ts';
-import {
-  Status,
-  type Habit,
-} from '../../../majom-wrapper/interfaces/index.ts';
+import { Status, type Habit } from '../../../majom-wrapper/interfaces/index.ts';
 import type { AppTranslationKey, I18nService } from '../../../i18n/index.ts';
 import { AppRuntime, createAppRuntime } from '../../../app-runtime/index.ts';
 import { ShellHabitsService } from '../services/ShellHabitsService.ts';
@@ -62,11 +59,11 @@ const HABIT_PRIORITY_ICON_MAP: Record<
   highest: 'chevron-double-up',
 };
 const HABIT_PRIORITY_ICON_TONE_CLASS: Record<UiPriority, string> = {
-  lowest: 'text-sky-500',
-  low: 'text-sky-500',
+  lowest: 'text-info-emphasis',
+  low: 'text-info-emphasis',
   medium: 'text-orange-500',
-  high: 'text-red-500',
-  highest: 'text-red-500',
+  high: 'text-destructive-emphasis',
+  highest: 'text-destructive-emphasis',
 };
 
 export type HabitsQuickStatusSnapshot = {
@@ -101,11 +98,7 @@ function buildRecentDays(i18n: I18nService, size: number): HabitDay[] {
   for (let offset = 0; offset < size; offset += 1) {
     days.push(
       buildHabitDay(
-        new Date(
-          now.getFullYear(),
-          now.getMonth(),
-          now.getDate() - offset
-        ),
+        new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset),
         i18n
       )
     );
@@ -418,7 +411,9 @@ export class HabitsQuickModal {
   private compareRows(left: HabitRowState, right: HabitRowState): number {
     if (this.sortMode === 'priority') {
       const leftRank = this.getPriorityRank(this.getHabitPriority(left.habit));
-      const rightRank = this.getPriorityRank(this.getHabitPriority(right.habit));
+      const rightRank = this.getPriorityRank(
+        this.getHabitPriority(right.habit)
+      );
       const rankDiff =
         this.prioritySortDirection === 'desc'
           ? rightRank - leftRank
@@ -458,12 +453,12 @@ export class HabitsQuickModal {
 
     const row = document.createElement('div');
     row.className =
-      'flex flex-col-reverse gap-2 border-t border-slate-200 pt-3 pb-[max(0.25rem,env(safe-area-inset-bottom))] md:flex-row md:justify-end md:border-t-0 md:pt-0 md:pb-0';
+      'flex flex-col-reverse gap-2 border-t border-border pt-3 pb-[max(0.25rem,env(safe-area-inset-bottom))] md:flex-row md:justify-end md:border-t-0 md:pt-0 md:pb-0';
 
     const closeButton = document.createElement('button');
     closeButton.type = 'button';
     closeButton.className =
-      'inline-flex h-11 w-full items-center justify-center rounded-lg px-4 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800 md:h-9 md:w-auto md:min-w-[104px]';
+      'inline-flex h-11 w-full items-center justify-center rounded-lg px-4 text-sm font-medium text-secondary-foreground transition-colors hover:bg-surface-muted hover:text-foreground md:h-9 md:w-auto md:min-w-[104px]';
     closeButton.textContent = this.i18n.t('common.close');
     closeButton.addEventListener('click', () => this.close());
 
@@ -480,11 +475,11 @@ export class HabitsQuickModal {
 
     const summaryBadge = document.createElement('div');
     summaryBadge.className =
-      'inline-flex min-h-9 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600';
+      'inline-flex min-h-9 items-center gap-2 rounded-full border border-border bg-surface-hover px-3 py-1 text-xs font-medium text-secondary-foreground';
 
     const doneBadge = document.createElement('span');
     doneBadge.className =
-      'inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-700';
+      'inline-flex items-center gap-1.5 rounded-full bg-success-subtle px-2.5 py-1 text-success-emphasis';
     const doneIcon = createIcon('check-circle', { size: 14, strokeWidth: 1.9 });
     doneIcon.setAttribute('aria-hidden', 'true');
     doneBadge.append(
@@ -496,7 +491,7 @@ export class HabitsQuickModal {
 
     const leftBadge = document.createElement('span');
     leftBadge.className =
-      'inline-flex items-center gap-1.5 rounded-full bg-slate-200/70 px-2.5 py-1 text-slate-700';
+      'inline-flex items-center gap-1.5 rounded-full bg-surface-active/70 px-2.5 py-1 text-secondary-foreground';
     const leftIcon = createIcon('arrow-right', { size: 14, strokeWidth: 1.9 });
     leftIcon.setAttribute('aria-hidden', 'true');
     leftBadge.append(
@@ -528,12 +523,13 @@ export class HabitsQuickModal {
 
   private renderArchivedSection(): HTMLElement {
     const section = document.createElement('section');
-    section.className = 'overflow-hidden rounded-xl border border-slate-200/80 bg-white';
+    section.className =
+      'overflow-hidden rounded-xl border border-border/80 bg-card';
 
     const header = document.createElement('button');
     header.type = 'button';
     header.className =
-      'flex w-full items-center justify-between gap-3 px-3 py-2 text-left transition-colors hover:bg-slate-50';
+      'flex w-full items-center justify-between gap-3 px-3 py-2 text-left transition-colors hover:bg-surface-hover';
     header.setAttribute('aria-expanded', this.showArchived ? 'true' : 'false');
     header.addEventListener('click', () => {
       this.showArchived = !this.showArchived;
@@ -544,21 +540,24 @@ export class HabitsQuickModal {
     heading.className = 'min-w-0';
 
     const title = document.createElement('div');
-    title.className = 'text-sm font-semibold text-slate-800';
+    title.className = 'text-sm font-semibold text-foreground';
     title.textContent = this.i18n.t('habits.archivedToggle', {
       count: String(this.archivedRows.length),
     });
 
     const subtitle = document.createElement('div');
-    subtitle.className = 'text-xs text-slate-500';
+    subtitle.className = 'text-xs text-muted-foreground';
     subtitle.textContent = this.i18n.t('habits.archivedSubtitle');
 
-    const chevron = createIcon(this.showArchived ? 'chevron-up' : 'chevron-down', {
-      size: 14,
-      strokeWidth: 1.9,
-    });
+    const chevron = createIcon(
+      this.showArchived ? 'chevron-up' : 'chevron-down',
+      {
+        size: 14,
+        strokeWidth: 1.9,
+      }
+    );
     chevron.setAttribute('aria-hidden', 'true');
-    chevron.classList.add('shrink-0', 'text-slate-500');
+    chevron.classList.add('shrink-0', 'text-muted-foreground');
 
     heading.append(title, subtitle);
     header.append(heading, chevron);
@@ -569,16 +568,16 @@ export class HabitsQuickModal {
     }
 
     const list = document.createElement('div');
-    list.className = 'border-t border-slate-200/80';
+    list.className = 'border-t border-border/80';
 
     this.archivedRows.forEach((row) => {
       const habitPending = this.isHabitPending(this.getHabitRef(row.habit));
       const item = document.createElement('div');
       item.className =
-        'flex items-center justify-between gap-3 px-3 py-2.5 transition-colors hover:bg-slate-50';
+        'flex items-center justify-between gap-3 px-3 py-2.5 transition-colors hover:bg-surface-hover';
 
       const label = document.createElement('div');
-      label.className = 'min-w-0 text-sm font-medium text-slate-700';
+      label.className = 'min-w-0 text-sm font-medium text-secondary-foreground';
       label.textContent = row.habit.title;
       label.title = row.habit.title;
 
@@ -668,7 +667,7 @@ export class HabitsQuickModal {
     if (this.createErrorKey) {
       const errorBox = document.createElement('div');
       errorBox.className =
-        'rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700';
+        'rounded-md border border-destructive-border bg-destructive-subtle px-3 py-2 text-sm text-destructive-emphasis';
       errorBox.textContent = this.i18n.t(this.createErrorKey);
       bodyWrap.appendChild(errorBox);
     }
@@ -679,7 +678,7 @@ export class HabitsQuickModal {
     input.value = this.createTitle;
     input.disabled = this.loading || this.createPending;
     input.className =
-      'h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-800 outline-none transition-colors focus:border-indigo-300 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100 disabled:text-slate-500';
+      'h-10 w-full rounded-md border border-strong-border bg-card px-3 text-sm text-foreground outline-none transition-colors focus:border-primary-border focus:ring-2 focus:ring-ring disabled:bg-surface-muted disabled:text-muted-foreground';
     const createButton = createTextButton({
       text: this.createPending
         ? this.i18n.t('habits.createPending')
@@ -782,7 +781,7 @@ export class HabitsQuickModal {
     if (this.errorKey) {
       const errorBox = document.createElement('div');
       errorBox.className =
-        'rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700';
+        'rounded-md border border-destructive-border bg-destructive-subtle px-3 py-2 text-sm text-destructive-emphasis';
       errorBox.textContent = this.i18n.t(this.errorKey);
       this.errorHost.appendChild(errorBox);
     }
@@ -793,7 +792,7 @@ export class HabitsQuickModal {
       this.archivedRows.length === 0
     ) {
       const loading = document.createElement('div');
-      loading.className = 'py-6 text-sm text-slate-500';
+      loading.className = 'py-6 text-sm text-muted-foreground';
       loading.textContent = this.i18n.t('habits.loading');
       this.stateHost.appendChild(loading);
       this.tableComponent?.destroy();
@@ -812,7 +811,7 @@ export class HabitsQuickModal {
         'flex min-h-[16rem] flex-col items-center justify-center gap-3 text-center';
 
       const empty = document.createElement('p');
-      empty.className = 'max-w-sm text-sm text-slate-500';
+      empty.className = 'max-w-sm text-sm text-muted-foreground';
       empty.textContent = this.i18n.t('habits.empty');
 
       const createFirstRoutineButton = createTextButton({
@@ -842,7 +841,7 @@ export class HabitsQuickModal {
 
     if (this.rows.length === 0 && this.archivedRows.length > 0) {
       const noActive = document.createElement('p');
-      noActive.className = 'text-sm text-slate-500';
+      noActive.className = 'text-sm text-muted-foreground';
       noActive.textContent = this.i18n.t('habits.noActive');
       this.noActiveHost.appendChild(noActive);
     }

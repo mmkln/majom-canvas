@@ -21,16 +21,16 @@ export function PillBadge(options: PillBadgeOptions): HTMLSpanElement {
   const size = options.size ?? 'sm';
   const toneClass =
     tone === 'info'
-      ? 'bg-sky-50 text-sky-700'
+      ? 'bg-info-subtle text-info-emphasis'
       : tone === 'success'
-        ? 'bg-emerald-50 text-emerald-700'
+        ? 'bg-success-subtle text-success-emphasis'
         : tone === 'warning'
-          ? 'bg-amber-50 text-amber-700'
+          ? 'bg-warning-subtle text-warning-emphasis'
           : tone === 'danger'
-            ? 'bg-rose-50 text-rose-700'
+            ? 'bg-destructive-subtle text-destructive-emphasis'
             : tone === 'inverted'
-              ? 'bg-white/10 text-white/80'
-              : 'bg-slate-100 text-slate-700';
+              ? 'bg-card/10 text-primary-foreground/80'
+              : 'bg-surface-muted text-secondary-foreground';
   const sizeClass =
     size === 'md'
       ? 'px-3 py-1.5 text-xs tracking-[0.06em]'

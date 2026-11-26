@@ -17,22 +17,23 @@ export const STATUS_ICON_MAP: Readonly<Record<ElementStatus, IconName>> = {
 };
 
 export const STATUS_ICON_TONE_CLASS: Readonly<Record<ElementStatus, string>> = {
-  [ElementStatus.Done]: 'text-emerald-600',
-  [ElementStatus.InProgress]: 'text-blue-600',
-  [ElementStatus.Pending]: 'text-yellow-600',
-  [ElementStatus.Defined]: 'text-slate-500',
+  [ElementStatus.Done]: 'text-success-emphasis',
+  [ElementStatus.InProgress]: 'text-info-emphasis',
+  [ElementStatus.Pending]: 'text-warning-emphasis',
+  [ElementStatus.Defined]: 'text-muted-foreground',
 };
 
-export const STATUS_BADGE_TONE_CLASS: Readonly<Record<ElementStatus, string>> = {
-  [ElementStatus.Done]:
-    'w-fit shrink-0 justify-start gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-medium tracking-normal text-emerald-700',
-  [ElementStatus.InProgress]:
-    'w-fit shrink-0 justify-start gap-1 rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-medium tracking-normal text-blue-700',
-  [ElementStatus.Pending]:
-    'w-fit shrink-0 justify-start gap-1 rounded-md bg-yellow-50 px-2 py-0.5 text-[11px] font-medium tracking-normal text-yellow-700',
-  [ElementStatus.Defined]:
-    'w-fit shrink-0 justify-start gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium tracking-normal text-slate-600',
-};
+export const STATUS_BADGE_TONE_CLASS: Readonly<Record<ElementStatus, string>> =
+  {
+    [ElementStatus.Done]:
+      'w-fit shrink-0 justify-start gap-1 rounded-md bg-success-subtle px-2 py-0.5 text-[11px] font-medium tracking-normal text-success-emphasis',
+    [ElementStatus.InProgress]:
+      'w-fit shrink-0 justify-start gap-1 rounded-md bg-info-subtle px-2 py-0.5 text-[11px] font-medium tracking-normal text-info-emphasis',
+    [ElementStatus.Pending]:
+      'w-fit shrink-0 justify-start gap-1 rounded-md bg-warning-subtle px-2 py-0.5 text-[11px] font-medium tracking-normal text-warning-emphasis',
+    [ElementStatus.Defined]:
+      'w-fit shrink-0 justify-start gap-1 rounded-md bg-surface-muted px-2 py-0.5 text-[11px] font-medium tracking-normal text-secondary-foreground',
+  };
 
 type StatusTranslationApi = Pick<I18nService, 't'>;
 

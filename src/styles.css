@@ -1,11 +1,22 @@
 @import 'tailwindcss';
 
 :root {
+  color-scheme: light;
+
   /* surface */
   --surface-canvas: #f8fafc;
   --surface-base: #ffffff;
-  --surface-muted: #f5f6fa;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f1f5f9;
+  --surface-hover: #f8fafc;
+  --surface-active: #e2e8f0;
+  --surface-selected: #eef2ff;
   --surface-overlay: rgba(255, 255, 255, 0.96);
+  --surface-scrim: rgba(15, 23, 42, 0.42);
+  --workspace-island-backdrop: #f4f8fc;
+  --landing-hero-overlay-start: rgba(248, 250, 252, 0.99);
+  --landing-hero-overlay-mid: rgba(248, 250, 252, 0.96);
+  --landing-hero-overlay-end: rgba(248, 250, 252, 0.82);
 
   /* text */
   --text-primary: #0f172a;
@@ -19,25 +30,70 @@
   --border-focus: #93c5fd;
 
   /* interactive */
-  --interactive-primary: #4a6dff;
-  --interactive-primary-hover: #6c8cff;
-  --interactive-primary-active: #3652b3;
-  --interactive-secondary: #e5e7eb;
+  --interactive-primary: #4f46e5;
+  --interactive-primary-hover: #6366f1;
+  --interactive-primary-active: #4338ca;
+  --interactive-primary-subtle: #eef2ff;
+  --interactive-primary-subtle-hover: #e0e7ff;
+  --interactive-primary-foreground: #4338ca;
+  --interactive-primary-border: #c7d2fe;
+  --interactive-primary-on-solid: #ffffff;
+  --interactive-secondary: #e2e8f0;
+  --interactive-neutral: #0f172a;
+  --interactive-neutral-hover: #1e293b;
+  --interactive-neutral-active: #020617;
+  --interactive-neutral-on-solid: #ffffff;
 
   /* status */
-  --status-danger: #ff4b4b;
-  --status-danger-hover: #ff7b7b;
-  --status-danger-active: #b91c1c;
-  --status-success: #16a34a;
-  --status-warning: #ffcb6b;
+  --status-danger: #e11d48;
+  --status-danger-hover: #f43f5e;
+  --status-danger-active: #be123c;
+  --status-danger-subtle: #fff1f2;
+  --status-danger-foreground: #be123c;
+  --status-danger-border: #fecdd3;
+  --status-danger-on-solid: #ffffff;
+  --status-success: #059669;
+  --status-success-hover: #10b981;
+  --status-success-active: #047857;
+  --status-success-subtle: #ecfdf5;
+  --status-success-foreground: #047857;
+  --status-success-border: #a7f3d0;
+  --status-success-on-solid: #ffffff;
+  --status-warning: #d97706;
+  --status-warning-subtle: #fffbeb;
+  --status-warning-foreground: #b45309;
+  --status-warning-border: #fde68a;
+  --status-info: #2563eb;
+  --status-info-hover: #1d4ed8;
+  --status-info-subtle: #eff6ff;
+  --status-info-foreground: #1d4ed8;
+  --status-info-border: #bfdbfe;
+
+  /* elevation */
+  --shadow-surface: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --shadow-control: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --shadow-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --shadow-elevated: 0 14px 32px rgba(15, 23, 42, 0.14);
+  --shadow-overlay: 0 24px 56px rgba(15, 23, 42, 0.18);
 }
 
 [data-theme='dark'] {
+  color-scheme: dark;
+
   /* surface */
   --surface-canvas: #09090b;
-  --surface-base: #0f172a;
+  --surface-base: #111827;
+  --surface-elevated: #1f2937;
   --surface-muted: #1e293b;
-  --surface-overlay: rgba(15, 23, 42, 0.92);
+  --surface-hover: #263449;
+  --surface-active: #334155;
+  --surface-selected: #312e81;
+  --surface-overlay: rgba(17, 24, 39, 0.96);
+  --surface-scrim: rgba(0, 0, 0, 0.68);
+  --workspace-island-backdrop: #09090b;
+  --landing-hero-overlay-start: rgba(9, 9, 11, 0.99);
+  --landing-hero-overlay-mid: rgba(9, 9, 11, 0.95);
+  --landing-hero-overlay-end: rgba(9, 9, 11, 0.8);
 
   /* text */
   --text-primary: #f8fafc;
@@ -51,21 +107,111 @@
   --border-focus: #60a5fa;
 
   /* interactive */
-  --interactive-primary: #6c8cff;
-  --interactive-primary-hover: #a2bfff;
-  --interactive-primary-active: #4a6dff;
+  --interactive-primary: #6366f1;
+  --interactive-primary-hover: #818cf8;
+  --interactive-primary-active: #4f46e5;
+  --interactive-primary-subtle: #312e81;
+  --interactive-primary-subtle-hover: #3730a3;
+  --interactive-primary-foreground: #c7d2fe;
+  --interactive-primary-border: #4338ca;
+  --interactive-primary-on-solid: #ffffff;
   --interactive-secondary: #334155;
+  --interactive-neutral: #334155;
+  --interactive-neutral-hover: #475569;
+  --interactive-neutral-active: #1e293b;
+  --interactive-neutral-on-solid: #ffffff;
 
   /* status */
-  --status-danger: #ff7b7b;
-  --status-danger-hover: #ffc1c1;
-  --status-danger-active: #ff4b4b;
-  --status-success: #22c55e;
-  --status-warning: #ffe9b3;
+  --status-danger: #f43f5e;
+  --status-danger-hover: #fb7185;
+  --status-danger-active: #e11d48;
+  --status-danger-subtle: #4c0519;
+  --status-danger-foreground: #fda4af;
+  --status-danger-border: #881337;
+  --status-danger-on-solid: #ffffff;
+  --status-success: #10b981;
+  --status-success-hover: #34d399;
+  --status-success-active: #059669;
+  --status-success-subtle: #052e2b;
+  --status-success-foreground: #6ee7b7;
+  --status-success-border: #064e3b;
+  --status-success-on-solid: #ffffff;
+  --status-warning: #f59e0b;
+  --status-warning-subtle: #451a03;
+  --status-warning-foreground: #fcd34d;
+  --status-warning-border: #78350f;
+  --status-info: #60a5fa;
+  --status-info-hover: #93c5fd;
+  --status-info-subtle: #172554;
+  --status-info-foreground: #93c5fd;
+  --status-info-border: #1e3a8a;
+
+  /* elevation */
+  --shadow-surface: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.36);
+  --shadow-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-elevated: 0 14px 32px rgba(0, 0, 0, 0.4);
+  --shadow-overlay: 0 24px 56px rgba(0, 0, 0, 0.52);
 }
 
-@theme {
-  --color-primary: hsl(49, 100%, 7%);
+@theme inline {
+  --color-background: var(--surface-canvas);
+  --color-card: var(--surface-base);
+  --color-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-surface-selected: var(--surface-selected);
+  --color-overlay: var(--surface-overlay);
+  --color-scrim: var(--surface-scrim);
+
+  --color-foreground: var(--text-primary);
+  --color-secondary-foreground: var(--text-secondary);
+  --color-muted-foreground: var(--text-muted);
+  --color-inverse-foreground: var(--text-inverse);
+
+  --color-border: var(--border-default);
+  --color-strong-border: var(--border-strong);
+  --color-ring: var(--border-focus);
+
+  --color-primary: var(--interactive-primary);
+  --color-primary-hover: var(--interactive-primary-hover);
+  --color-primary-active: var(--interactive-primary-active);
+  --color-primary-subtle: var(--interactive-primary-subtle);
+  --color-primary-subtle-hover: var(--interactive-primary-subtle-hover);
+  --color-primary-emphasis: var(--interactive-primary-foreground);
+  --color-primary-border: var(--interactive-primary-border);
+  --color-primary-foreground: var(--interactive-primary-on-solid);
+  --color-neutral-solid: var(--interactive-neutral);
+  --color-neutral-solid-hover: var(--interactive-neutral-hover);
+  --color-neutral-solid-active: var(--interactive-neutral-active);
+  --color-neutral-foreground: var(--interactive-neutral-on-solid);
+
+  --color-destructive: var(--status-danger);
+  --color-destructive-hover: var(--status-danger-hover);
+  --color-destructive-active: var(--status-danger-active);
+  --color-destructive-subtle: var(--status-danger-subtle);
+  --color-destructive-emphasis: var(--status-danger-foreground);
+  --color-destructive-border: var(--status-danger-border);
+  --color-destructive-foreground: var(--status-danger-on-solid);
+
+  --color-success: var(--status-success);
+  --color-success-hover: var(--status-success-hover);
+  --color-success-active: var(--status-success-active);
+  --color-success-subtle: var(--status-success-subtle);
+  --color-success-emphasis: var(--status-success-foreground);
+  --color-success-foreground: var(--status-success-on-solid);
+  --color-success-border: var(--status-success-border);
+  --color-warning: var(--status-warning);
+  --color-warning-subtle: var(--status-warning-subtle);
+  --color-warning-emphasis: var(--status-warning-foreground);
+  --color-warning-border: var(--status-warning-border);
+  --color-info: var(--status-info);
+  --color-info-hover: var(--status-info-hover);
+  --color-info-subtle: var(--status-info-subtle);
+  --color-info-emphasis: var(--status-info-foreground);
+  --color-info-border: var(--status-info-border);
+
   --font-display: 'Poppins', 'sans-serif';
   --breakpoint-3xl: 1920px;
 }
@@ -75,11 +221,40 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
+  background: var(--surface-canvas);
+  color: var(--text-primary);
   overflow: hidden; /* Prevent browser scrollbars */
 }
 
+* {
+  scrollbar-color: color-mix(in srgb, var(--border-strong) 82%, transparent)
+    transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--border-strong) 82%, transparent);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+  background-clip: padding-box;
+}
+
 canvas {
-  border: 1px solid #ccc;
+  border: 1px solid var(--border-default);
   display: block; /* Remove extra space below canvas */
 }
 

@@ -56,11 +56,11 @@ const HABIT_PRIORITY_ICON_MAP: Record<
   highest: 'chevron-double-up',
 };
 const HABIT_PRIORITY_ICON_TONE_CLASS: Record<UiPriority, string> = {
-  lowest: 'text-sky-500',
-  low: 'text-sky-500',
+  lowest: 'text-info-emphasis',
+  low: 'text-info-emphasis',
   medium: 'text-orange-500',
-  high: 'text-red-500',
-  highest: 'text-red-500',
+  high: 'text-destructive-emphasis',
+  highest: 'text-destructive-emphasis',
 };
 
 type HabitDayModalService = Pick<
@@ -113,7 +113,10 @@ export class HabitDayModal {
   ) {
     this.disposeRuntimeSubscription = this.runtime.subscribe(() => {
       if (this.currentDay) {
-        this.currentDay = buildHabitDay(this.currentDay.date, this.runtime.i18n);
+        this.currentDay = buildHabitDay(
+          this.currentDay.date,
+          this.runtime.i18n
+        );
       }
       this.refreshTranslations();
     });
@@ -246,11 +249,11 @@ export class HabitDayModal {
 
     const row = document.createElement('div');
     row.className =
-      'flex flex-col-reverse gap-2 border-t border-slate-200 pt-3 pb-[max(0.25rem,env(safe-area-inset-bottom))] md:flex-row md:justify-end md:border-t-0 md:pt-0 md:pb-0';
+      'flex flex-col-reverse gap-2 border-t border-border pt-3 pb-[max(0.25rem,env(safe-area-inset-bottom))] md:flex-row md:justify-end md:border-t-0 md:pt-0 md:pb-0';
     const closeButton = document.createElement('button');
     closeButton.type = 'button';
     closeButton.className =
-      'inline-flex h-11 w-full items-center justify-center rounded-lg px-4 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800 md:h-9 md:w-auto md:min-w-[104px]';
+      'inline-flex h-11 w-full items-center justify-center rounded-lg px-4 text-sm font-medium text-secondary-foreground transition-colors hover:bg-surface-muted hover:text-foreground md:h-9 md:w-auto md:min-w-[104px]';
     closeButton.textContent = this.runtime.i18n.t('common.close');
     closeButton.addEventListener('click', () => this.close());
     row.append(closeButton);
@@ -268,26 +271,34 @@ export class HabitDayModal {
     if (this.errorKey) {
       const errorBox = document.createElement('div');
       errorBox.className =
-        'rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700';
+        'rounded-md border border-destructive-border bg-destructive-subtle px-3 py-2 text-sm text-destructive-emphasis';
       errorBox.textContent = this.runtime.i18n.t(this.errorKey);
       root.appendChild(errorBox);
     }
 
-    if (this.loading && this.rows.length === 0 && this.archivedRows.length === 0) {
+    if (
+      this.loading &&
+      this.rows.length === 0 &&
+      this.archivedRows.length === 0
+    ) {
       const loading = document.createElement('div');
-      loading.className = 'py-6 text-sm text-slate-500';
+      loading.className = 'py-6 text-sm text-muted-foreground';
       loading.textContent = this.runtime.i18n.t('habits.loading');
       root.appendChild(loading);
       this.body.appendChild(root);
       return;
     }
 
-    if (!this.loading && this.rows.length === 0 && this.archivedRows.length === 0) {
+    if (
+      !this.loading &&
+      this.rows.length === 0 &&
+      this.archivedRows.length === 0
+    ) {
       const emptyState = document.createElement('div');
       emptyState.className =
         'flex min-h-[16rem] flex-col items-center justify-center gap-3 text-center';
       const empty = document.createElement('p');
-      empty.className = 'max-w-sm text-sm text-slate-500';
+      empty.className = 'max-w-sm text-sm text-muted-foreground';
       empty.textContent = this.runtime.i18n.t('habits.empty');
       const createFirstRoutineButton = createTextButton({
         text: this.runtime.i18n.t('habits.createFirst'),
@@ -306,8 +317,10 @@ export class HabitDayModal {
 
     if (this.currentDay) {
       const summary = document.createElement('p');
-      summary.className = 'text-sm text-slate-500';
-      const completed = this.rows.filter((row) => this.isRowCompleted(row)).length;
+      summary.className = 'text-sm text-muted-foreground';
+      const completed = this.rows.filter((row) =>
+        this.isRowCompleted(row)
+      ).length;
       summary.textContent = `${completed}/${this.rows.length}`;
       root.appendChild(summary);
     }
@@ -318,7 +331,7 @@ export class HabitDayModal {
       this.buildPriorityGroups(this.rows).forEach((group, index) => {
         if (index > 0) {
           const divider = document.createElement('div');
-          divider.className = 'border-t border-slate-200/80';
+          divider.className = 'border-t border-border/80';
           list.appendChild(divider);
         }
         list.appendChild(this.renderPriorityGroup(group.priority, group.rows));
@@ -328,7 +341,7 @@ export class HabitDayModal {
 
     if (this.rows.length === 0 && this.archivedRows.length > 0) {
       const noActive = document.createElement('p');
-      noActive.className = 'text-sm text-slate-500';
+      noActive.className = 'text-sm text-muted-foreground';
       noActive.textContent = this.runtime.i18n.t('habits.noActive');
       root.appendChild(noActive);
     }
@@ -363,7 +376,7 @@ export class HabitDayModal {
     const habitPending = this.isHabitPending(habitUuid);
     const container = document.createElement('div');
     container.className =
-      'flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-slate-100/80';
+      'flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface-muted/80';
 
     container.appendChild(this.renderPriorityControl(row, habitPending));
     container.appendChild(this.renderTitleControl(row, habitPending));
@@ -402,10 +415,11 @@ export class HabitDayModal {
     const header = document.createElement('div');
     header.className = 'flex items-center gap-2 px-2 py-1';
     const label = document.createElement('p');
-    label.className = 'text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500';
+    label.className =
+      'text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground';
     label.textContent = this.getPriorityLabel(priority);
     const line = document.createElement('div');
-    line.className = 'h-px flex-1 bg-slate-200/80';
+    line.className = 'h-px flex-1 bg-surface-active/80';
     header.append(label, line);
     section.appendChild(header);
 
@@ -428,7 +442,7 @@ export class HabitDayModal {
         value: row.habit.title,
         disabled: this.loading || this.createPending || habitPending,
         className:
-          'h-[34px] min-w-0 w-full border-slate-200 bg-white px-2 text-base font-medium leading-5 text-slate-900 shadow-none hover:border-slate-300 focus-visible:bg-white md:text-sm disabled:border-transparent disabled:bg-transparent disabled:text-slate-500',
+          'h-[34px] min-w-0 w-full border-border bg-card px-2 text-base font-medium leading-5 text-foreground shadow-none hover:border-strong-border focus-visible:bg-card md:text-sm disabled:border-transparent disabled:bg-transparent disabled:text-muted-foreground',
         onKeyDown: (event: KeyboardEvent) => {
           if (event.key === 'Enter') {
             event.preventDefault();
@@ -468,7 +482,7 @@ export class HabitDayModal {
     const titleButton = document.createElement('button');
     titleButton.type = 'button';
     titleButton.className =
-      'min-w-0 max-w-full truncate rounded-md px-2 py-1 text-left text-base font-medium leading-5 text-slate-900 transition-colors hover:bg-slate-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80 md:text-sm';
+      'min-w-0 max-w-full truncate rounded-md px-2 py-1 text-left text-base font-medium leading-5 text-foreground transition-colors hover:bg-surface-muted/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/80 md:text-sm';
     titleButton.dataset.habitTitleLabel = habitUuid;
     titleButton.textContent = row.habit.title;
     titleButton.title = row.habit.title;
@@ -500,7 +514,7 @@ export class HabitDayModal {
       title: `${this.runtime.i18n.t('habits.priority')}: ${this.getPriorityLabel(currentPriority)}`,
       ariaLabel: `${this.runtime.i18n.t('habits.priority')}: ${this.getPriorityLabel(currentPriority)}`,
       disabled: this.loading || this.createPending || habitPending,
-      className: 'hover:bg-slate-100',
+      className: 'hover:bg-surface-muted',
     });
     priorityButton.dataset.habitPriorityTrigger = row.habit.uuid;
     priorityButton.setAttribute('aria-haspopup', 'menu');
@@ -518,7 +532,7 @@ export class HabitDayModal {
       onOpenChange: (open) => {
         priorityButton.setAttribute('aria-expanded', open ? 'true' : 'false');
         priorityButton.classList.toggle('ring-2', open);
-        priorityButton.classList.toggle('ring-indigo-200', open);
+        priorityButton.classList.toggle('ring-ring', open);
       },
     });
     priorityController.mount();
@@ -598,8 +612,8 @@ export class HabitDayModal {
       panel: menuPanel,
       onOpenChange: (open) => {
         menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-        menuButton.classList.toggle('bg-indigo-50', open);
-        menuButton.classList.toggle('text-indigo-700', open);
+        menuButton.classList.toggle('bg-primary-subtle', open);
+        menuButton.classList.toggle('text-primary-emphasis', open);
       },
     });
     menuController.mount();
@@ -650,11 +664,11 @@ export class HabitDayModal {
   private renderArchivedSection(): HTMLElement {
     const section = document.createElement('section');
     section.className =
-      'overflow-hidden rounded-xl border border-slate-200/80 bg-white';
+      'overflow-hidden rounded-xl border border-border/80 bg-card';
     const header = document.createElement('button');
     header.type = 'button';
     header.className =
-      'flex w-full items-center justify-between gap-3 px-3 py-2 text-left transition-colors hover:bg-slate-50';
+      'flex w-full items-center justify-between gap-3 px-3 py-2 text-left transition-colors hover:bg-surface-hover';
     header.setAttribute('aria-expanded', this.showArchived ? 'true' : 'false');
     header.addEventListener('click', () => {
       this.showArchived = !this.showArchived;
@@ -663,12 +677,12 @@ export class HabitDayModal {
     const heading = document.createElement('div');
     heading.className = 'min-w-0';
     const title = document.createElement('div');
-    title.className = 'text-sm font-semibold text-slate-800';
+    title.className = 'text-sm font-semibold text-foreground';
     title.textContent = this.runtime.i18n.t('habits.archivedToggle', {
       count: String(this.archivedRows.length),
     });
     const subtitle = document.createElement('div');
-    subtitle.className = 'text-xs text-slate-500';
+    subtitle.className = 'text-xs text-muted-foreground';
     subtitle.textContent = this.runtime.i18n.t('habits.archivedSubtitle');
     const chevron = createIcon(
       this.showArchived ? 'chevron-up' : 'chevron-down',
@@ -677,7 +691,7 @@ export class HabitDayModal {
         strokeWidth: 1.9,
       }
     );
-    chevron.classList.add('shrink-0', 'text-slate-500');
+    chevron.classList.add('shrink-0', 'text-muted-foreground');
     heading.append(title, subtitle);
     header.append(heading, chevron);
     section.appendChild(header);
@@ -685,13 +699,13 @@ export class HabitDayModal {
       return section;
     }
     const list = document.createElement('div');
-    list.className = 'border-t border-slate-200/80';
+    list.className = 'border-t border-border/80';
     this.archivedRows.forEach((row) => {
       const item = document.createElement('div');
       item.className =
-        'flex items-center justify-between gap-3 px-3 py-2.5 transition-colors hover:bg-slate-50';
+        'flex items-center justify-between gap-3 px-3 py-2.5 transition-colors hover:bg-surface-hover';
       const label = document.createElement('div');
-      label.className = 'min-w-0 text-sm font-medium text-slate-700';
+      label.className = 'min-w-0 text-sm font-medium text-secondary-foreground';
       label.textContent = row.habit.title;
       label.title = row.habit.title;
       const actions = document.createElement('div');
@@ -768,7 +782,7 @@ export class HabitDayModal {
     if (this.createErrorKey) {
       const errorBox = document.createElement('div');
       errorBox.className =
-        'rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700';
+        'rounded-md border border-destructive-border bg-destructive-subtle px-3 py-2 text-sm text-destructive-emphasis';
       errorBox.textContent = this.runtime.i18n.t(this.createErrorKey);
       bodyWrap.appendChild(errorBox);
     }
@@ -778,7 +792,7 @@ export class HabitDayModal {
     input.value = this.createTitle;
     input.disabled = this.loading || this.createPending;
     input.className =
-      'h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-800 outline-none transition-colors focus:border-indigo-300 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100 disabled:text-slate-500';
+      'h-10 w-full rounded-md border border-strong-border bg-card px-3 text-sm text-foreground outline-none transition-colors focus:border-primary-border focus:ring-2 focus:ring-ring disabled:bg-surface-muted disabled:text-muted-foreground';
     const createButton = createTextButton({
       text: this.createPending
         ? this.runtime.i18n.t('habits.createPending')
@@ -786,13 +800,17 @@ export class HabitDayModal {
       tone: 'primary',
       size: 'sm',
       disabled:
-        this.loading || this.createPending || this.createTitle.trim().length === 0,
+        this.loading ||
+        this.createPending ||
+        this.createTitle.trim().length === 0,
       onClick: () => void this.createHabit(),
     });
     input.addEventListener('input', () => {
       this.createTitle = input.value;
       createButton.disabled =
-        this.loading || this.createPending || this.createTitle.trim().length === 0;
+        this.loading ||
+        this.createPending ||
+        this.createTitle.trim().length === 0;
     });
     input.addEventListener('keydown', (event: KeyboardEvent) => {
       if (event.key === 'Enter') {
@@ -804,7 +822,8 @@ export class HabitDayModal {
     this.createBody.appendChild(bodyWrap);
 
     const footerRow = document.createElement('div');
-    footerRow.className = 'flex flex-col-reverse gap-2 md:flex-row md:justify-end';
+    footerRow.className =
+      'flex flex-col-reverse gap-2 md:flex-row md:justify-end';
     footerRow.append(
       createTextButton({
         text: this.runtime.i18n.t('common.cancel'),
@@ -848,9 +867,13 @@ export class HabitDayModal {
     }
   }
 
-  private async renameHabit(row: HabitRowState, nextTitleRaw: string): Promise<void> {
+  private async renameHabit(
+    row: HabitRowState,
+    nextTitleRaw: string
+  ): Promise<void> {
     const habitUuid = row.habit.uuid;
-    if (this.loading || this.createPending || this.isHabitPending(habitUuid)) return;
+    if (this.loading || this.createPending || this.isHabitPending(habitUuid))
+      return;
     const nextTitle = nextTitleRaw.trim();
     const previousTitle = row.habit.title;
     if (!nextTitle) {
@@ -881,14 +904,18 @@ export class HabitDayModal {
     nextPriority: UiPriority
   ): Promise<void> {
     const habitUuid = row.habit.uuid;
-    if (this.loading || this.createPending || this.isHabitPending(habitUuid)) return;
+    if (this.loading || this.createPending || this.isHabitPending(habitUuid))
+      return;
     const previousPriority = normalizeUiPriority(row.habit.priority, 'low');
     if (nextPriority === previousPriority) return;
     this.pendingHabitIds.add(habitUuid);
     row.habit = { ...row.habit, priority: nextPriority as Habit['priority'] };
     this.renderBody();
     try {
-      const updated = await this.service.patchHabitPriority(habitUuid, nextPriority);
+      const updated = await this.service.patchHabitPriority(
+        habitUuid,
+        nextPriority
+      );
       row.habit = updated;
       emitKanbanRefreshRequest();
       await this.notifyDataChanged();
@@ -906,7 +933,8 @@ export class HabitDayModal {
 
   private async archiveHabit(row: HabitRowState): Promise<void> {
     const habitUuid = row.habit.uuid;
-    if (this.loading || this.createPending || this.isHabitPending(habitUuid)) return;
+    if (this.loading || this.createPending || this.isHabitPending(habitUuid))
+      return;
     this.pendingHabitIds.add(habitUuid);
     this.renderBody();
     try {
@@ -924,7 +952,8 @@ export class HabitDayModal {
 
   private async restoreHabit(row: HabitRowState): Promise<void> {
     const habitUuid = row.habit.uuid;
-    if (this.loading || this.createPending || this.isHabitPending(habitUuid)) return;
+    if (this.loading || this.createPending || this.isHabitPending(habitUuid))
+      return;
     this.pendingHabitIds.add(habitUuid);
     this.renderBody();
     try {
@@ -942,7 +971,8 @@ export class HabitDayModal {
 
   private async deleteHabit(row: HabitRowState): Promise<void> {
     const habitUuid = row.habit.uuid;
-    if (this.loading || this.createPending || this.isHabitPending(habitUuid)) return;
+    if (this.loading || this.createPending || this.isHabitPending(habitUuid))
+      return;
     const confirmed = await confirmDeleteRoutineModal({
       routineTitle: row.habit.title,
       i18n: this.runtime.i18n,
@@ -970,7 +1000,8 @@ export class HabitDayModal {
     if (!this.currentDay) return;
     const habitUuid = row.habit.uuid;
     const cellKey = `${habitUuid}:${this.currentDay.key}`;
-    if (this.pendingCellKeys.has(cellKey) || this.isHabitPending(habitUuid)) return;
+    if (this.pendingCellKeys.has(cellKey) || this.isHabitPending(habitUuid))
+      return;
     row.completionByDateKey.set(this.currentDay.key, !previousChecked);
     this.pendingCellKeys.add(cellKey);
     this.renderBody();
@@ -1060,8 +1091,9 @@ export class HabitDayModal {
         grouped
           .get(priority)
           ?.slice()
-          .sort((left, right) => left.habit.title.localeCompare(right.habit.title)) ??
-        [],
+          .sort((left, right) =>
+            left.habit.title.localeCompare(right.habit.title)
+          ) ?? [],
     })).filter((group) => group.rows.length > 0);
   }
 

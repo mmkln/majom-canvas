@@ -16,11 +16,11 @@ export function createNotesDesktopModalView(options: {
   const root = document.createElement('div');
   root.setAttribute('data-component', 'NotesDesktopModalView');
   root.className =
-    'grid h-full min-h-0 grid-cols-[20.5rem_1px_minmax(0,1fr)] bg-white';
+    'grid h-full min-h-0 grid-cols-[20.5rem_1px_minmax(0,1fr)] bg-card text-foreground';
 
   const sidebar = document.createElement('section');
   sidebar.setAttribute('data-component', 'NotesDesktopSidebar');
-  sidebar.className = 'flex min-h-0 flex-col overflow-hidden bg-white';
+  sidebar.className = 'flex min-h-0 flex-col overflow-hidden bg-card';
 
   const sidebarHeader = document.createElement('div');
   sidebarHeader.setAttribute('data-component', 'NotesDesktopSidebarHeader');
@@ -29,7 +29,7 @@ export function createNotesDesktopModalView(options: {
   const sidebarTitle = document.createElement('h3');
   sidebarTitle.setAttribute('data-component', 'NotesDesktopSidebarTitle');
   sidebarTitle.className =
-    'min-w-0 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500';
+    'min-w-0 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground';
   const sidebarTitleIcon = createIcon('document', {
     size: 14,
     strokeWidth: 1.9,
@@ -51,11 +51,8 @@ export function createNotesDesktopModalView(options: {
   sidebarHeader.append(sidebarTitle, sidebarHeaderActions);
 
   const sidebarDivider = document.createElement('div');
-  sidebarDivider.setAttribute(
-    'data-component',
-    'NotesDesktopSidebarDivider'
-  );
-  sidebarDivider.className = 'border-t border-slate-200';
+  sidebarDivider.setAttribute('data-component', 'NotesDesktopSidebarDivider');
+  sidebarDivider.className = 'border-t border-border';
 
   const sidebarListHost = document.createElement('div');
   sidebarListHost.setAttribute('data-component', 'NotesDesktopSidebarList');
@@ -65,12 +62,12 @@ export function createNotesDesktopModalView(options: {
 
   const contentDivider = document.createElement('div');
   contentDivider.setAttribute('data-component', 'NotesDesktopContentDivider');
-  contentDivider.className = 'bg-slate-200';
+  contentDivider.className = 'bg-surface-active';
   contentDivider.setAttribute('aria-hidden', 'true');
 
   const editor = document.createElement('section');
   editor.setAttribute('data-component', 'NotesDesktopEditor');
-  editor.className = 'flex min-h-0 min-w-0 flex-col overflow-hidden bg-white';
+  editor.className = 'flex min-h-0 min-w-0 flex-col overflow-hidden bg-card';
 
   const editorHeader = document.createElement('div');
   editorHeader.setAttribute('data-component', 'NotesDesktopEditorHeader');
@@ -82,26 +79,17 @@ export function createNotesDesktopModalView(options: {
   editorMetaHost.className = 'min-w-0 flex-1';
 
   const editorActionsHost = document.createElement('div');
-  editorActionsHost.setAttribute(
-    'data-component',
-    'NotesDesktopEditorActions'
-  );
+  editorActionsHost.setAttribute('data-component', 'NotesDesktopEditorActions');
   editorActionsHost.className = 'flex shrink-0 items-center gap-2';
 
   editorHeader.append(editorMetaHost, editorActionsHost);
 
   const editorDivider = document.createElement('div');
-  editorDivider.setAttribute(
-    'data-component',
-    'NotesDesktopEditorDivider'
-  );
+  editorDivider.setAttribute('data-component', 'NotesDesktopEditorDivider');
   editorDivider.className = 'hidden';
 
   const editorContentHost = document.createElement('div');
-  editorContentHost.setAttribute(
-    'data-component',
-    'NotesDesktopEditorContent'
-  );
+  editorContentHost.setAttribute('data-component', 'NotesDesktopEditorContent');
   editorContentHost.className = 'flex min-h-0 flex-1 overflow-hidden';
 
   editor.append(editorHeader, editorDivider, editorContentHost);

@@ -19,8 +19,9 @@ function applyLineStyles(
   profile: InkstoneMirrorRendererProfile
 ): void {
   if (renderMode === 'editing') {
-    line.style.color = '#475569';
-    line.style.background = 'rgba(248, 250, 252, 0.78)';
+    line.style.color = 'var(--text-secondary, #475569)';
+    line.style.background =
+      'color-mix(in srgb, var(--surface-hover, #f8fafc) 78%, transparent)';
     return;
   }
 
@@ -28,14 +29,14 @@ function applyLineStyles(
     const headingLevel = block.level ?? 1;
     line.style.color =
       headingLevel === 1
-        ? '#27364a'
+        ? 'var(--text-primary, #27364a)'
         : headingLevel === 2
-          ? '#334155'
+          ? 'var(--text-primary, #334155)'
           : headingLevel === 3
-            ? '#475569'
+            ? 'var(--text-secondary, #475569)'
             : headingLevel === 4
-              ? '#5b687a'
-              : '#6b7280';
+              ? 'var(--text-secondary, #5b687a)'
+              : 'var(--text-muted, #6b7280)';
     line.style.textDecoration = 'none';
 
     if (profile === 'preview') {
@@ -59,7 +60,11 @@ function applyLineStyles(
               ? '600'
               : '500';
       line.style.letterSpacing =
-        headingLevel === 1 ? '-0.025em' : headingLevel === 2 ? '-0.02em' : '-0.01em';
+        headingLevel === 1
+          ? '-0.025em'
+          : headingLevel === 2
+            ? '-0.02em'
+            : '-0.01em';
     }
 
     return;
@@ -74,29 +79,31 @@ function applyLineStyles(
   }
 
   if (block.type === 'blockquote') {
-    line.style.boxShadow = 'inset 2px 0 0 rgba(148, 163, 184, 0.42)';
-    line.style.color = '#526277';
+    line.style.boxShadow =
+      'inset 2px 0 0 color-mix(in srgb, var(--text-muted, #94a3b8) 42%, transparent)';
+    line.style.color = 'var(--text-secondary, #526277)';
     return;
   }
 
   if (block.type === 'code_fence') {
-    line.style.background = 'rgba(226, 232, 240, 0.72)';
-    line.style.color = '#475569';
+    line.style.background =
+      'color-mix(in srgb, var(--surface-active, #e2e8f0) 72%, transparent)';
+    line.style.color = 'var(--text-secondary, #475569)';
     line.style.borderRadius = '0.6rem';
     return;
   }
 
   if (block.type === 'task_list_item') {
-    line.style.color = '#475569';
+    line.style.color = 'var(--text-secondary, #475569)';
     return;
   }
 
   if (block.type === 'bullet_list_item' || block.type === 'ordered_list_item') {
-    line.style.color = '#475569';
+    line.style.color = 'var(--text-secondary, #475569)';
     return;
   }
 
-  line.style.color = '#475569';
+  line.style.color = 'var(--text-secondary, #475569)';
 }
 
 function appendTextSpan(host: HTMLElement, text: string): void {
@@ -123,7 +130,7 @@ function renderInlineSegments(
     if (segment.type === 'strong') {
       const strong = document.createElement('strong');
       strong.textContent = segment.text;
-      strong.style.color = '#243447';
+      strong.style.color = 'var(--text-primary, #243447)';
       strong.style.fontWeight = profile === 'preview' ? '700' : 'inherit';
       strong.style.textDecoration = 'none';
       host.appendChild(strong);
@@ -133,7 +140,7 @@ function renderInlineSegments(
     if (segment.type === 'emphasis') {
       const em = document.createElement('em');
       em.textContent = segment.text;
-      em.style.color = '#526277';
+      em.style.color = 'var(--text-secondary, #526277)';
       em.style.fontStyle = profile === 'preview' ? 'italic' : 'normal';
       em.style.textDecoration = 'none';
       host.appendChild(em);
@@ -143,9 +150,13 @@ function renderInlineSegments(
     if (segment.type === 'code') {
       const code = document.createElement('code');
       code.textContent = segment.text;
-      code.style.color = '#475569';
-      code.style.fontFamily = profile === 'preview' ? 'ui-monospace, SFMono-Regular, monospace' : 'inherit';
-      code.style.background = 'rgba(226, 232, 240, 0.82)';
+      code.style.color = 'var(--text-secondary, #475569)';
+      code.style.fontFamily =
+        profile === 'preview'
+          ? 'ui-monospace, SFMono-Regular, monospace'
+          : 'inherit';
+      code.style.background =
+        'color-mix(in srgb, var(--surface-active, #e2e8f0) 82%, transparent)';
       if (profile === 'preview') {
         code.style.padding = '0.08rem 0.35rem';
         code.style.borderRadius = '0.4rem';
@@ -156,9 +167,10 @@ function renderInlineSegments(
 
     const link = document.createElement('span');
     link.textContent = segment.label;
-    link.style.color = '#1d4ed8';
+    link.style.color = 'var(--interactive-primary-foreground, #1d4ed8)';
     link.style.textDecoration = 'underline';
-    link.style.textDecorationColor = 'rgba(29, 78, 216, 0.28)';
+    link.style.textDecorationColor =
+      'color-mix(in srgb, var(--interactive-primary, #1d4ed8) 28%, transparent)';
     link.dataset.inkstoneHref = segment.href;
     host.appendChild(link);
   });
@@ -173,8 +185,10 @@ function createVisibleListMarker(block: InkstoneMarkdownBlock): HTMLElement {
   marker.style.alignItems = 'center';
   marker.style.justifyContent = 'center';
   marker.style.opacity = '1';
-  marker.style.color = 'rgba(100, 116, 139, 0.78)';
-  marker.style.minWidth = block.type === 'ordered_list_item' ? '1.6rem' : '1rem';
+  marker.style.color =
+    'color-mix(in srgb, var(--text-muted, #64748b) 78%, transparent)';
+  marker.style.minWidth =
+    block.type === 'ordered_list_item' ? '1.6rem' : '1rem';
 
   if (block.type === 'ordered_list_item') {
     marker.textContent = trimmedMarker;
@@ -189,7 +203,10 @@ function createVisibleListMarker(block: InkstoneMarkdownBlock): HTMLElement {
   return marker;
 }
 
-function appendHiddenSyntaxSpan(host: HTMLElement, text: string): HTMLSpanElement {
+function appendHiddenSyntaxSpan(
+  host: HTMLElement,
+  text: string
+): HTMLSpanElement {
   const span = document.createElement('span');
   span.textContent = text;
   span.setAttribute('aria-hidden', 'true');
@@ -199,7 +216,10 @@ function appendHiddenSyntaxSpan(host: HTMLElement, text: string): HTMLSpanElemen
   return span;
 }
 
-function createInlineSyntaxSlot(role: 'list-gutter' | 'task-gutter', rawSyntax: string): HTMLSpanElement {
+function createInlineSyntaxSlot(
+  role: 'list-gutter' | 'task-gutter',
+  rawSyntax: string
+): HTMLSpanElement {
   const slot = document.createElement('span');
   slot.dataset.inkstoneRole = role;
   slot.style.position = 'relative';
@@ -210,7 +230,10 @@ function createInlineSyntaxSlot(role: 'list-gutter' | 'task-gutter', rawSyntax: 
   return slot;
 }
 
-function appendEditorListPrefix(line: HTMLElement, block: InkstoneMarkdownBlock): void {
+function appendEditorListPrefix(
+  line: HTMLElement,
+  block: InkstoneMarkdownBlock
+): void {
   const prefixMatch = block.rawText.match(/^(\s*)(\S+\s+)/);
   if (!prefixMatch) {
     return;
@@ -238,7 +261,9 @@ function appendEditorTaskPrefix(
 ): HTMLButtonElement | null {
   const prefixLength = Math.max(0, block.rawText.length - block.text.length);
   const prefix = block.rawText.slice(0, prefixLength);
-  const taskPrefixMatch = prefix.match(/^(\s*(?:[-*]|\d+\.)\s+)(\[[ xX]\]\s*)$/);
+  const taskPrefixMatch = prefix.match(
+    /^(\s*(?:[-*]|\d+\.)\s+)(\[[ xX]\]\s*)$/
+  );
   if (!taskPrefixMatch) {
     return null;
   }
@@ -268,9 +293,12 @@ function appendEditorTaskPrefix(
   checkbox.style.width = '1rem';
   checkbox.style.height = '1rem';
   checkbox.style.borderRadius = '0.25rem';
-  checkbox.style.border = '1px solid rgba(148, 163, 184, 0.85)';
-  checkbox.style.background = block.checked ? '#475569' : 'transparent';
-  checkbox.style.color = '#ffffff';
+  checkbox.style.border =
+    '1px solid color-mix(in srgb, var(--text-muted, #94a3b8) 85%, transparent)';
+  checkbox.style.background = block.checked
+    ? 'var(--interactive-primary, #475569)'
+    : 'transparent';
+  checkbox.style.color = 'var(--interactive-primary-on-solid, #ffffff)';
   checkbox.style.fontSize = '0.72rem';
   checkbox.style.lineHeight = '1';
   checkbox.textContent = block.checked ? '✓' : '';
@@ -295,7 +323,8 @@ export class InkstoneMirrorRenderer {
       const placeholder = document.createElement('div');
       placeholder.dataset.inkstoneRole = 'placeholder';
       placeholder.textContent = options.placeholder ?? '';
-      placeholder.style.color = 'rgba(148, 163, 184, 0.8)';
+      placeholder.style.color =
+        'color-mix(in srgb, var(--text-muted, #94a3b8) 80%, transparent)';
       placeholder.style.fontStyle = 'italic';
       host.appendChild(placeholder);
       return;
@@ -305,7 +334,9 @@ export class InkstoneMirrorRenderer {
       host.appendChild(
         this.createLineElement(block, {
           renderMode:
-            options.activeBlockLineStart === block.lineStart ? 'editing' : 'styled',
+            options.activeBlockLineStart === block.lineStart
+              ? 'editing'
+              : 'styled',
         })
       );
     });
@@ -335,7 +366,8 @@ export class InkstoneMirrorRenderer {
     renderMode: InkstoneMirrorRenderMode
   ): void {
     if (renderMode === 'editing') {
-      line.textContent = block.type === 'blank' ? '\u00a0' : block.rawText || block.text;
+      line.textContent =
+        block.type === 'blank' ? '\u00a0' : block.rawText || block.text;
       return;
     }
 
@@ -350,7 +382,8 @@ export class InkstoneMirrorRenderer {
       divider.setAttribute('aria-hidden', 'true');
       divider.style.height = '1px';
       divider.style.width = '100%';
-      divider.style.backgroundColor = 'rgba(203, 213, 225, 0.6)';
+      divider.style.backgroundColor =
+        'color-mix(in srgb, var(--border-strong, #cbd5e1) 60%, transparent)';
       line.appendChild(divider);
       return;
     }
@@ -379,7 +412,8 @@ export class InkstoneMirrorRenderer {
       row.style.gridTemplateColumns = '1.4rem minmax(0, 1fr)';
       row.style.columnGap = '0.45rem';
       row.style.alignItems = 'start';
-      row.style.paddingLeft = indentSpaces > 0 ? `${indentSpaces * 0.9}rem` : '0';
+      row.style.paddingLeft =
+        indentSpaces > 0 ? `${indentSpaces * 0.9}rem` : '0';
 
       const checkboxCell = document.createElement('div');
       checkboxCell.dataset.inkstoneRole = 'task-gutter';
@@ -403,9 +437,12 @@ export class InkstoneMirrorRenderer {
       checkbox.style.width = '1rem';
       checkbox.style.height = '1rem';
       checkbox.style.borderRadius = '0.25rem';
-      checkbox.style.border = '1px solid rgba(148, 163, 184, 0.85)';
-      checkbox.style.background = block.checked ? '#475569' : 'transparent';
-      checkbox.style.color = '#ffffff';
+      checkbox.style.border =
+        '1px solid color-mix(in srgb, var(--text-muted, #94a3b8) 85%, transparent)';
+      checkbox.style.background = block.checked
+        ? 'var(--interactive-primary, #475569)'
+        : 'transparent';
+      checkbox.style.color = 'var(--interactive-primary-on-solid, #ffffff)';
       checkbox.style.fontSize = '0.72rem';
       checkbox.style.lineHeight = '1';
       checkbox.textContent = block.checked ? '✓' : '';
@@ -423,7 +460,10 @@ export class InkstoneMirrorRenderer {
       return;
     }
 
-    if (block.type === 'bullet_list_item' || block.type === 'ordered_list_item') {
+    if (
+      block.type === 'bullet_list_item' ||
+      block.type === 'ordered_list_item'
+    ) {
       if (this.profile === 'editor') {
         appendEditorListPrefix(line, block);
         const text = document.createElement('span');
@@ -438,7 +478,8 @@ export class InkstoneMirrorRenderer {
       row.style.gridTemplateColumns = '1.4rem minmax(0, 1fr)';
       row.style.columnGap = '0.45rem';
       row.style.alignItems = 'start';
-      row.style.paddingLeft = indentSpaces > 0 ? `${indentSpaces * 0.9}rem` : '0';
+      row.style.paddingLeft =
+        indentSpaces > 0 ? `${indentSpaces * 0.9}rem` : '0';
 
       const markerCell = document.createElement('div');
       markerCell.dataset.inkstoneRole = 'list-gutter';
@@ -484,8 +525,10 @@ export class InkstoneMirrorRenderer {
   }
 }
 
-export function createInkstoneMirrorRenderer(options: {
-  profile?: InkstoneMirrorRendererProfile;
-} = {}): InkstoneMirrorRenderer {
+export function createInkstoneMirrorRenderer(
+  options: {
+    profile?: InkstoneMirrorRendererProfile;
+  } = {}
+): InkstoneMirrorRenderer {
   return new InkstoneMirrorRenderer(options.profile);
 }

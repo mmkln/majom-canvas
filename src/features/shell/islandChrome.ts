@@ -34,7 +34,7 @@ export const MULTI_ISLAND_CHROME: IslandChromeTokens = {
   marginPx: 0,
   gapPx: 0,
   radiusPx: 28,
-  backdropColor: '#f4f8fc',
+  backdropColor: 'var(--workspace-island-backdrop)',
 };
 
 function toCssValue(value: IslandFrameValue): string {

@@ -182,7 +182,7 @@ export function renderKanbanColumn(
   const isCollapsed = options.collapsedColumns.has(column.id);
   const columnEl = document.createElement('section');
   columnEl.className =
-    'kb-column relative overflow-hidden text-gray-600 w-[17.5rem]';
+    'kb-column relative overflow-hidden text-secondary-foreground w-[17.5rem]';
   if (isCollapsed) {
     columnEl.classList.add('kb-column-collapsed');
   }
@@ -195,7 +195,7 @@ export function renderKanbanColumn(
 
   const header = document.createElement('div');
   header.className =
-    'kb-column-header flex items-center justify-between px-4 h-9 bg-gray-100 rounded-lg advanced-glass-effect text-black';
+    'kb-column-header flex items-center justify-between px-4 h-9 bg-surface-muted rounded-lg advanced-glass-effect text-foreground';
   if (isCollapsed) {
     header.classList.add('kb-column-header-collapsed');
   }

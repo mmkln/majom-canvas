@@ -22,11 +22,17 @@ import { nextBootState } from './BootStateMachine.ts';
 import { GlobalAppHeader } from './GlobalAppHeader.ts';
 import { PublicLandingPage } from './PublicLandingPage.ts';
 import { RuntimeHost } from './RuntimeHost.ts';
-import { createAppRuntime } from '../app-runtime/index.ts';
+import {
+  createAppRuntime,
+  readThemePreference,
+  ThemeDomBinding,
+  type AppRuntime,
+} from '../app-runtime/index.ts';
 
 export class BootOrchestrator {
-  private readonly runtime = createAppRuntime();
-  private readonly i18n = this.runtime.i18n;
+  private readonly runtime: AppRuntime;
+  private readonly i18n: AppRuntime['i18n'];
+  private readonly themeDomBinding: ThemeDomBinding;
   private readonly authService = new AuthService();
   private readonly http = new HttpInterceptorClient(environment.apiUrl);
   private readonly userApi = new UserApiService(this.http);
@@ -49,6 +55,13 @@ export class BootOrchestrator {
   private sessionRestoreFailureHandled = false;
 
   constructor() {
+    this.runtime = createAppRuntime({
+      initialThemePreference: readThemePreference(),
+    });
+    this.i18n = this.runtime.i18n;
+    this.themeDomBinding = new ThemeDomBinding(this.runtime);
+    this.themeDomBinding.mount();
+
     this.globalHeader = new GlobalAppHeader(this.runtime);
     this.runtimeHost = new RuntimeHost(this.wallpaperService, this.runtime, {
       userApiService: this.userApi,
@@ -100,7 +113,10 @@ export class BootOrchestrator {
 
   private render(): void {
     if (this.state === 'checking_session') {
-      document.documentElement.setAttribute('data-majom-auth-restore', 'pending');
+      document.documentElement.setAttribute(
+        'data-majom-auth-restore',
+        'pending'
+      );
       this.globalHeader.unmount();
       this.runtimeHost.hideCanvas();
       this.landingPage.hide();
@@ -252,6 +268,7 @@ export class BootOrchestrator {
     );
     this.dispatch('logout');
     clearUserPreferences();
+    this.themeDomBinding.dispose();
     this.runtimeHost.dispose();
     this.globalHeader.unmount();
     this.render();

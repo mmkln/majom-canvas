@@ -941,7 +941,9 @@ export function createIcon(
         'M12 7.75v-1M12 16.25v1M9.5 15.08c2.5 1.724 5 .774 5-.797 0-2.707-5-1.757-5-4.463 0-1.572 2.5-2.523 4.5-1.18'
       )
     );
-    svg.appendChild(makePath('M12 20.7a8.7 8.7 0 1 0 0-17.4 8.7 8.7 0 0 0 0 17.4Z'));
+    svg.appendChild(
+      makePath('M12 20.7a8.7 8.7 0 1 0 0-17.4 8.7 8.7 0 0 0 0 17.4Z')
+    );
     return svg;
   }
 

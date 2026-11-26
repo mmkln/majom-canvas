@@ -150,7 +150,7 @@ export function openWallpaperPickerModal(
       ),
       leadingIcon: 'magnifying-glass',
       inputClassName:
-        'border-transparent bg-white/88 shadow-none hover:border-transparent hover:bg-white focus-visible:border-transparent focus-visible:bg-white focus-visible:ring-indigo-200',
+        'border-transparent bg-card/88 shadow-none hover:border-transparent hover:bg-card focus-visible:border-transparent focus-visible:bg-card focus-visible:ring-ring',
       value: searchTerm,
       onInput: (value) => {
         searchTerm = value;
@@ -160,14 +160,14 @@ export function openWallpaperPickerModal(
     searchControl.element.dataset.role = 'wallpaper-picker-search';
 
     const meta = document.createElement('div');
-    meta.className = 'mt-2 text-[12px] leading-4 text-slate-500';
+    meta.className = 'mt-2 text-[12px] leading-4 text-muted-foreground';
 
     const uploadMessageHost = document.createElement('div');
     uploadMessageHost.className = 'mt-2';
 
     const browserSurface = document.createElement('div');
     browserSurface.className =
-      'rounded-[1.35rem] bg-slate-50/72 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.78)]';
+      'rounded-[1.35rem] bg-surface-hover/72 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.78)]';
 
     const gridHost = document.createElement('div');
     gridHost.className =
@@ -244,12 +244,12 @@ export function openWallpaperPickerModal(
 
       const surface = document.createElement('div');
       surface.className =
-        'overflow-hidden rounded-[1.5rem] bg-slate-50/70 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]';
+        'overflow-hidden rounded-[1.5rem] bg-surface-hover/70 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]';
 
       if (!selectedWallpaper) {
         const empty = document.createElement('div');
         empty.className =
-          'flex aspect-[16/10] items-center justify-center rounded-[1.1rem] bg-white/80 text-sm text-slate-500';
+          'flex aspect-[16/10] items-center justify-center rounded-[1.1rem] bg-card/80 text-sm text-muted-foreground';
         empty.textContent = options.i18n.t('profileSettings.appearance.empty');
         surface.appendChild(empty);
         previewColumn.replaceChildren(surface);
@@ -258,7 +258,7 @@ export function openWallpaperPickerModal(
 
       const stage = document.createElement('div');
       stage.className =
-        'aspect-[16/10] overflow-hidden rounded-[1.1rem] bg-slate-100 shadow-[0_10px_24px_rgba(15,23,42,0.08)]';
+        'aspect-[16/10] overflow-hidden rounded-[1.1rem] bg-surface-muted shadow-[0_10px_24px_rgba(15,23,42,0.08)]';
       stage.style.backgroundImage = `url("${resolveWallpaperUrl(
         selectedWallpaper.image_file
       )}")`;
@@ -275,14 +275,14 @@ export function openWallpaperPickerModal(
 
       const eyebrow = document.createElement('div');
       eyebrow.className =
-        'text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400';
+        'text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground';
       eyebrow.textContent = options.i18n.t(
         'profileSettings.appearance.preview'
       );
 
       const title = document.createElement('div');
       title.className =
-        'text-[15px] font-semibold leading-6 tracking-tight text-slate-900';
+        'text-[15px] font-semibold leading-6 tracking-tight text-foreground';
       title.textContent =
         selectedWallpaperId === String(selectedWallpaper.id) &&
         selectedWallpaperId !== currentWallpaperId
@@ -290,7 +290,7 @@ export function openWallpaperPickerModal(
           : options.i18n.t('profileSettings.appearance.currentWallpaper');
 
       const supporting = document.createElement('div');
-      supporting.className = 'text-sm leading-5 text-slate-500';
+      supporting.className = 'text-sm leading-5 text-muted-foreground';
       supporting.textContent = options.i18n.t(
         'profileSettings.appearance.wallpaperCount',
         {
@@ -379,10 +379,10 @@ export function openWallpaperPickerModal(
       tile.dataset.role = 'wallpaper-picker-upload';
       tile.disabled = uploadState.uploading;
       tile.className = [
-        'group relative flex aspect-[16/9] flex-col items-center justify-center gap-2 overflow-hidden rounded-xl bg-white/72 px-3 text-center transition-[box-shadow,background-color] duration-150 ease-out',
+        'group relative flex aspect-[16/9] flex-col items-center justify-center gap-2 overflow-hidden rounded-xl bg-card/72 px-3 text-center transition-[box-shadow,background-color] duration-150 ease-out',
         uploadState.uploading
-          ? 'cursor-wait text-slate-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_3px_rgba(15,23,42,0.04)]'
-          : 'text-slate-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_3px_rgba(15,23,42,0.04)] hover:bg-white hover:text-indigo-600 hover:shadow-[0_8px_18px_rgba(15,23,42,0.08)]',
+          ? 'cursor-wait text-muted-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_3px_rgba(15,23,42,0.04)]'
+          : 'text-secondary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_3px_rgba(15,23,42,0.04)] hover:bg-card hover:text-primary-emphasis hover:shadow-[0_8px_18px_rgba(15,23,42,0.08)]',
       ].join(' ');
       const icon = createIcon(uploadState.uploading ? 'arrow-path' : 'plus', {
         size: 22,
@@ -424,7 +424,7 @@ export function openWallpaperPickerModal(
       if (filteredWallpapers.length === 0) {
         const empty = document.createElement('div');
         empty.className =
-          'col-span-full rounded-xl bg-white/78 px-3 py-5 text-sm text-slate-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.72)]';
+          'col-span-full rounded-xl bg-card/78 px-3 py-5 text-sm text-muted-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.72)]';
         empty.textContent = options.i18n.t(
           wallpapers.length === 0 && searchTerm.trim().length === 0
             ? 'profileSettings.appearance.empty'
@@ -449,14 +449,14 @@ export function openWallpaperPickerModal(
           selectedWallpaperId === wallpaperId ? 'true' : 'false'
         );
         tile.className = [
-          'group relative overflow-hidden rounded-xl bg-white/84 text-left transition-[box-shadow,background-color] duration-150 ease-out',
+          'group relative overflow-hidden rounded-xl bg-card/84 text-left transition-[box-shadow,background-color] duration-150 ease-out',
           selectedWallpaperId === wallpaperId
-            ? 'ring-2 ring-indigo-300 shadow-[0_0_0_1px_rgba(99,102,241,0.16),0_8px_18px_rgba(99,102,241,0.14)]'
-            : 'shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_3px_rgba(15,23,42,0.04)] hover:bg-white hover:shadow-[0_8px_18px_rgba(15,23,42,0.08)]',
+            ? 'ring-2 ring-ring shadow-[0_0_0_1px_rgba(99,102,241,0.16),0_8px_18px_rgba(99,102,241,0.14)]'
+            : 'shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_3px_rgba(15,23,42,0.04)] hover:bg-card hover:shadow-[0_8px_18px_rgba(15,23,42,0.08)]',
         ].join(' ');
 
         const image = document.createElement('div');
-        image.className = 'aspect-[16/9] w-full bg-slate-100';
+        image.className = 'aspect-[16/9] w-full bg-surface-muted';
         image.style.backgroundImage = `url("${resolveWallpaperUrl(
           wallpaper.image_file
         )}")`;
@@ -469,7 +469,7 @@ export function openWallpaperPickerModal(
             label: options.i18n.t('profileSettings.appearance.current'),
             tone: 'neutral',
             className:
-              'pointer-events-none absolute left-2 top-2 z-10 bg-white/85 text-slate-600 backdrop-blur-[2px]',
+              'pointer-events-none absolute left-2 top-2 z-10 bg-card/85 text-secondary-foreground backdrop-blur-[2px]',
           });
           tile.appendChild(currentBadge);
         }

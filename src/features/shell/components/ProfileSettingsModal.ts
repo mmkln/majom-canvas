@@ -6,6 +6,7 @@ import {
   createDisclosureRow,
   createFormMessage,
   createInput,
+  createSegmentedControl,
   createTextButton,
 } from '../../../ui-lib/src/hud/index.ts';
 import { StaticDropdownSelect } from '../../../ui-lib/src/components/StaticDropdownSelect.ts';
@@ -28,7 +29,11 @@ import {
   normalizeAppLocale,
   SUPPORTED_APP_LOCALES,
 } from '../../../i18n/index.ts';
-import { AppRuntime, createAppRuntime } from '../../../app-runtime/index.ts';
+import {
+  AppRuntime,
+  createAppRuntime,
+  type ThemePreference,
+} from '../../../app-runtime/index.ts';
 import { UserApiService } from '../../../majom-wrapper/data-access/user-api-service.ts';
 import {
   WallpaperService,
@@ -200,7 +205,7 @@ function createSectionLayout(
   const section = document.createElement('section');
   section.className =
     options.tone === 'danger'
-      ? 'grid gap-5 rounded-2xl border border-rose-200/60 bg-rose-50/30 p-4 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-10 md:p-5'
+      ? 'grid gap-5 rounded-2xl border border-destructive-border/60 bg-destructive-subtle/30 p-4 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-10 md:p-5'
       : 'grid gap-5 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-10';
 
   const header = document.createElement('div');
@@ -208,11 +213,12 @@ function createSectionLayout(
 
   const titleEl = document.createElement('h3');
   titleEl.className =
-    'text-[15px] font-semibold leading-6 tracking-tight text-slate-900';
+    'text-[15px] font-semibold leading-6 tracking-tight text-foreground';
   titleEl.textContent = title;
 
   const descriptionEl = document.createElement('p');
-  descriptionEl.className = 'max-w-[26ch] text-[13px] leading-5 text-slate-500';
+  descriptionEl.className =
+    'max-w-[26ch] text-[13px] leading-5 text-muted-foreground';
   descriptionEl.textContent = description;
 
   const panel = document.createElement('div');
@@ -299,6 +305,7 @@ function firstErrorMessage(value: unknown): string | null {
 export class ProfileSettingsModal {
   private readonly runtime: AppRuntime;
   private readonly i18n: I18nService;
+  private runtimeLocale: AppLocale;
   private readonly userApiService: ProfileSettingsUserApi;
   private readonly wallpaperService: ProfileSettingsWallpaperService;
   private readonly onUserUpdated?: (user: User) => void;
@@ -344,6 +351,7 @@ export class ProfileSettingsModal {
   constructor(options: ProfileSettingsModalOptions) {
     this.runtime = options.runtime ?? createAppRuntime();
     this.i18n = this.runtime.i18n;
+    this.runtimeLocale = this.i18n.getLocale();
     this.userApiService = options.userApiService;
     this.wallpaperService = options.wallpaperService;
     this.onUserUpdated = options.onUserUpdated;
@@ -356,7 +364,9 @@ export class ProfileSettingsModal {
           i18n: this.i18n,
           accountLabel: confirmOptions?.accountLabel,
         }));
-    this.disposeRuntimeSubscription = this.runtime.subscribe(() => {
+    this.disposeRuntimeSubscription = this.runtime.subscribe((snapshot) => {
+      if (snapshot.locale === this.runtimeLocale) return;
+      this.runtimeLocale = snapshot.locale;
       this.refreshTranslations();
     });
   }
@@ -464,6 +474,7 @@ export class ProfileSettingsModal {
     stack.append(
       this.renderAccountSection(),
       this.renderLanguageSection(),
+      this.renderThemeSection(),
       this.renderWallpaperSection(),
       this.renderSecuritySection(),
       this.renderDangerSection()
@@ -480,14 +491,14 @@ export class ProfileSettingsModal {
 
     const identityCard = document.createElement('div');
     identityCard.className =
-      'flex flex-col gap-3 rounded-2xl bg-slate-50/85 px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.76),0_1px_3px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:justify-between';
+      'flex flex-col gap-3 rounded-2xl bg-surface-hover/85 px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.76),0_1px_3px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:justify-between';
 
     const identityMain = document.createElement('div');
     identityMain.className = 'flex min-w-0 items-center gap-3.5';
 
     const avatar = document.createElement('div');
     avatar.className =
-      'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-sm font-semibold tracking-[0.08em] text-white';
+      'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-neutral-solid text-sm font-semibold tracking-[0.08em] text-primary-foreground';
     avatar.textContent = getAccountInitials(this.serverSnapshot);
 
     const identityText = document.createElement('div');
@@ -495,13 +506,13 @@ export class ProfileSettingsModal {
 
     const name = document.createElement('div');
     name.className =
-      'truncate text-[15px] font-semibold leading-6 text-slate-900';
+      'truncate text-[15px] font-semibold leading-6 text-foreground';
     name.textContent = getAccountDisplayName(this.serverSnapshot);
 
     const secondary = getAccountSecondaryText(this.serverSnapshot);
     if (secondary.length > 0) {
       const meta = document.createElement('div');
-      meta.className = 'truncate text-sm leading-5 text-slate-500';
+      meta.className = 'truncate text-sm leading-5 text-muted-foreground';
       meta.textContent = secondary;
       identityText.append(name, meta);
     } else {
@@ -543,11 +554,11 @@ export class ProfileSettingsModal {
     if (this.accountExpanded) {
       const panel = document.createElement('div');
       panel.className =
-        'grid gap-4 rounded-2xl bg-slate-50/80 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(15,23,42,0.04)]';
+        'grid gap-4 rounded-2xl bg-surface-hover/80 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(15,23,42,0.04)]';
       panel.dataset.role = 'profile-settings-account-panel';
 
       const intro = document.createElement('p');
-      intro.className = 'text-sm leading-5 text-slate-500';
+      intro.className = 'text-sm leading-5 text-muted-foreground';
       intro.textContent = this.i18n.t(
         'profileSettings.account.panelDescription'
       );
@@ -1075,7 +1086,7 @@ export class ProfileSettingsModal {
     const labelWrap = document.createElement('div');
     labelWrap.className = 'flex flex-col gap-1';
     const label = document.createElement('div');
-    label.className = 'text-sm font-medium text-slate-700';
+    label.className = 'text-sm font-medium text-secondary-foreground';
     label.textContent = this.i18n.t('profileSettings.language.appLanguage');
     labelWrap.appendChild(label);
 
@@ -1165,19 +1176,19 @@ export class ProfileSettingsModal {
 
     const surface = document.createElement('div');
     surface.className =
-      'rounded-2xl bg-slate-50/75 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.76),0_1px_3px_rgba(15,23,42,0.03)]';
+      'rounded-2xl bg-surface-hover/75 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.76),0_1px_3px_rgba(15,23,42,0.03)]';
     surface.dataset.role = 'profile-settings-wallpaper-summary';
 
     if (wallpaperList.length === 0) {
       const empty = document.createElement('div');
       empty.className =
-        'col-span-full rounded-xl bg-white/80 px-3 py-4 text-sm text-slate-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.72)]';
+        'col-span-full rounded-xl bg-card/80 px-3 py-4 text-sm text-muted-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.72)]';
       empty.textContent = this.i18n.t('profileSettings.appearance.empty');
       surface.appendChild(empty);
     } else {
       const preview = document.createElement('div');
       preview.className =
-        'relative aspect-[16/9] overflow-hidden rounded-[1rem] bg-slate-100';
+        'relative aspect-[16/9] overflow-hidden rounded-[1rem] bg-surface-muted';
       if (currentWallpaper?.image_file) {
         preview.style.backgroundImage = `url("${resolveWallpaperUrl(
           currentWallpaper.image_file
@@ -1194,7 +1205,7 @@ export class ProfileSettingsModal {
         )
       );
       currentBadge.className =
-        'absolute left-3 top-3 inline-flex items-center rounded-md bg-white/88 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-600 backdrop-blur-[2px]';
+        'absolute left-3 top-3 inline-flex items-center rounded-md bg-card/88 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-secondary-foreground backdrop-blur-[2px]';
       preview.appendChild(currentBadge);
       surface.appendChild(preview);
     }
@@ -1230,6 +1241,43 @@ export class ProfileSettingsModal {
     return element;
   }
 
+  private renderThemeSection(): HTMLElement {
+    const { element, content } = createSectionLayout(
+      this.i18n.t('profileSettings.theme.title'),
+      this.i18n.t('profileSettings.theme.description')
+    );
+    element.dataset.role = 'profile-settings-theme-section';
+
+    const control = createSegmentedControl<ThemePreference>({
+      value: this.runtime.getThemePreference(),
+      fullWidth: true,
+      ariaLabel: this.i18n.t('profileSettings.theme.label'),
+      options: [
+        {
+          id: 'system',
+          value: 'system',
+          label: this.i18n.t('profileSettings.theme.system'),
+        },
+        {
+          id: 'light',
+          value: 'light',
+          label: this.i18n.t('profileSettings.theme.light'),
+        },
+        {
+          id: 'dark',
+          value: 'dark',
+          label: this.i18n.t('profileSettings.theme.dark'),
+        },
+      ],
+      onChange: (preference) => {
+        this.runtime.setThemePreference(preference);
+      },
+    });
+    control.element.dataset.role = 'profile-settings-theme-control';
+    content.appendChild(control.element);
+    return element;
+  }
+
   private renderSecuritySection(): HTMLElement {
     const { element, content, actions } = createSectionLayout(
       this.i18n.t('profileSettings.security.title'),
@@ -1255,11 +1303,11 @@ export class ProfileSettingsModal {
     if (this.securityExpanded) {
       const panel = document.createElement('div');
       panel.className =
-        'grid gap-4 rounded-2xl bg-slate-50/80 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(15,23,42,0.04)]';
+        'grid gap-4 rounded-2xl bg-surface-hover/80 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_1px_3px_rgba(15,23,42,0.04)]';
       panel.dataset.role = 'profile-settings-security-panel';
 
       const intro = document.createElement('p');
-      intro.className = 'text-sm leading-5 text-slate-500';
+      intro.className = 'text-sm leading-5 text-muted-foreground';
       intro.textContent = this.i18n.t(
         'profileSettings.security.panelDescription'
       );
@@ -1399,7 +1447,7 @@ export class ProfileSettingsModal {
     if (this.dangerExpanded) {
       const panel = document.createElement('div');
       panel.className =
-        'rounded-2xl bg-rose-50/58 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.74),0_1px_4px_rgba(244,63,94,0.04)]';
+        'rounded-2xl bg-destructive-subtle/58 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.74),0_1px_4px_rgba(244,63,94,0.04)]';
 
       if (this.serverSnapshot?.deletion_requested_at) {
         const info = createFormMessage({ tone: 'info', className: 'block' });

@@ -100,7 +100,8 @@ export class ModalService {
   }
 
   public getTopmost(): OverlaySnapshot | null {
-    const top = this.stack.length > 0 ? this.stack[this.stack.length - 1] : null;
+    const top =
+      this.stack.length > 0 ? this.stack[this.stack.length - 1] : null;
     return top ? this.toSnapshot(top) : null;
   }
 

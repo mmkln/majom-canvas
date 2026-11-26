@@ -33,12 +33,17 @@ function createWallpaperService(wallpapers: Wallpaper[]) {
   const setDefaultWallpaper = vi.fn();
   return {
     wallpaperList: wallpapers,
-    findWallpaperById: vi.fn((wallpaperId: string | number | null | undefined) => {
-      const normalized = wallpaperId === null || wallpaperId === undefined
-        ? null
-        : String(wallpaperId);
-      return wallpapers.find((item) => String(item.id) === normalized) ?? null;
-    }),
+    findWallpaperById: vi.fn(
+      (wallpaperId: string | number | null | undefined) => {
+        const normalized =
+          wallpaperId === null || wallpaperId === undefined
+            ? null
+            : String(wallpaperId);
+        return (
+          wallpapers.find((item) => String(item.id) === normalized) ?? null
+        );
+      }
+    ),
     setDefaultWallpaper,
     uploadWallpaper: vi.fn((file: File) => {
       const wallpaper = createWallpaper(
@@ -123,6 +128,34 @@ describe('ProfileSettingsModal', () => {
     document.body.innerHTML = '';
     localStorage.clear();
     vi.restoreAllMocks();
+  });
+
+  it('updates the global theme preference from appearance settings', () => {
+    const runtime = createAppRuntime({
+      initialLocale: 'en',
+      initialThemePreference: 'system',
+      energyService: null,
+    });
+    const modal = new ProfileSettingsModal({
+      runtime,
+      userApiService: createUserApiService(),
+      wallpaperService: createWallpaperService([]),
+    });
+
+    modal.open(createUser());
+
+    const darkButton = Array.from(
+      document.querySelectorAll<HTMLButtonElement>(
+        '[data-role="profile-settings-theme-control"] button'
+      )
+    ).find((button) => button.textContent?.trim() === 'Dark');
+    darkButton?.click();
+
+    expect(runtime.getThemePreference()).toBe('dark');
+    expect(runtime.getTheme()).toBe('dark');
+    expect(darkButton?.getAttribute('aria-checked')).toBe('true');
+
+    modal.destroy();
   });
 
   it('renders spanish as an available app language option', () => {
@@ -673,7 +706,9 @@ describe('ProfileSettingsModal', () => {
     await flushPromises();
 
     expect(userApiService.changePassword).not.toHaveBeenCalled();
-    expect(document.body.textContent).toContain('Current password is required.');
+    expect(document.body.textContent).toContain(
+      'Current password is required.'
+    );
     expect(document.body.textContent).toContain('New password is required.');
     expect(document.body.textContent).toContain(
       'Please confirm the new password.'
@@ -857,7 +892,9 @@ describe('ProfileSettingsModal', () => {
     modal.open(createUser());
 
     expect(
-      document.querySelector('button[data-role="profile-settings-delete-button"]')
+      document.querySelector(
+        'button[data-role="profile-settings-delete-button"]'
+      )
     ).toBeNull();
     document
       .querySelector<HTMLButtonElement>(

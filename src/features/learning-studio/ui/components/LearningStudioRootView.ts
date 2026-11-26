@@ -14,10 +14,7 @@ type LearningStudioRootViewOptions = {
   onBackHome: () => void;
   onBackOverview: (() => void) | null;
   onOpenStage: (route: 'overview' | 'build' | 'preview') => void;
-  onSaveOverview: (payload: {
-    title: string;
-    description: string;
-  }) => void;
+  onSaveOverview: (payload: { title: string; description: string }) => void;
   onAddModule: () => void;
   onOpenPreview: () => void;
   onSelectCourse: () => void;
@@ -93,7 +90,8 @@ export class LearningStudioRootView {
   constructor(private options: LearningStudioRootViewOptions) {
     this.element = document.createElement('div');
     this.element.className =
-      'flex h-full w-full flex-col overflow-hidden bg-white text-slate-900';
+      'flex h-full w-full flex-col overflow-hidden bg-card text-foreground';
+    this.element.style.color = 'var(--text-primary)';
     this.content = document.createElement('main');
     this.element.append(this.content);
     this.render();

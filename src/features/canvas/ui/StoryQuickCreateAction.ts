@@ -86,7 +86,7 @@ export class StoryQuickCreateAction {
       size: 'sm',
       tone: 'text',
       className:
-        'rounded-full bg-white/92 text-slate-500 shadow-[0_4px_12px_rgba(15,23,42,0.08)] ring-1 ring-white/75 backdrop-blur-sm hover:bg-white hover:text-indigo-600 active:bg-slate-50',
+        'rounded-full bg-card/92 text-muted-foreground shadow-[0_4px_12px_rgba(15,23,42,0.08)] ring-1 ring-card/75 backdrop-blur-sm hover:bg-card hover:text-primary-emphasis active:bg-surface-hover',
       title: '',
       ariaLabel: '',
       onClick: (event) => {
@@ -225,7 +225,9 @@ export class StoryQuickCreateAction {
 
     const stories = this.scene
       .getElements()
-      .filter((element): element is StoryElement => element instanceof StoryElement);
+      .filter(
+        (element): element is StoryElement => element instanceof StoryElement
+      );
 
     for (let index = stories.length - 1; index >= 0; index -= 1) {
       const story = stories[index] as StoryElement & { isHovered?: boolean };

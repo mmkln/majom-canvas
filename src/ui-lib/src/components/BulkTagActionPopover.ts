@@ -148,11 +148,11 @@ export class BulkTagActionPopover {
     modeSection.appendChild(this.modeControl.element);
 
     const pickerSection = document.createElement('div');
-    pickerSection.className = 'border-t border-slate-100 px-4 py-3';
+    pickerSection.className = 'border-t border-border/60 px-4 py-3';
     pickerSection.appendChild(this.tagPicker.element);
 
     const actionSection = document.createElement('div');
-    actionSection.className = 'border-t border-slate-100 px-4 py-3';
+    actionSection.className = 'border-t border-border/60 px-4 py-3';
     actionSection.appendChild(this.applyButton);
 
     content.append(modeSection, pickerSection, actionSection);

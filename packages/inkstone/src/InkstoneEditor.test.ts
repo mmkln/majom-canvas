@@ -4,7 +4,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createInkstoneEditor } from './InkstoneEditor.ts';
 import { createInkstoneMirrorRenderer } from './InkstoneMirrorRenderer.ts';
 
-function dispatchMacShortcut(key: string, options: { shiftKey?: boolean } = {}): KeyboardEvent {
+function dispatchMacShortcut(
+  key: string,
+  options: { shiftKey?: boolean } = {}
+): KeyboardEvent {
   return new KeyboardEvent('keydown', {
     key,
     metaKey: true,
@@ -222,7 +225,9 @@ describe('InkstoneEditor', () => {
     editor.mount(host);
 
     const lines = Array.from(
-      editor.element.querySelectorAll<HTMLElement>('[data-inkstone-role="line"]')
+      editor.element.querySelectorAll<HTMLElement>(
+        '[data-inkstone-role="line"]'
+      )
     );
     expect(lines).toHaveLength(4);
     expect(lines[0]?.dataset.inkstoneBlockType).toBe('heading');
@@ -232,9 +237,13 @@ describe('InkstoneEditor', () => {
     expect(lines[0]?.textContent).toBe('Heading');
     expect(lines[1]?.style.display).toBe('flex');
     expect(lines[1]?.style.alignItems).toBe('center');
-    const divider = lines[1]?.querySelector<HTMLElement>('[data-inkstone-role="divider"]');
+    const divider = lines[1]?.querySelector<HTMLElement>(
+      '[data-inkstone-role="divider"]'
+    );
     expect(divider).not.toBeNull();
-    expect(divider?.style.backgroundColor).toBe('rgba(203, 213, 225, 0.6)');
+    expect(divider?.style.backgroundColor).toBe(
+      'color-mix(in srgb, var(--border-strong, #cbd5e1) 60%, transparent)'
+    );
     expect(lines[2]?.textContent).toContain('Done');
     expect(lines[3]?.textContent).toContain('Quote');
   });
@@ -275,8 +284,12 @@ describe('InkstoneEditor', () => {
     expect(orderedMarker?.style.opacity).toBe('1');
     expect(bulletGutter?.style.display).toBe('inline-block');
     expect(orderedGutter?.style.display).toBe('inline-block');
-    expect(bulletGutter?.querySelector('[aria-hidden="true"]')?.textContent).toBe('- ');
-    expect(orderedGutter?.querySelector('[aria-hidden="true"]')?.textContent).toBe('1. ');
+    expect(
+      bulletGutter?.querySelector('[aria-hidden="true"]')?.textContent
+    ).toBe('- ');
+    expect(
+      orderedGutter?.querySelector('[aria-hidden="true"]')?.textContent
+    ).toBe('1. ');
   });
 
   it('does not narrow bullet list content width in editor mode, otherwise wrapped list lines drift away from the textarea caret', () => {
@@ -312,7 +325,9 @@ describe('InkstoneEditor', () => {
     const checkboxGutter = editor.element.querySelector<HTMLElement>(
       '[data-inkstone-role="task-gutter"]'
     );
-    const reservedSyntax = checkboxGutter?.querySelector<HTMLElement>('[aria-hidden="true"]');
+    const reservedSyntax = checkboxGutter?.querySelector<HTMLElement>(
+      '[aria-hidden="true"]'
+    );
 
     expect(checkboxGutter).not.toBeNull();
     expect(checkboxGutter?.style.display).toBe('inline-block');
@@ -323,7 +338,8 @@ describe('InkstoneEditor', () => {
     const host = document.createElement('div');
     document.body.appendChild(host);
     const editor = createInkstoneEditor({
-      value: 'Paragraph with **bold**, _italic_, `code`, and [link](https://openai.com)',
+      value:
+        'Paragraph with **bold**, _italic_, `code`, and [link](https://openai.com)',
     });
 
     editor.mount(host);
@@ -371,15 +387,17 @@ describe('InkstoneEditor', () => {
     editor.mount(host);
 
     const headingLines = Array.from(
-      editor.element.querySelectorAll<HTMLElement>('[data-inkstone-block-type="heading"]')
+      editor.element.querySelectorAll<HTMLElement>(
+        '[data-inkstone-block-type="heading"]'
+      )
     );
 
     expect(headingLines).toHaveLength(5);
-    expect(headingLines[0]?.style.color).toBe('rgb(39, 54, 74)');
-    expect(headingLines[1]?.style.color).toBe('rgb(51, 65, 85)');
-    expect(headingLines[2]?.style.color).toBe('rgb(71, 85, 105)');
-    expect(headingLines[3]?.style.color).toBe('rgb(91, 104, 122)');
-    expect(headingLines[4]?.style.color).toBe('rgb(107, 114, 128)');
+    expect(headingLines[0]?.style.color).toBe('var(--text-primary, #27364a)');
+    expect(headingLines[1]?.style.color).toBe('var(--text-primary, #334155)');
+    expect(headingLines[2]?.style.color).toBe('var(--text-secondary, #475569)');
+    expect(headingLines[3]?.style.color).toBe('var(--text-secondary, #5b687a)');
+    expect(headingLines[4]?.style.color).toBe('var(--text-muted, #6b7280)');
     expect(headingLines[0]?.style.fontSize).toBe('');
     expect(headingLines[4]?.style.fontSize).toBe('');
     expect(headingLines[0]?.style.textDecoration).toBe('none');
@@ -419,9 +437,9 @@ describe('InkstoneEditor', () => {
     expect(strong).not.toBeNull();
     expect(code).not.toBeNull();
     expect(strong?.style.fontWeight).toBe('inherit');
-    expect(
-      window.getComputedStyle(strong as HTMLElement).fontWeight
-    ).not.toBe('700');
+    expect(window.getComputedStyle(strong as HTMLElement).fontWeight).not.toBe(
+      '700'
+    );
     expect(code?.style.padding).toBe('');
     expect(code?.style.borderRadius).toBe('');
     expect(code?.style.fontFamily).toBe('inherit');
@@ -526,7 +544,9 @@ describe('InkstoneEditor', () => {
       throw new Error('Expected task toggle checkbox.');
     }
 
-    checkbox.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    checkbox.dispatchEvent(
+      new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+    );
     checkbox.click();
 
     expect(editor.getValue()).toBe('# Heading\n- [x] Ship inkstone');
@@ -552,10 +572,14 @@ describe('InkstoneEditor', () => {
       '[data-inkstone-task-toggle="true"]'
     );
     if (!headingLineBefore || !taskLineBefore || !checkbox) {
-      throw new Error('Expected heading line, task line and task toggle checkbox.');
+      throw new Error(
+        'Expected heading line, task line and task toggle checkbox.'
+      );
     }
 
-    checkbox.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    checkbox.dispatchEvent(
+      new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+    );
     checkbox.click();
 
     const headingLineAfter = editor.element.querySelector<HTMLElement>(
@@ -622,7 +646,9 @@ describe('InkstoneEditor', () => {
     expect(headingLineBefore?.textContent).toBe('# Heading');
     expect(headingLineBefore?.querySelector('[aria-hidden="true"]')).toBeNull();
     expect(taskLineBefore?.dataset.inkstoneRenderMode).toBe('styled');
-    expect(taskLineBefore?.querySelector('[data-inkstone-task-toggle="true"]')).not.toBeNull();
+    expect(
+      taskLineBefore?.querySelector('[data-inkstone-task-toggle="true"]')
+    ).not.toBeNull();
 
     input.setSelectionRange(13, 13);
     input.dispatchEvent(new Event('select', { bubbles: true }));
@@ -638,6 +664,8 @@ describe('InkstoneEditor', () => {
     expect(headingLineAfter?.textContent).toBe('Heading');
     expect(taskLineAfter?.dataset.inkstoneRenderMode).toBe('editing');
     expect(taskLineAfter?.textContent).toBe('- [ ] Ship inkstone');
-    expect(taskLineAfter?.querySelector('[data-inkstone-task-toggle="true"]')).toBeNull();
+    expect(
+      taskLineAfter?.querySelector('[data-inkstone-task-toggle="true"]')
+    ).toBeNull();
   });
 });

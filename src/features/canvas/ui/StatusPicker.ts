@@ -197,21 +197,21 @@ export class StatusPicker {
     switch (status) {
       case ElementStatus.InProgress:
         return active
-          ? 'bg-blue-50 text-blue-700'
-          : 'text-blue-700 hover:bg-blue-50/70 hover:text-blue-800';
+          ? 'bg-info-subtle text-info-emphasis'
+          : 'text-info-emphasis hover:bg-info-subtle/70 hover:text-info-emphasis';
       case ElementStatus.Pending:
         return active
-          ? 'bg-yellow-50 text-yellow-700'
-          : 'text-yellow-700 hover:bg-yellow-50/70 hover:text-yellow-800';
+          ? 'bg-warning-subtle text-warning-emphasis'
+          : 'text-warning-emphasis hover:bg-warning-subtle/70 hover:text-warning-emphasis';
       case ElementStatus.Done:
         return active
-          ? 'bg-emerald-50 text-emerald-700'
-          : 'text-emerald-700 hover:bg-emerald-50/70 hover:text-emerald-800';
+          ? 'bg-success-subtle text-success-emphasis'
+          : 'text-success-emphasis hover:bg-success-subtle/70 hover:text-success-emphasis';
       case ElementStatus.Defined:
       default:
         return active
-          ? 'bg-slate-100 text-slate-700'
-          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-800';
+          ? 'bg-surface-muted text-secondary-foreground'
+          : 'text-secondary-foreground hover:bg-surface-muted hover:text-foreground';
     }
   }
 

@@ -55,12 +55,12 @@ export class LearningStudioPreviewMapView {
 
     const root = document.createElement('div');
     root.className = this.options.immersive
-      ? 'relative h-full min-h-0 w-full overflow-hidden bg-slate-950'
-      : 'relative h-full min-h-0 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-950';
+      ? 'relative h-full min-h-0 w-full overflow-hidden bg-neutral-solid'
+      : 'relative h-full min-h-0 w-full overflow-hidden rounded-2xl border border-border bg-neutral-solid';
     root.dataset.role = 'learning-studio-preview-map';
 
     const canvas = document.createElement('canvas');
-    canvas.className = 'block h-full w-full bg-slate-950';
+    canvas.className = 'block h-full w-full bg-neutral-solid';
     canvas.dataset.role = 'learning-studio-preview-map-canvas';
     root.append(canvas);
 
@@ -70,7 +70,7 @@ export class LearningStudioPreviewMapView {
     if (!ctx) {
       const fallback = document.createElement('div');
       fallback.className =
-        'absolute inset-6 flex items-center justify-center rounded-2xl border border-white/10 bg-slate-900/80 px-6 text-center text-sm text-slate-300';
+        'absolute inset-6 flex items-center justify-center rounded-2xl border border-card/10 bg-neutral-solid/80 px-6 text-center text-sm text-muted-foreground';
       fallback.dataset.role = 'learning-studio-preview-map-canvas-fallback';
       fallback.textContent = this.options.runtime.i18n.t(
         'learningStudio.preview.mapCanvasUnavailable'
@@ -86,23 +86,32 @@ export class LearningStudioPreviewMapView {
         structural: this.options.runtime.i18n.t(
           'learningStudio.preview.mapMetaStructural'
         ),
-        available: this.options.runtime.i18n.t('learningStudio.progress.available'),
+        available: this.options.runtime.i18n.t(
+          'learningStudio.progress.available'
+        ),
         inProgress: this.options.runtime.i18n.t(
           'learningStudio.progress.inProgress'
         ),
-        completed: this.options.runtime.i18n.t('learningStudio.progress.completed'),
+        completed: this.options.runtime.i18n.t(
+          'learningStudio.progress.completed'
+        ),
         locked: this.options.runtime.i18n.t('learningStudio.progress.locked'),
         review: this.options.runtime.i18n.t('learningStudio.progress.review'),
         hiddenChildren: (count) =>
-          this.options.runtime.i18n.t('learningStudio.preview.mapHiddenChildren', {
-            count: String(count),
-          }),
+          this.options.runtime.i18n.t(
+            'learningStudio.preview.mapHiddenChildren',
+            {
+              count: String(count),
+            }
+          ),
       },
     });
 
     const scene = new Scene();
     this.sceneSnapshot.nodes.forEach((node) => scene.addElement(node));
-    this.sceneSnapshot.connections.forEach((connection) => scene.addElement(connection));
+    this.sceneSnapshot.connections.forEach((connection) =>
+      scene.addElement(connection)
+    );
     this.scene = scene;
 
     const canvasManager = new CanvasManager(
@@ -130,7 +139,7 @@ export class LearningStudioPreviewMapView {
   private renderFallbackNodes(): HTMLElement {
     const panel = document.createElement('div');
     panel.className =
-      'absolute bottom-4 left-4 right-4 flex max-h-[40%] flex-col gap-2 overflow-auto rounded-2xl border border-white/10 bg-slate-900/90 p-3';
+      'absolute bottom-4 left-4 right-4 flex max-h-[40%] flex-col gap-2 overflow-auto rounded-2xl border border-card/10 bg-neutral-solid/90 p-3';
     panel.dataset.role = 'learning-studio-preview-map-fallback-nodes';
 
     this.options.preview.map.nodes.forEach((node) => {
@@ -142,23 +151,24 @@ export class LearningStudioPreviewMapView {
         (item as HTMLButtonElement).type = 'button';
       }
       item.className =
-        'rounded-xl border border-white/10 bg-slate-800/80 px-3 py-2 text-left text-slate-100';
+        'rounded-xl border border-card/10 bg-neutral-solid/80 px-3 py-2 text-left text-neutral-foreground';
       item.dataset.role = `learning-studio-preview-map-node-${node.id}`;
 
       if (interactive) {
         item.addEventListener('click', () => {
           this.options.onSelectLesson(
-            node.kind === 'lesson' ? node.id : node.parentId ?? node.id
+            node.kind === 'lesson' ? node.id : (node.parentId ?? node.id)
           );
         });
       }
 
       const title = document.createElement('p');
-      title.className = 'text-xs font-semibold uppercase tracking-[0.12em] text-slate-300';
+      title.className =
+        'text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground';
       title.textContent = `${node.kind.toUpperCase()} · ${node.title}`;
 
       const meta = document.createElement('p');
-      meta.className = 'mt-1 text-xs text-slate-400';
+      meta.className = 'mt-1 text-xs text-muted-foreground';
       meta.textContent = this.getFallbackMeta(node);
 
       item.append(title, meta);
@@ -177,9 +187,12 @@ export class LearningStudioPreviewMapView {
     }
     if (node.hiddenChildCount > 0) {
       parts.push(
-        this.options.runtime.i18n.t('learningStudio.preview.mapHiddenChildren', {
-          count: String(node.hiddenChildCount),
-        })
+        this.options.runtime.i18n.t(
+          'learningStudio.preview.mapHiddenChildren',
+          {
+            count: String(node.hiddenChildCount),
+          }
+        )
       );
     }
     return parts.join(' · ');
@@ -212,7 +225,11 @@ export class LearningStudioPreviewMapView {
     canvasManager: CanvasManager
   ): void {
     const interactionManager = canvasManager.getInteractionManager() as {
-      handleMouseDown: (event: MouseEvent, sceneX: number, sceneY: number) => boolean;
+      handleMouseDown: (
+        event: MouseEvent,
+        sceneX: number,
+        sceneY: number
+      ) => boolean;
     };
     interactionManager.handleMouseDown = () => false;
 
@@ -229,7 +246,7 @@ export class LearningStudioPreviewMapView {
         isLearningLessonNode(node)
           ? node.id
           : isLearningUnitNode(node)
-            ? node.parentLessonId ?? node.id
+            ? (node.parentLessonId ?? node.id)
             : node.id
       );
     };
@@ -265,7 +282,8 @@ export class LearningStudioPreviewMapView {
     const selectedNode =
       nextFocusedId === null
         ? null
-        : this.sceneSnapshot.nodes.find((node) => node.id === nextFocusedId) ?? null;
+        : (this.sceneSnapshot.nodes.find((node) => node.id === nextFocusedId) ??
+          null);
 
     this.scene.setFocusedElementById(nextFocusedId);
     if (selectedNode) {
@@ -293,8 +311,8 @@ export class LearningStudioPreviewMapView {
     const panZoom = canvasManager.getPanZoomManager();
     const sceneX = (clientX - rect.left + panZoom.scrollX) / panZoom.scale;
     const sceneY = (clientY - rect.top + panZoom.scrollY) / panZoom.scale;
-    const nodes = (this.sceneSnapshot?.nodes ?? []).filter((node) =>
-      isLearningLessonNode(node) || isLearningUnitNode(node)
+    const nodes = (this.sceneSnapshot?.nodes ?? []).filter(
+      (node) => isLearningLessonNode(node) || isLearningUnitNode(node)
     );
 
     for (let index = nodes.length - 1; index >= 0; index -= 1) {
@@ -354,8 +372,14 @@ export class LearningStudioPreviewMapView {
     );
     const scale = Math.min(Math.max(fitScale, MIN_MAP_SCALE), MAX_MAP_SCALE);
 
-    panZoom.virtualWidth = Math.max(bounds.maxX + FIT_PADDING, canvas.width / scale);
-    panZoom.virtualHeight = Math.max(bounds.maxY + FIT_PADDING, canvas.height / scale);
+    panZoom.virtualWidth = Math.max(
+      bounds.maxX + FIT_PADDING,
+      canvas.width / scale
+    );
+    panZoom.virtualHeight = Math.max(
+      bounds.maxY + FIT_PADDING,
+      canvas.height / scale
+    );
     panZoom.scale = scale;
 
     const offsetX = (canvas.width - bounds.width * scale) / 2;

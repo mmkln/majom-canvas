@@ -39,8 +39,8 @@ export class ExistingHabitPicker {
           ),
         getStatusChipPalette: (status) =>
           status === Status.Archived
-            ? 'border-slate-200 bg-slate-100 text-slate-600'
-            : 'border-blue-200/80 bg-blue-50 text-blue-700',
+            ? 'border-border bg-surface-muted text-secondary-foreground'
+            : 'border-info-border/80 bg-info-subtle text-info-emphasis',
         getUpdatedAt: (habit) => habit.last_checked,
       },
       pageSize,

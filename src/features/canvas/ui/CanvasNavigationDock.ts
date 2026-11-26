@@ -35,6 +35,7 @@ export class CanvasNavigationDock {
       embedded: true,
       surface: false,
       className: 'border-none',
+      runtime,
     });
     this.canvasControls = new CanvasControls(canvasManager, scene, {
       runtime,
@@ -72,7 +73,7 @@ export class CanvasNavigationDock {
     }
     const controlsEl = this.canvasControls.getElement();
     controlsEl.classList.toggle('border-t', visible);
-    controlsEl.classList.toggle('border-slate-200/80', visible);
+    controlsEl.classList.toggle('border-border/80', visible);
     this.canvasControls.setMiniMapVisible(visible);
   }
 

@@ -21,16 +21,14 @@ export interface PaneModalOptions {
   mobileFullscreen?: boolean;
 }
 
-function getPaneModalContainerClass(
-  presentation: OverlayPresentation
-): string {
+function getPaneModalContainerClass(presentation: OverlayPresentation): string {
   if (presentation === 'fullscreen') {
-    return 'relative flex h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-max(0.75rem,env(safe-area-inset-bottom)))] w-full max-w-[48rem] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_56px_rgba(15,23,42,0.18)] md:h-auto md:max-h-[min(88vh,56rem)] md:w-[min(48rem,calc(100vw-2rem))] md:rounded-xl';
+    return 'relative flex h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-max(0.75rem,env(safe-area-inset-bottom)))] w-full max-w-[48rem] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-overlay)] md:h-auto md:max-h-[min(88vh,56rem)] md:w-[min(48rem,calc(100vw-2rem))] md:rounded-xl';
   }
   if (presentation === 'bottom-sheet') {
-    return 'relative flex w-screen max-w-none flex-col overflow-hidden rounded-none rounded-t-2xl border-x-0 border-b-0 border-t border-slate-200 bg-white shadow-[0_24px_56px_rgba(15,23,42,0.18)] md:w-[min(48rem,calc(100vw-2rem))] md:max-h-[min(88vh,56rem)] md:rounded-xl md:border';
+    return 'relative flex w-screen max-w-none flex-col overflow-hidden rounded-none rounded-t-2xl border-x-0 border-b-0 border-t border-border bg-card shadow-[var(--shadow-overlay)] md:w-[min(48rem,calc(100vw-2rem))] md:max-h-[min(88vh,56rem)] md:rounded-xl md:border';
   }
-  return 'relative flex w-full max-w-[48rem] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_56px_rgba(15,23,42,0.18)] md:w-[min(48rem,calc(100vw-2rem))] md:max-h-[min(88vh,56rem)] md:rounded-xl';
+  return 'relative flex w-full max-w-[48rem] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-overlay)] md:w-[min(48rem,calc(100vw-2rem))] md:max-h-[min(88vh,56rem)] md:rounded-xl';
 }
 
 export function createPaneModalShell(
@@ -50,12 +48,15 @@ export function createPaneModalShell(
   const overlay = document.createElement('div');
   overlay.setAttribute('data-component', 'PaneModalOverlay');
   const previousActiveElement =
-    document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
   const closeOnBackdrop = options?.closeOnBackdrop ?? true;
   const closeOnEscape = options?.closeOnEscape ?? true;
   const intent = options?.intent ?? 'info';
   const explicitPresentation =
-    options?.presentation ?? (options?.mobileFullscreen ? 'fullscreen' : undefined);
+    options?.presentation ??
+    (options?.mobileFullscreen ? 'fullscreen' : undefined);
   const overlayController = new OverlayController({
     intent,
     source: 'createPaneModalShell',
@@ -98,13 +99,13 @@ export function createPaneModalShell(
 
   const headerEl = document.createElement('h2');
   headerEl.className =
-    'min-w-0 text-base font-semibold leading-6 tracking-tight text-slate-900';
+    'min-w-0 text-base font-semibold leading-6 tracking-tight text-foreground';
   headerEl.textContent = title;
   titleWrap.appendChild(headerEl);
 
   if (options?.subtitle) {
     const subtitleEl = document.createElement('p');
-    subtitleEl.className = 'mt-1 text-sm leading-5 text-slate-500';
+    subtitleEl.className = 'mt-1 text-sm leading-5 text-muted-foreground';
     subtitleEl.textContent = options.subtitle;
     const subtitleId = `pane-modal-subtitle-${Math.random().toString(36).slice(2, 11)}`;
     subtitleEl.id = subtitleId;
@@ -124,7 +125,7 @@ export function createPaneModalShell(
     const closeButton = document.createElement('button');
     closeButton.type = 'button';
     closeButton.className =
-      'inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-200 md:h-9 md:w-9';
+      'inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-muted hover:text-secondary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:h-9 md:w-9';
     closeButton.setAttribute('aria-label', 'Close dialog');
     closeButton.innerHTML =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l8 8M14 6l-8 8"/></svg>';
@@ -137,7 +138,7 @@ export function createPaneModalShell(
 
   const divider = document.createElement('div');
   divider.setAttribute('data-component', 'PaneModalDivider');
-  divider.className = 'shrink-0 border-t border-slate-200';
+  divider.className = 'shrink-0 border-t border-border';
 
   const body = document.createElement('div');
   body.setAttribute('data-component', 'PaneModalBody');
@@ -147,7 +148,7 @@ export function createPaneModalShell(
   if (presentation === 'bottom-sheet') {
     const grabber = document.createElement('div');
     grabber.className =
-      'mx-auto mt-2 mb-2 h-1.5 w-10 shrink-0 rounded-full bg-slate-300/90 md:hidden';
+      'mx-auto mt-2 mb-2 h-1.5 w-10 shrink-0 rounded-full bg-surface-active/90 md:hidden';
     grabber.setAttribute('aria-hidden', 'true');
     container.appendChild(grabber);
   }

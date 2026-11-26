@@ -713,6 +713,13 @@ export const uk = {
   'profileSettings.language.appLanguage': 'Мова застосунку',
   'profileSettings.language.saved': 'Мову оновлено.',
   'profileSettings.language.saveError': 'Не вдалося зберегти зміну мови.',
+  'profileSettings.theme.title': 'Тема',
+  'profileSettings.theme.description':
+    'Оберіть вигляд Majom на цьому пристрої.',
+  'profileSettings.theme.label': 'Тема інтерфейсу',
+  'profileSettings.theme.system': 'Системна',
+  'profileSettings.theme.light': 'Світла',
+  'profileSettings.theme.dark': 'Темна',
   'profileSettings.appearance.title': 'Вигляд workspace',
   'profileSettings.appearance.description':
     'Оберіть шпалери, які будуть фоном workspace.',

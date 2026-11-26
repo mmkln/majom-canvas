@@ -58,7 +58,7 @@ export function getGoalRelationSemanticOptionMeta(
           'planningDetails.goal.addRelation.option.blocksHint'
         ),
         icon: 'slash',
-        className: 'bg-rose-100/70 text-rose-700',
+        className: 'bg-destructive-subtle/70 text-destructive-emphasis',
       };
     case 'blocked_by':
       return {
@@ -70,7 +70,7 @@ export function getGoalRelationSemanticOptionMeta(
           'planningDetails.goal.addRelation.option.blockedByHint'
         ),
         icon: 'slash',
-        className: 'bg-rose-100/70 text-rose-700',
+        className: 'bg-destructive-subtle/70 text-destructive-emphasis',
       };
     case 'leads_to':
       return {
@@ -82,17 +82,19 @@ export function getGoalRelationSemanticOptionMeta(
           'planningDetails.goal.addRelation.option.leadsToHint'
         ),
         icon: 'arrow-up',
-        className: 'bg-blue-100/70 text-blue-700',
+        className: 'bg-info-subtle/70 text-info-emphasis',
       };
     case 'follows':
       return {
         value: option,
-        label: runtime.i18n.t('planningDetails.goal.addRelation.option.follows'),
+        label: runtime.i18n.t(
+          'planningDetails.goal.addRelation.option.follows'
+        ),
         description: runtime.i18n.t(
           'planningDetails.goal.addRelation.option.followsHint'
         ),
         icon: 'arrow-right',
-        className: 'bg-blue-100/70 text-blue-700',
+        className: 'bg-info-subtle/70 text-info-emphasis',
       };
     case 'relates_to':
     default:
@@ -105,7 +107,7 @@ export function getGoalRelationSemanticOptionMeta(
           'planningDetails.goal.addRelation.option.relatesToHint'
         ),
         icon: 'link',
-        className: 'bg-violet-100/70 text-violet-700',
+        className: 'bg-primary-subtle/70 text-primary-emphasis',
       };
   }
 }
@@ -162,7 +164,9 @@ export function getGoalRelationPreviewText(
 ): string {
   switch (option) {
     case 'blocks':
-      return runtime.i18n.t('planningDetails.goal.addRelation.previewText.blocks');
+      return runtime.i18n.t(
+        'planningDetails.goal.addRelation.previewText.blocks'
+      );
     case 'blocked_by':
       return runtime.i18n.t(
         'planningDetails.goal.addRelation.previewText.blockedBy'
@@ -172,7 +176,9 @@ export function getGoalRelationPreviewText(
         'planningDetails.goal.addRelation.previewText.leadsTo'
       );
     case 'follows':
-      return runtime.i18n.t('planningDetails.goal.addRelation.previewText.follows');
+      return runtime.i18n.t(
+        'planningDetails.goal.addRelation.previewText.follows'
+      );
     case 'relates_to':
       return runtime.i18n.t(
         'planningDetails.goal.addRelation.previewText.relatesTo'
@@ -193,9 +199,13 @@ export function getGoalRelationBadgePresentation(
         icon: direction === 'outgoing' ? 'arrow-right' : 'arrow-up',
         label:
           direction === 'outgoing'
-            ? runtime.i18n.t('planningDetails.goal.relatedGoals.relation.follows')
-            : runtime.i18n.t('planningDetails.goal.relatedGoals.relation.leadsTo'),
-        className: 'bg-blue-50 text-blue-700',
+            ? runtime.i18n.t(
+                'planningDetails.goal.relatedGoals.relation.follows'
+              )
+            : runtime.i18n.t(
+                'planningDetails.goal.relatedGoals.relation.leadsTo'
+              ),
+        className: 'bg-info-subtle text-info-emphasis',
       };
     case 'blocks':
       return {
@@ -205,15 +215,19 @@ export function getGoalRelationBadgePresentation(
             ? runtime.i18n.t(
                 'planningDetails.goal.relatedGoals.relation.blockedBy'
               )
-            : runtime.i18n.t('planningDetails.goal.relatedGoals.relation.blocks'),
-        className: 'bg-rose-50 text-rose-700',
+            : runtime.i18n.t(
+                'planningDetails.goal.relatedGoals.relation.blocks'
+              ),
+        className: 'bg-destructive-subtle text-destructive-emphasis',
       };
     case 'relates_to':
     default:
       return {
         icon: 'link',
-        label: runtime.i18n.t('planningDetails.goal.relatedGoals.relation.relatesTo'),
-        className: 'bg-violet-50 text-violet-700',
+        label: runtime.i18n.t(
+          'planningDetails.goal.relatedGoals.relation.relatesTo'
+        ),
+        className: 'bg-primary-subtle text-primary-emphasis',
       };
   }
 }

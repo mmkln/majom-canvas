@@ -128,8 +128,9 @@ function createService(
           },
           day_states: [...dayItems].map((day) => {
             const completed =
-              (habit.completions ?? []).find(([value]) => value === day.date)?.[1] ===
-              true;
+              (habit.completions ?? []).find(
+                ([value]) => value === day.date
+              )?.[1] === true;
             return {
               date: day.date,
               is_due: day.is_today ? habit.is_due_today : !completed,
@@ -155,7 +156,8 @@ function createService(
       summary: {
         today: {
           date: dayItems[dayItems.length - 1]?.date ?? '',
-          total: currentHabits.filter((habit) => habit.status === Status.Active).length,
+          total: currentHabits.filter((habit) => habit.status === Status.Active)
+            .length,
           completed: currentHabits.filter(
             (habit) => habit.status === Status.Active && !habit.is_due_today
           ).length,
@@ -167,10 +169,7 @@ function createService(
     };
   });
   const loadDay = vi.fn(async (date: Date | string) => {
-    const key =
-      typeof date === 'string'
-        ? date
-        : toLocalDateKey(date);
+    const key = typeof date === 'string' ? date : toLocalDateKey(date);
     return {
       day: {
         date: key,
@@ -196,7 +195,9 @@ function createService(
             date: key,
             is_due: habit.is_due_today,
             is_completed:
-              (habit.completions ?? []).find(([value]) => value === key)?.[1] === true,
+              (habit.completions ?? []).find(
+                ([value]) => value === key
+              )?.[1] === true,
           },
         })),
       archived_habits: currentHabits
@@ -216,33 +217,42 @@ function createService(
         })),
       summary: {
         date: key,
-        total: currentHabits.filter((habit) => habit.status === Status.Active).length,
+        total: currentHabits.filter((habit) => habit.status === Status.Active)
+          .length,
         completed: currentHabits.filter(
           (habit) =>
             habit.status === Status.Active &&
-            (habit.completions ?? []).find(([value]) => value === key)?.[1] === true
+            (habit.completions ?? []).find(([value]) => value === key)?.[1] ===
+              true
         ).length,
         open: currentHabits.filter(
           (habit) =>
             habit.status === Status.Active &&
-            (habit.completions ?? []).find(([value]) => value === key)?.[1] !== true
+            (habit.completions ?? []).find(([value]) => value === key)?.[1] !==
+              true
         ).length,
       },
     };
   });
-  const setHabitCompletion = vi.fn(async (habitUuid: string, date: Date | string) => {
-    const resolvedDate =
-      typeof date === 'string' ? new Date(`${date}T12:00:00`) : date;
-    const updated = await toggleImpl(habitUuid, resolvedDate);
-    currentHabits = currentHabits.map((habit) =>
-      habit.uuid === habitUuid ? updated : habit
-    );
-    return updated;
-  });
+  const setHabitCompletion = vi.fn(
+    async (habitUuid: string, date: Date | string) => {
+      const resolvedDate =
+        typeof date === 'string' ? new Date(`${date}T12:00:00`) : date;
+      const updated = await toggleImpl(habitUuid, resolvedDate);
+      currentHabits = currentHabits.map((habit) =>
+        habit.uuid === habitUuid ? updated : habit
+      );
+      return updated;
+    }
+  );
   const createHabit = vi.fn(
     options?.createImpl ??
       (async (title: string, priority: UiPriority) =>
-        makeHabit({ id: 'habit-uuid-999', title, priority: priority as Priority }))
+        makeHabit({
+          id: 'habit-uuid-999',
+          title,
+          priority: priority as Priority,
+        }))
   );
   const patchHabitTitle = vi.fn(
     options?.patchTitleImpl ??
@@ -283,34 +293,38 @@ function createService(
   const deleteHabit = vi.fn(
     options?.deleteImpl ?? (async () => Promise.resolve())
   );
-  createHabit.mockImplementation(async (title: string, priority: UiPriority) => {
-    const created = await (
-      options?.createImpl ??
-      (async (value: string, nextPriority: UiPriority) =>
-        makeHabit({
-          id: 'habit-uuid-999',
-          title: value,
-          priority: nextPriority as Priority,
-        }))
-    )(title, priority);
-    currentHabits = [...currentHabits, created];
-    return created;
-  });
-  patchHabitTitle.mockImplementation(async (habitUuid: string, title: string) => {
-    const updated = await (
-      options?.patchTitleImpl ??
-      (async (uuid: string, value: string) =>
-        makeHabit({
-          id: habitIdFromUuid(uuid),
-          uuid,
-          title: value,
-        }))
-    )(habitUuid, title);
-    currentHabits = currentHabits.map((habit) =>
-      habit.uuid === habitUuid ? updated : habit
-    );
-    return updated;
-  });
+  createHabit.mockImplementation(
+    async (title: string, priority: UiPriority) => {
+      const created = await (
+        options?.createImpl ??
+        (async (value: string, nextPriority: UiPriority) =>
+          makeHabit({
+            id: 'habit-uuid-999',
+            title: value,
+            priority: nextPriority as Priority,
+          }))
+      )(title, priority);
+      currentHabits = [...currentHabits, created];
+      return created;
+    }
+  );
+  patchHabitTitle.mockImplementation(
+    async (habitUuid: string, title: string) => {
+      const updated = await (
+        options?.patchTitleImpl ??
+        (async (uuid: string, value: string) =>
+          makeHabit({
+            id: habitIdFromUuid(uuid),
+            uuid,
+            title: value,
+          }))
+      )(habitUuid, title);
+      currentHabits = currentHabits.map((habit) =>
+        habit.uuid === habitUuid ? updated : habit
+      );
+      return updated;
+    }
+  );
   patchHabitPriority.mockImplementation(
     async (habitUuid: string, priority: UiPriority) => {
       const updated = await (
@@ -451,8 +465,14 @@ describe('HabitsQuickModal routines management', () => {
     const yesterday = new Date(2026, 2, 14);
     const todayKey = toLocalDateKey(today);
     const yesterdayKey = toLocalDateKey(yesterday);
-    const baseHabit = makeHabit({}, [[todayKey, false], [yesterdayKey, false]]);
-    const updatedHabit = makeHabit({}, [[todayKey, false], [yesterdayKey, true]]);
+    const baseHabit = makeHabit({}, [
+      [todayKey, false],
+      [yesterdayKey, false],
+    ]);
+    const updatedHabit = makeHabit({}, [
+      [todayKey, false],
+      [yesterdayKey, true],
+    ]);
     const { service, setHabitCompletion } = createService(
       [baseHabit],
       async () => updatedHabit
@@ -476,7 +496,8 @@ describe('HabitsQuickModal routines management', () => {
     expect(toLocalDateKey(calledDate)).toBe(yesterdayKey);
     expect(row.completionByDateKey.get(yesterdayKey)).toBe(true);
     expect((globalThis as any).window.dispatchEvent).toHaveBeenCalledTimes(1);
-    const eventArg = (globalThis as any).window.dispatchEvent.mock.calls[0][0] as {
+    const eventArg = (globalThis as any).window.dispatchEvent.mock
+      .calls[0][0] as {
       type: string;
     };
     expect(eventArg.type).toBe(KANBAN_REFRESH_REQUEST_EVENT);
@@ -487,7 +508,10 @@ describe('HabitsQuickModal routines management', () => {
     const yesterday = new Date(2026, 2, 14);
     const todayKey = toLocalDateKey(today);
     const yesterdayKey = toLocalDateKey(yesterday);
-    const baseHabit = makeHabit({}, [[todayKey, false], [yesterdayKey, false]]);
+    const baseHabit = makeHabit({}, [
+      [todayKey, false],
+      [yesterdayKey, false],
+    ]);
     const { service } = createService([baseHabit], async () => {
       throw new Error('toggle failed');
     });
@@ -510,8 +534,14 @@ describe('HabitsQuickModal routines management', () => {
     const yesterday = new Date(2026, 2, 14);
     const todayKey = toLocalDateKey(today);
     const yesterdayKey = toLocalDateKey(yesterday);
-    const baseHabit = makeHabit({}, [[todayKey, false], [yesterdayKey, false]]);
-    const updatedHabit = makeHabit({}, [[todayKey, false], [yesterdayKey, true]]);
+    const baseHabit = makeHabit({}, [
+      [todayKey, false],
+      [yesterdayKey, false],
+    ]);
+    const updatedHabit = makeHabit({}, [
+      [todayKey, false],
+      [yesterdayKey, true],
+    ]);
     const deferred = createDeferred<Habit>();
     const { service, setHabitCompletion } = createService(
       [baseHabit],
@@ -556,7 +586,8 @@ describe('HabitsQuickModal routines management', () => {
     expect(modal.rows[0].habit.priority).toBe(Priority.High);
     expect(modal.createTitle).toBe('');
     expect(modal.createPriority).toBe('low');
-    const eventArg = (globalThis as any).window.dispatchEvent.mock.calls[0][0] as {
+    const eventArg = (globalThis as any).window.dispatchEvent.mock
+      .calls[0][0] as {
       type: string;
     };
     expect(eventArg.type).toBe(KANBAN_REFRESH_REQUEST_EVENT);
@@ -618,7 +649,7 @@ describe('HabitsQuickModal routines management', () => {
     const assuredTableWrap = tableWrap as HTMLDivElement;
     expect(assuredTableWrap.className).toContain('w-full');
     expect(assuredTableWrap.className).toContain('rounded-xl');
-    expect(assuredTableWrap.className).toContain('border-slate-200/80');
+    expect(assuredTableWrap.className).toContain('border-border/80');
     expect(assuredTableWrap.className).toContain('overflow-auto');
     expect(assuredTableWrap.style.maxHeight).toBe('min(56vh, 34rem)');
 
@@ -640,7 +671,7 @@ describe('HabitsQuickModal routines management', () => {
     expect(headers[1].style.left).toBe('44px');
     expect(headers[2].className).toContain('px-3');
     expect(headers[2].className).toContain('text-[12px]');
-    expect(headers[2].className).toContain('bg-indigo-50');
+    expect(headers[2].className).toContain('bg-primary-subtle');
     expect(headers[2].className).toContain('sticky');
     expect(headers[2].className).toContain('top-0');
     expect(headers[2].className).toContain('z-20');
@@ -660,18 +691,22 @@ describe('HabitsQuickModal routines management', () => {
     expect(modal.body.textContent).toContain('0 done');
     expect(modal.body.textContent).toContain('1 left');
 
-    const dayHeaderButton = headers[2].querySelector('button') as
-      HTMLButtonElement | null;
+    const dayHeaderButton = headers[2].querySelector(
+      'button'
+    ) as HTMLButtonElement | null;
     expect(dayHeaderButton?.dataset.habitDayOpen).toBeTruthy();
     const shortLabel = dayHeaderButton?.children[1] as HTMLElement;
     expect(shortLabel.className).toContain('text-[12px]');
 
-    const row = modal.body.querySelector('tbody tr') as HTMLTableRowElement | null;
+    const row = modal.body.querySelector(
+      'tbody tr'
+    ) as HTMLTableRowElement | null;
     expect(row).not.toBeNull();
     expect(row?.className).toContain('group');
 
-    const bodyCells = Array.from(row?.querySelectorAll('td') ?? []) as
-      HTMLTableCellElement[];
+    const bodyCells = Array.from(
+      row?.querySelectorAll('td') ?? []
+    ) as HTMLTableCellElement[];
     expect(bodyCells).toHaveLength(13);
 
     const priorityCell = bodyCells[0] ?? null;
@@ -683,14 +718,20 @@ describe('HabitsQuickModal routines management', () => {
     expect(titleCell).not.toBeNull();
     expect(titleCell?.className).toContain('z-10');
     expect(titleCell?.style.left).toBe('44px');
-    expect(titleCell?.className).toContain('group-hover:bg-slate-50');
-    expect(titleCell?.className).toContain('group-focus-within:bg-slate-50');
-    expect(titleCell?.className).not.toContain('group-hover:bg-slate-50/70');
+    expect(titleCell?.className).toContain('group-hover:bg-surface-hover');
+    expect(titleCell?.className).toContain(
+      'group-focus-within:bg-surface-hover'
+    );
+    expect(titleCell?.className).not.toContain(
+      'group-hover:bg-surface-hover/70'
+    );
     expect(bodyCells[12].className).toContain('sticky');
     expect(bodyCells[12].className).toContain('right-0');
     expect(bodyCells[12].className).toContain('z-10');
-    expect(bodyCells[12].className).toContain('group-hover:bg-slate-50');
-    expect(bodyCells[12].className).toContain('group-focus-within:bg-slate-50');
+    expect(bodyCells[12].className).toContain('group-hover:bg-surface-hover');
+    expect(bodyCells[12].className).toContain(
+      'group-focus-within:bg-surface-hover'
+    );
     expect(bodyCells[12].className).not.toContain('border-l');
 
     const priorityCellButton = bodyCells[0]?.querySelector(
@@ -708,15 +749,19 @@ describe('HabitsQuickModal routines management', () => {
     expect(titleLabel?.className).toContain('text-base');
     expect(titleLabel?.tagName).toBe('BUTTON');
     expect(titleLabel?.getAttribute('aria-label')).toBeTruthy();
-    expect(row?.querySelector(`[data-habit-title-input="${habit.uuid}"]`)).toBeNull();
+    expect(
+      row?.querySelector(`[data-habit-title-input="${habit.uuid}"]`)
+    ).toBeNull();
 
     const checkboxRoot = row?.querySelector(
       '[data-component="Checkbox"]'
     ) as HTMLLabelElement | null;
     expect(checkboxRoot).not.toBeNull();
-    const indicator = checkboxRoot?.querySelector('div') as HTMLDivElement | null;
+    const indicator = checkboxRoot?.querySelector(
+      'div'
+    ) as HTMLDivElement | null;
     expect(indicator).not.toBeNull();
-    expect(indicator?.className).toContain('hover:border-slate-400');
+    expect(indicator?.className).toContain('hover:border-strong-border');
     expect(indicator?.style.borderColor).toBe('');
     expect(indicator?.style.backgroundColor).toBe('');
   });
@@ -765,7 +810,10 @@ describe('HabitsQuickModal routines management', () => {
       title: 'Medium routine',
       priority: Priority.Medium,
     });
-    const { service } = createService([low, highest, medium], async () => highest);
+    const { service } = createService(
+      [low, highest, medium],
+      async () => highest
+    );
     const modal = new HabitsQuickModal(service);
 
     await modal.open();
@@ -780,18 +828,19 @@ describe('HabitsQuickModal routines management', () => {
     const titleLabels = Array.from(
       document.body.querySelectorAll('[data-habit-title-label]')
     ) as HTMLButtonElement[];
-    const dayModalTitles = titleLabels.slice(-3).map((node) => node.textContent);
+    const dayModalTitles = titleLabels
+      .slice(-3)
+      .map((node) => node.textContent);
     expect(dayModalTitles).toEqual([
       'Highest routine',
       'Medium routine',
       'Low routine',
     ]);
 
-    const dayModalRow = titleLabels[titleLabels.length - 1]
-      ?.parentElement
+    const dayModalRow = titleLabels[titleLabels.length - 1]?.parentElement
       ?.parentElement as HTMLDivElement | null;
     expect(dayModalRow).not.toBeNull();
-    expect(dayModalRow?.className).toContain('hover:bg-slate-100/80');
+    expect(dayModalRow?.className).toContain('hover:bg-surface-muted/80');
     expect(dayModalRow?.className).not.toContain('bg-white');
     expect(dayModalRow?.className).not.toContain('border');
     expect(dayModalRow?.className).not.toContain('shadow');
@@ -857,7 +906,9 @@ describe('HabitsQuickModal routines management', () => {
       'Highest routine',
     ]);
     expect(
-      sortedDescHeaderButton?.querySelector('svg')?.getAttribute('data-icon-name')
+      sortedDescHeaderButton
+        ?.querySelector('svg')
+        ?.getAttribute('data-icon-name')
     ).toBe('arrow-up');
 
     sortedDescHeaderButton?.click();
@@ -876,7 +927,9 @@ describe('HabitsQuickModal routines management', () => {
     ]);
     expect(tableWrapAfterAsc).toBe(tableWrapBefore);
     expect(
-      sortedAscHeaderButton?.querySelector('svg')?.getAttribute('data-icon-name')
+      sortedAscHeaderButton
+        ?.querySelector('svg')
+        ?.getAttribute('data-icon-name')
     ).toBe('arrow-down');
   });
 
@@ -897,15 +950,13 @@ describe('HabitsQuickModal routines management', () => {
 
     await modal.renameHabit(row, 'Aardvark');
 
-    expect(patchHabitTitle).toHaveBeenCalledWith(
-      'habit-uuid-2',
-      'Aardvark'
-    );
+    expect(patchHabitTitle).toHaveBeenCalledWith('habit-uuid-2', 'Aardvark');
     expect(modal.rows.map((item: any) => item.habit.title)).toEqual([
       'Aardvark',
       'Alpha',
     ]);
-    const eventArg = (globalThis as any).window.dispatchEvent.mock.calls[0][0] as {
+    const eventArg = (globalThis as any).window.dispatchEvent.mock
+      .calls[0][0] as {
       type: string;
     };
     expect(eventArg.type).toBe(KANBAN_REFRESH_REQUEST_EVENT);
@@ -955,7 +1006,7 @@ describe('HabitsQuickModal routines management', () => {
     expect(trigger?.getAttribute('aria-label')).toContain('Priority');
     expect(trigger?.textContent?.trim()).toBe('');
     expect(icon?.getAttribute('data-icon-name')).toBe('chevron-up');
-    expect(icon?.classList.contains('text-red-500')).toBe(true);
+    expect(icon?.classList.contains('text-destructive-emphasis')).toBe(true);
   });
 
   it('updates routine priority and keeps the returned server state', async () => {
@@ -975,7 +1026,8 @@ describe('HabitsQuickModal routines management', () => {
 
     expect(patchHabitPriority).toHaveBeenCalledWith('habit-uuid-7', 'high');
     expect(modal.rows[0].habit.priority).toBe(Priority.High);
-    const eventArg = (globalThis as any).window.dispatchEvent.mock.calls[0][0] as {
+    const eventArg = (globalThis as any).window.dispatchEvent.mock
+      .calls[0][0] as {
       type: string;
     };
     expect(eventArg.type).toBe(KANBAN_REFRESH_REQUEST_EVENT);
@@ -993,7 +1045,8 @@ describe('HabitsQuickModal routines management', () => {
     expect(archiveHabit).toHaveBeenCalledWith('habit-uuid-9');
     expect(modal.rows).toHaveLength(0);
     expect(modal.archivedRows).toHaveLength(1);
-    const eventArg = (globalThis as any).window.dispatchEvent.mock.calls[0][0] as {
+    const eventArg = (globalThis as any).window.dispatchEvent.mock
+      .calls[0][0] as {
       type: string;
     };
     expect(eventArg.type).toBe(KANBAN_REFRESH_REQUEST_EVENT);
@@ -1070,7 +1123,10 @@ describe('HabitsQuickModal routines management', () => {
         throw new Error('delete failed');
       },
     });
-    vi.spyOn(confirmDeleteRoutineModalModule, 'confirmDeleteRoutineModal').mockResolvedValue(true);
+    vi.spyOn(
+      confirmDeleteRoutineModalModule,
+      'confirmDeleteRoutineModal'
+    ).mockResolvedValue(true);
     const modal = new HabitsQuickModal(service) as any;
     modal.rows = [modal.mapHabitToRow(base)];
 
@@ -1084,7 +1140,10 @@ describe('HabitsQuickModal routines management', () => {
   it('does not delete routine when confirmation is cancelled', async () => {
     const base = makeHabit({ id: 'habit-uuid-12', title: 'Keep me' });
     const { service, deleteHabit } = createService([base], async () => base);
-    vi.spyOn(confirmDeleteRoutineModalModule, 'confirmDeleteRoutineModal').mockResolvedValue(false);
+    vi.spyOn(
+      confirmDeleteRoutineModalModule,
+      'confirmDeleteRoutineModal'
+    ).mockResolvedValue(false);
     const modal = new HabitsQuickModal(service) as any;
     modal.rows = [modal.mapHabitToRow(base)];
 

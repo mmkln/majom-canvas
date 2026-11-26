@@ -51,10 +51,7 @@ export class HudColorPicker<T> {
 
     this.element = document.createElement('div');
     this.element.setAttribute('data-component', 'HudColorPicker');
-    this.element.className = [
-      'flex flex-wrap gap-2',
-      options.className ?? '',
-    ]
+    this.element.className = ['flex flex-wrap gap-2', options.className ?? '']
       .join(' ')
       .trim();
     this.element.setAttribute('role', 'radiogroup');
@@ -87,7 +84,7 @@ export class HudColorPicker<T> {
       const button = document.createElement('button');
       button.type = 'button';
       button.className =
-        'inline-flex h-8 w-8 items-center justify-center rounded-full bg-transparent transition-opacity duration-150 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:hover:opacity-100';
+        'inline-flex h-8 w-8 items-center justify-center rounded-full bg-transparent transition-opacity duration-150 ease-out hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:hover:opacity-100';
       button.setAttribute('role', 'radio');
       button.dataset.value = String(option.value);
       button.title = option.title ?? option.label;

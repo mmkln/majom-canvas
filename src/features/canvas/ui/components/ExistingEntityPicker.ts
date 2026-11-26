@@ -164,15 +164,15 @@ export class ExistingEntityPicker<
     });
 
     const backdrop = document.createElement('div');
-    backdrop.className = `${positionClass} inset-0 bg-slate-950/10`;
+    backdrop.className = `${positionClass} inset-0 bg-neutral-solid/10`;
     backdrop.style.zIndex = '55';
     backdrop.style.pointerEvents = this.mobilePresentation ? 'auto' : 'none';
 
     const container = createSurface({
       elevated: true,
       className: this.mobilePresentation
-        ? `${positionClass} inset-x-0 bottom-0 top-auto h-[min(86dvh,44rem)] w-full rounded-none rounded-t-[1.75rem] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-sm text-slate-700`
-        : `${positionClass} right-0 top-0 h-full w-[540px] max-w-[96vw] rounded-none rounded-l-[1.75rem] p-4 text-sm text-slate-700`,
+        ? `${positionClass} inset-x-0 bottom-0 top-auto h-[min(86dvh,44rem)] w-full rounded-none rounded-t-[1.75rem] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-sm text-secondary-foreground`
+        : `${positionClass} right-0 top-0 h-full w-[540px] max-w-[96vw] rounded-none rounded-l-[1.75rem] p-4 text-sm text-secondary-foreground`,
     });
     container.style.display = 'flex';
     container.style.flexDirection = 'column';
@@ -196,10 +196,10 @@ export class ExistingEntityPicker<
     titleWrap.className = 'min-w-0 flex-1';
     const title = document.createElement('div');
     title.className =
-      'truncate text-[20px] font-semibold leading-7 text-slate-950';
+      'truncate text-[20px] font-semibold leading-7 text-foreground';
     title.textContent = this.getDrawerTitle();
     const subtitle = document.createElement('div');
-    subtitle.className = 'mt-1.5 text-[12px] leading-5 text-slate-500';
+    subtitle.className = 'mt-1.5 text-[12px] leading-5 text-muted-foreground';
     subtitle.textContent = this.getDrawerSubtitle();
     titleWrap.append(title, subtitle);
 
@@ -223,8 +223,8 @@ export class ExistingEntityPicker<
           placeholder: this.getSearchPlaceholder(),
           leadingIcon: 'magnifying-glass',
           inputClassName:
-            'h-11 rounded-xl border-slate-200 bg-slate-50/80 pr-4 text-[14px] shadow-none placeholder:text-slate-400 focus:border-slate-300 focus:bg-white',
-          leadingIconClassName: 'text-slate-400',
+            'h-11 rounded-xl border-border bg-surface-hover/80 pr-4 text-[14px] shadow-none placeholder:text-muted-foreground focus:border-strong-border focus:bg-card',
+          leadingIconClassName: 'text-muted-foreground',
         })
       : null;
     const searchField = searchControl?.element ?? null;
@@ -242,17 +242,17 @@ export class ExistingEntityPicker<
 
     const compactPanel = document.createElement('div');
     compactPanel.className =
-      'hidden h-full flex-col items-center justify-center gap-3 rounded-[1.25rem] bg-slate-50 px-3 py-4 text-center';
+      'hidden h-full flex-col items-center justify-center gap-3 rounded-[1.25rem] bg-surface-hover px-3 py-4 text-center';
     compactPanel.style.display = 'none';
     const compactTitle = document.createElement('div');
     compactTitle.className =
-      'text-[11px] font-medium tracking-[0.01em] text-slate-600';
+      'text-[11px] font-medium tracking-[0.01em] text-secondary-foreground';
     compactTitle.textContent = this.runtime.i18n.t(
       'existingPicker.compactTitle'
     );
     const compactHint = document.createElement('div');
     compactHint.className =
-      'max-w-[12rem] text-[11px] leading-4 text-slate-500';
+      'max-w-[12rem] text-[11px] leading-4 text-muted-foreground';
     compactHint.textContent = this.getCompactHint();
     const expandBtn = createTextButton({
       text: this.runtime.i18n.t('existingPicker.backToList'),
@@ -276,7 +276,7 @@ export class ExistingEntityPicker<
     if (this.mobilePresentation) {
       const grabber = document.createElement('div');
       grabber.className =
-        'mx-auto mb-2 h-1.5 w-10 shrink-0 rounded-full bg-slate-300/90';
+        'mx-auto mb-2 h-1.5 w-10 shrink-0 rounded-full bg-surface-active/90';
       grabber.setAttribute('aria-hidden', 'true');
       containerParts.push(grabber);
     }
@@ -330,9 +330,12 @@ export class ExistingEntityPicker<
     this.list.addEventListener('scroll', this.listScrollHandler);
     this.pendingDropCompleted = false;
     this.setViewMode('full');
-    this.disposeRuntimeSubscription = this.runtime.subscribe(() => {
-      this.refreshTranslations();
-    }, { emitCurrent: true });
+    this.disposeRuntimeSubscription = this.runtime.subscribe(
+      () => {
+        this.refreshTranslations();
+      },
+      { emitCurrent: true }
+    );
     this.canvasChangesSubscription =
       options.canvasChanges?.subscribe(() => {
         this.refreshRenderedItems();
@@ -509,20 +512,20 @@ export class ExistingEntityPicker<
       const onCanvas = this.activeOptions?.isOnCanvas(item) ?? false;
       const row = document.createElement('div');
       row.className =
-        'group mb-2 cursor-pointer rounded-2xl border border-transparent bg-slate-50/78 px-4 py-3 transition-all duration-150 hover:border-slate-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300';
+        'group mb-2 cursor-pointer rounded-2xl border border-transparent bg-surface-hover/78 px-4 py-3 transition-all duration-150 hover:border-border hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
       if (onCanvas) {
         row.classList.remove(
           'border-transparent',
-          'bg-slate-50/78',
-          'hover:border-slate-200',
-          'hover:bg-white'
+          'bg-surface-hover/78',
+          'hover:border-border',
+          'hover:bg-card'
         );
         row.classList.add(
-          'border-slate-200',
-          'bg-slate-100/95',
+          'border-border',
+          'bg-surface-muted/95',
           'shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]',
-          'hover:border-slate-300',
-          'hover:bg-slate-100'
+          'hover:border-strong-border',
+          'hover:bg-surface-muted'
         );
       }
       row.setAttribute('role', 'button');
@@ -557,15 +560,15 @@ export class ExistingEntityPicker<
       textWrap.className = 'min-w-0 flex-1';
       const title = document.createElement('div');
       title.className =
-        'truncate text-[15px] font-semibold leading-5 text-slate-950';
+        'truncate text-[15px] font-semibold leading-5 text-foreground';
       title.textContent =
-        this.config.getTitle(item) ||
-        this.getUntitledItemLabel();
+        this.config.getTitle(item) || this.getUntitledItemLabel();
       textWrap.appendChild(title);
 
       const actionBtn = createTextButton({
         text: onCanvas
-          ? (this.config.findLabel ?? this.runtime.i18n.t('existingPicker.find'))
+          ? (this.config.findLabel ??
+            this.runtime.i18n.t('existingPicker.find'))
           : (this.config.addLabel ?? this.runtime.i18n.t('existingPicker.add')),
         tone: onCanvas ? 'text' : 'soft',
         className:
@@ -580,7 +583,7 @@ export class ExistingEntityPicker<
 
       const meta = document.createElement('div');
       meta.className =
-        'mt-2 flex flex-wrap items-center gap-2 overflow-hidden text-[11px] text-slate-500';
+        'mt-2 flex flex-wrap items-center gap-2 overflow-hidden text-[11px] text-muted-foreground';
 
       const statusValue = this.config.getStatus?.(item);
       if (statusValue !== undefined && statusValue !== null) {
@@ -601,7 +604,7 @@ export class ExistingEntityPicker<
       const updatedAt = this.getUpdatedAtLabel(updatedAtValue);
       if (updatedAt) {
         const updated = document.createElement('span');
-        updated.className = 'truncate text-[11px] text-slate-500';
+        updated.className = 'truncate text-[11px] text-muted-foreground';
         updated.textContent = this.runtime.i18n.t('existingPicker.updated', {
           date: updatedAt,
         });
@@ -634,7 +637,7 @@ export class ExistingEntityPicker<
       if (!this.loadMoreError) {
         const hint = document.createElement('div');
         hint.className =
-          'flex items-center justify-between gap-3 px-1 text-[11px] text-slate-400';
+          'flex items-center justify-between gap-3 px-1 text-[11px] text-muted-foreground';
         const label = document.createElement('span');
         label.textContent = this.isLoading
           ? this.runtime.i18n.t('existingPicker.loadingMore')
@@ -668,7 +671,7 @@ export class ExistingEntityPicker<
 
     const summary = document.createElement('div');
     summary.className =
-      'flex items-center justify-between gap-3 px-1 text-[11px] text-slate-400';
+      'flex items-center justify-between gap-3 px-1 text-[11px] text-muted-foreground';
     const loaded = document.createElement('span');
     loaded.textContent = this.runtime.i18n.t('existingPicker.resultsCount', {
       count: this.items.length,
@@ -706,7 +709,7 @@ export class ExistingEntityPicker<
     this.list.innerHTML = '';
     const row = document.createElement('div');
     row.className =
-      'rounded-[1.25rem] bg-slate-50 px-5 py-8 text-center text-sm text-slate-500';
+      'rounded-[1.25rem] bg-surface-hover px-5 py-8 text-center text-sm text-muted-foreground';
     row.textContent = message;
     this.list.appendChild(row);
   }
@@ -716,14 +719,14 @@ export class ExistingEntityPicker<
     this.list.innerHTML = '';
     const wrapper = document.createElement('div');
     wrapper.className =
-      'rounded-[1.25rem] bg-slate-50 px-5 py-8 text-center text-sm text-slate-500';
+      'rounded-[1.25rem] bg-surface-hover px-5 py-8 text-center text-sm text-muted-foreground';
 
     const title = document.createElement('div');
-    title.className = 'text-[14px] font-medium text-slate-700';
+    title.className = 'text-[14px] font-medium text-secondary-foreground';
     title.textContent = card.title;
 
     const subtitle = document.createElement('div');
-    subtitle.className = 'mt-2 text-[12px] leading-5 text-slate-500';
+    subtitle.className = 'mt-2 text-[12px] leading-5 text-muted-foreground';
     subtitle.textContent = card.subtitle;
 
     wrapper.append(title, subtitle);
@@ -949,42 +952,42 @@ export class ExistingEntityPicker<
       normalized.includes('done') ||
       normalized.includes('archived')
     ) {
-      return 'border-emerald-200/80 bg-emerald-50 text-emerald-700';
+      return 'border-success-border/80 bg-success-subtle text-success-emphasis';
     }
     if (
       normalized.includes('active') ||
       normalized.includes('in progress') ||
       normalized.includes('progress')
     ) {
-      return 'border-blue-200/80 bg-blue-50 text-blue-700';
+      return 'border-info-border/80 bg-info-subtle text-info-emphasis';
     }
     if (normalized.includes('pending') || normalized.includes('described')) {
-      return 'border-amber-200/80 bg-amber-50 text-amber-700';
+      return 'border-warning-border/80 bg-warning-subtle text-warning-emphasis';
     }
     if (normalized.includes('cancelled') || normalized.includes('canceled')) {
-      return 'border-slate-200 bg-slate-100 text-slate-600';
+      return 'border-border bg-surface-muted text-secondary-foreground';
     }
-    return 'border-slate-200/80 bg-white text-slate-600';
+    return 'border-border/80 bg-card text-secondary-foreground';
   }
 
   private getPriorityChipPalette(priority: unknown): string {
     const normalized = this.normalizeChipValue(priority);
     if (normalized === 'highest') {
-      return 'border-rose-200/80 bg-rose-50 text-rose-700';
+      return 'border-destructive-border/80 bg-destructive-subtle text-destructive-emphasis';
     }
     if (normalized === 'high') {
-      return 'border-rose-200/80 bg-rose-50 text-rose-700';
+      return 'border-destructive-border/80 bg-destructive-subtle text-destructive-emphasis';
     }
     if (normalized === 'medium') {
       return 'border-orange-200/80 bg-orange-50 text-orange-700';
     }
     if (normalized === 'low') {
-      return 'border-emerald-200/80 bg-emerald-50 text-emerald-700';
+      return 'border-success-border/80 bg-success-subtle text-success-emphasis';
     }
     if (normalized === 'lowest') {
-      return 'border-teal-200/80 bg-teal-50 text-teal-700';
+      return 'border-success-border/80 bg-success-subtle text-success-emphasis';
     }
-    return 'border-slate-200/80 bg-white text-slate-600';
+    return 'border-border/80 bg-card text-secondary-foreground';
   }
 
   private getPriorityIconSpec(
@@ -994,13 +997,13 @@ export class ExistingEntityPicker<
     if (normalized === 'highest') {
       return {
         icon: 'chevron-double-up',
-        iconColorClassName: 'text-red-500',
+        iconColorClassName: 'text-destructive-emphasis',
       };
     }
     if (normalized === 'high') {
       return {
         icon: 'chevron-up',
-        iconColorClassName: 'text-red-500',
+        iconColorClassName: 'text-destructive-emphasis',
       };
     }
     if (normalized === 'medium') {
@@ -1012,13 +1015,13 @@ export class ExistingEntityPicker<
     if (normalized === 'low') {
       return {
         icon: 'chevron-down',
-        iconColorClassName: 'text-sky-500',
+        iconColorClassName: 'text-info-emphasis',
       };
     }
     if (normalized === 'lowest') {
       return {
         icon: 'chevron-double-down',
-        iconColorClassName: 'text-sky-500',
+        iconColorClassName: 'text-info-emphasis',
       };
     }
     return null;
@@ -1035,16 +1038,10 @@ export class ExistingEntityPicker<
       return this.runtime.i18n.t('existingPicker.unknown');
     }
     const normalized = this.normalizeChipValue(value);
-    if (
-      normalized === 'defined' ||
-      normalized === 'draft'
-    ) {
+    if (normalized === 'defined' || normalized === 'draft') {
       return this.runtime.i18n.t('status.defined');
     }
-    if (
-      normalized === 'pending' ||
-      normalized === 'described'
-    ) {
+    if (normalized === 'pending' || normalized === 'described') {
       return this.runtime.i18n.t('status.pending');
     }
     if (
@@ -1145,7 +1142,9 @@ export class ExistingEntityPicker<
     }
     if (this.closeBtn) {
       const closeLabel = this.runtime.i18n.t('existingPicker.close');
-      const closePickerLabel = this.runtime.i18n.t('existingPicker.closePicker');
+      const closePickerLabel = this.runtime.i18n.t(
+        'existingPicker.closePicker'
+      );
       this.closeBtn.title = closeLabel;
       this.closeBtn.setAttribute('aria-label', closePickerLabel);
     }
@@ -1222,9 +1221,7 @@ export class ExistingEntityPicker<
   }
 
   private getUntitledItemLabel(): string {
-    return this.runtime.i18n.t(
-      `existingPicker.untitled.${this.getItemKind()}`
-    );
+    return this.runtime.i18n.t(`existingPicker.untitled.${this.getItemKind()}`);
   }
 
   private getEmptyStateTitle(mode: 'withTerm' | 'withoutTerm'): string {

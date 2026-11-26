@@ -102,13 +102,13 @@ const VARIANT_METRICS: Record<WorkspaceControlsBarVariant, VariantMetrics> = {
     routinesLabelFontSizePx: 12.5,
     dividerHeightPx: 20,
     dividerMargin: '0 7px',
-    dividerColor: 'rgba(148, 163, 184, 0.45)',
-    inactiveIconColor: '#475569',
-    inactiveTextColor: '#334155',
-    hoverBackground: '#f8fafc',
-    hoverColor: '#0f172a',
-    activeBackground: '#eef2ff',
-    activeColor: '#4338ca',
+    dividerColor: 'color-mix(in srgb, var(--border-strong) 45%, transparent)',
+    inactiveIconColor: 'var(--text-muted)',
+    inactiveTextColor: 'var(--text-secondary)',
+    hoverBackground: 'var(--surface-hover)',
+    hoverColor: 'var(--text-primary)',
+    activeBackground: 'var(--interactive-primary-subtle)',
+    activeColor: 'var(--interactive-primary-foreground)',
     dividerWidthPx: 1,
     showRoutinesLabel: true,
   },
@@ -127,13 +127,13 @@ const VARIANT_METRICS: Record<WorkspaceControlsBarVariant, VariantMetrics> = {
     routinesLabelFontSizePx: 12,
     dividerHeightPx: 16,
     dividerMargin: '0 4px',
-    dividerColor: 'rgba(203, 213, 225, 0.95)',
-    inactiveIconColor: '#475569',
-    inactiveTextColor: '#334155',
-    hoverBackground: '#f8fafc',
-    hoverColor: '#0f172a',
-    activeBackground: '#eef2ff',
-    activeColor: '#4338ca',
+    dividerColor: 'color-mix(in srgb, var(--border-strong) 95%, transparent)',
+    inactiveIconColor: 'var(--text-muted)',
+    inactiveTextColor: 'var(--text-secondary)',
+    hoverBackground: 'var(--surface-hover)',
+    hoverColor: 'var(--text-primary)',
+    activeBackground: 'var(--interactive-primary-subtle)',
+    activeColor: 'var(--interactive-primary-foreground)',
     dividerWidthPx: 1,
     showRoutinesLabel: true,
   },
@@ -152,13 +152,13 @@ const VARIANT_METRICS: Record<WorkspaceControlsBarVariant, VariantMetrics> = {
     routinesLabelFontSizePx: 12,
     dividerHeightPx: 1,
     dividerMargin: '0',
-    dividerColor: 'rgba(226, 232, 240, 0.85)',
-    inactiveIconColor: '#475569',
-    inactiveTextColor: '#334155',
-    hoverBackground: '#f8fafc',
-    hoverColor: '#0f172a',
-    activeBackground: '#eef2ff',
-    activeColor: '#4338ca',
+    dividerColor: 'color-mix(in srgb, var(--border-default) 85%, transparent)',
+    inactiveIconColor: 'var(--text-muted)',
+    inactiveTextColor: 'var(--text-secondary)',
+    hoverBackground: 'var(--surface-hover)',
+    hoverColor: 'var(--text-primary)',
+    activeBackground: 'var(--interactive-primary-subtle)',
+    activeColor: 'var(--interactive-primary-foreground)',
     dividerWidthPx: SIDEBAR_TOKENS.dividerWidthPx,
     showRoutinesLabel: false,
   },
@@ -413,11 +413,11 @@ export class WorkspaceControlsBar {
 
     if (this.variant === 'floating') {
       this.element.style.padding = FLOATING_CONTROLS_PADDING;
-      this.element.style.border = '1px solid rgba(203, 213, 225, 0.88)';
+      this.element.style.border = '1px solid var(--border-strong)';
       this.element.style.borderRadius = '15px';
-      this.element.style.background = 'rgba(255, 255, 255, 0.98)';
+      this.element.style.background = 'var(--surface-overlay)';
       this.element.style.backdropFilter = 'none';
-      this.element.style.boxShadow = '0 4px 14px rgba(15, 23, 42, 0.08)';
+      this.element.style.boxShadow = 'var(--shadow-surface)';
       this.element.style.pointerEvents = 'auto';
       return;
     }
@@ -562,7 +562,9 @@ export class WorkspaceControlsBar {
       );
     }
     if (this.routinesLabel) {
-      this.routinesLabel.textContent = this.i18n.t('workspaceControls.routines');
+      this.routinesLabel.textContent = this.i18n.t(
+        'workspaceControls.routines'
+      );
     }
     if (this.timeClusteringButton) {
       this.timeClusteringButton.title = this.i18n.t(
@@ -730,5 +732,4 @@ export class WorkspaceControlsBar {
       ? this.metrics.activeColor
       : this.metrics.inactiveIconColor;
   }
-
 }

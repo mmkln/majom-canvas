@@ -15,13 +15,15 @@ const BASE_INPUT_CLASS = 'sr-only';
 const BASE_INDICATOR_CLASS =
   'flex h-5 w-5 items-center justify-center rounded-md border transition-[background-color,border-color,box-shadow] duration-150 ease-out';
 const UNCHECKED_ENABLED_CLASS =
-  'border-slate-300 bg-white hover:border-slate-400';
-const UNCHECKED_DISABLED_CLASS = 'border-slate-200 bg-slate-100';
-const CHECKED_ENABLED_CLASS = 'border-indigo-600 bg-indigo-600 text-white';
-const CHECKED_DISABLED_CLASS = 'border-slate-300 bg-slate-300 text-white';
-const CHECKMARK_WRAPPER_CLASS = 'text-white';
+  'border-strong-border bg-card hover:border-strong-border';
+const UNCHECKED_DISABLED_CLASS = 'border-border bg-surface-muted';
+const CHECKED_ENABLED_CLASS =
+  'border-primary-border bg-primary text-primary-foreground';
+const CHECKED_DISABLED_CLASS =
+  'border-strong-border bg-surface-active text-primary-foreground';
+const CHECKMARK_WRAPPER_CLASS = 'text-primary-foreground';
 const CHECKMARK_SVG_CLASS = 'w-3 h-3';
-const INDICATOR_FOCUS_CLASS = 'ring-2 ring-indigo-300 ring-offset-1';
+const INDICATOR_FOCUS_CLASS = 'ring-2 ring-ring ring-offset-1';
 
 export class Checkbox {
   private readonly changeEmitter = new EventEmitter<boolean>();

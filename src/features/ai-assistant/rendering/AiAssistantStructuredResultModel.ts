@@ -69,9 +69,10 @@ type AiAssistantActionCardBaseModel = {
   error: string | null;
 };
 
-export type AiAssistantAtomicCreateCardModel = AiAssistantActionCardBaseModel & {
-  family: 'atomic-create';
-};
+export type AiAssistantAtomicCreateCardModel =
+  AiAssistantActionCardBaseModel & {
+    family: 'atomic-create';
+  };
 
 export type AiAssistantRelationCardModel = AiAssistantActionCardBaseModel & {
   family: 'relation';
@@ -188,28 +189,27 @@ export function getAiAssistantActionButtonLabel(
     action.kind === 'suggest_update';
   if (action.status === 'applied') {
     return isApplyAction
-      ? i18n?.t('aiChat.actionButton.applied') ?? 'Applied'
-      : i18n?.t('aiChat.actionButton.created') ?? 'Created';
+      ? (i18n?.t('aiChat.actionButton.applied') ?? 'Applied')
+      : (i18n?.t('aiChat.actionButton.created') ?? 'Created');
   }
   if (action.status === 'applying') {
     return isApplyAction
-      ? i18n?.t('aiChat.actionButton.applying') ?? 'Applying...'
-      : i18n?.t('aiChat.actionButton.creating') ?? 'Creating...';
+      ? (i18n?.t('aiChat.actionButton.applying') ?? 'Applying...')
+      : (i18n?.t('aiChat.actionButton.creating') ?? 'Creating...');
   }
   if (action.status === 'failed') {
     return i18n?.t('common.retry') ?? 'Retry';
   }
   return isApplyAction
-    ? i18n?.t('aiChat.actionButton.apply') ?? 'Apply'
-    : i18n?.t('common.create') ?? 'Create';
+    ? (i18n?.t('aiChat.actionButton.apply') ?? 'Apply')
+    : (i18n?.t('common.create') ?? 'Create');
 }
 
 export function buildAiAssistantActionButtonModel(
   action: AiAssistantAction,
   i18n?: AiAssistantRenderI18n
 ): AiAssistantActionButtonModel {
-  const disabled =
-    action.status === 'applied' || action.status === 'applying';
+  const disabled = action.status === 'applied' || action.status === 'applying';
   return {
     label: getAiAssistantActionButtonLabel(action, i18n),
     tone: disabled ? 'quiet' : 'primary',
@@ -250,7 +250,9 @@ export function buildAiAssistantActionCardModel(
         family: 'blueprint',
         goals: buildGoalBlueprintHierarchyItems(action, i18n),
         sequence: buildAiAssistantBlueprintSequence(action),
-        assumptions: Array.isArray(action.assumptions) ? action.assumptions : [],
+        assumptions: Array.isArray(action.assumptions)
+          ? action.assumptions
+          : [],
       };
     case 'suggest_relation':
     case 'remove_relation':
@@ -284,7 +286,7 @@ function buildAiAssistantActionCardBaseModel(
     summary: getAiAssistantActionSummary(action),
     rationale: getAiAssistantActionReason(action),
     provenance: getAiAssistantActionProvenance(action, i18n),
-    error: action.status === 'failed' ? action.errorMessage ?? null : null,
+    error: action.status === 'failed' ? (action.errorMessage ?? null) : null,
   };
 }
 
@@ -297,7 +299,12 @@ export function buildAiAssistantActionEntryModel(
   return {
     actionId: action.id,
     status: action.status,
-    card: buildAiAssistantActionCardModel(action, context, contextEnabled, i18n),
+    card: buildAiAssistantActionCardModel(
+      action,
+      context,
+      contextEnabled,
+      i18n
+    ),
     button: buildAiAssistantActionButtonModel(action, i18n),
   };
 }
@@ -348,10 +355,7 @@ export function buildAiAssistantActionTagModels(
 ): AiAssistantActionTagModel[] {
   const tags: AiAssistantActionTagModel[] = [];
 
-  if (
-    'priority' in action &&
-    action.priority
-  ) {
+  if ('priority' in action && action.priority) {
     const priorityLabel = formatAiAssistantPriorityLabel(action.priority, i18n);
     tags.push({
       text: priorityLabel,
@@ -376,22 +380,22 @@ export function buildAiAssistantActionTagModels(
     });
   }
 
-  if (
-    action.kind === 'suggest_relation' ||
-    action.kind === 'remove_relation'
-  ) {
+  if (action.kind === 'suggest_relation' || action.kind === 'remove_relation') {
     tags.push({
       text: formatAiAssistantRelationTypeLabel(action.relationType, i18n),
       tone: {
         background:
           action.kind === 'remove_relation'
-            ? 'rgba(254, 242, 242, 0.48)'
-            : 'rgba(238, 242, 255, 0.48)',
-        color: action.kind === 'remove_relation' ? '#b05a5a' : '#646bb8',
+            ? 'color-mix(in srgb, var(--status-danger-subtle) 48%, transparent)'
+            : 'color-mix(in srgb, var(--interactive-primary-subtle) 48%, transparent)',
+        color:
+          action.kind === 'remove_relation'
+            ? 'var(--status-danger-foreground)'
+            : 'var(--interactive-primary-foreground)',
         border:
           action.kind === 'remove_relation'
-            ? 'rgba(254, 205, 211, 0.42)'
-            : 'rgba(199, 210, 254, 0.42)',
+            ? 'color-mix(in srgb, var(--status-danger-border) 42%, transparent)'
+            : 'color-mix(in srgb, var(--interactive-primary-foreground) 42%, transparent)',
       },
     });
   }
@@ -401,7 +405,7 @@ export function buildAiAssistantActionTagModels(
       text: `${formatAiAssistantRelationTypeLabel(action.currentRelationType, i18n)} → ${formatAiAssistantRelationTypeLabel(action.nextRelationType, i18n)}`,
       tone: {
         background: 'rgba(255, 247, 237, 0.52)',
-        color: '#a36c2f',
+        color: 'var(--status-warning-foreground)',
         border: 'rgba(254, 215, 170, 0.44)',
       },
     });
@@ -411,9 +415,11 @@ export function buildAiAssistantActionTagModels(
     tags.push({
       text: formatAiAssistantGoalBlueprintPatternLabel(action.pattern, i18n),
       tone: {
-        background: 'rgba(238, 242, 255, 0.48)',
-        color: '#646bb8',
-        border: 'rgba(199, 210, 254, 0.42)',
+        background:
+          'color-mix(in srgb, var(--interactive-primary-subtle) 48%, transparent)',
+        color: 'var(--interactive-primary-foreground)',
+        border:
+          'color-mix(in srgb, var(--interactive-primary-foreground) 42%, transparent)',
       },
     });
   }
@@ -439,7 +445,12 @@ export function getAiAssistantActionSecondaryText(
   if (action.kind === 'suggest_update') {
     return `${formatAiAssistantElementKindLabel(action.elementKind, i18n)}: ${action.targetTitle || action.elementId}`;
   }
-  return getAiAssistantActionTargetPreview(action, context, contextEnabled, i18n);
+  return getAiAssistantActionTargetPreview(
+    action,
+    context,
+    contextEnabled,
+    i18n
+  );
 }
 
 function getAiAssistantActionMeta(
@@ -726,22 +737,26 @@ export function getAiAssistantFindingSeverityBadgeTone(
   switch (severity) {
     case 'high':
       return {
-        background: 'rgba(254, 242, 242, 0.82)',
-        color: '#be123c',
-        border: 'rgba(254, 205, 211, 0.82)',
+        background:
+          'color-mix(in srgb, var(--status-danger-subtle) 82%, transparent)',
+        color: 'var(--status-danger-foreground)',
+        border:
+          'color-mix(in srgb, var(--status-danger-border) 82%, transparent)',
       };
     case 'medium':
       return {
-        background: 'rgba(255, 251, 235, 0.82)',
-        color: '#b45309',
-        border: 'rgba(253, 230, 138, 0.82)',
+        background:
+          'color-mix(in srgb, var(--status-warning-subtle) 82%, transparent)',
+        color: 'var(--status-warning-foreground)',
+        border:
+          'color-mix(in srgb, var(--status-warning-border) 82%, transparent)',
       };
     case 'low':
     default:
       return {
-        background: 'rgba(248, 250, 252, 0.9)',
-        color: '#475569',
-        border: 'rgba(203, 213, 225, 0.82)',
+        background: 'color-mix(in srgb, var(--surface-hover) 90%, transparent)',
+        color: 'var(--text-secondary)',
+        border: 'color-mix(in srgb, var(--border-strong) 82%, transparent)',
       };
   }
 }
@@ -751,22 +766,27 @@ export function getAiAssistantReadinessBadgeTone(
 ): AiAssistantBadgeTone {
   if (score >= 80) {
     return {
-      background: 'rgba(238, 242, 255, 0.82)',
-      color: '#4f46e5',
-      border: 'rgba(199, 210, 254, 0.82)',
+      background:
+        'color-mix(in srgb, var(--interactive-primary-subtle) 82%, transparent)',
+      color: 'var(--interactive-primary)',
+      border:
+        'color-mix(in srgb, var(--interactive-primary-foreground) 82%, transparent)',
     };
   }
   if (score >= 60) {
     return {
-      background: 'rgba(255, 251, 235, 0.82)',
-      color: '#b45309',
-      border: 'rgba(253, 230, 138, 0.82)',
+      background:
+        'color-mix(in srgb, var(--status-warning-subtle) 82%, transparent)',
+      color: 'var(--status-warning-foreground)',
+      border:
+        'color-mix(in srgb, var(--status-warning-border) 82%, transparent)',
     };
   }
   return {
-    background: 'rgba(254, 242, 242, 0.82)',
-    color: '#be123c',
-    border: 'rgba(254, 205, 211, 0.82)',
+    background:
+      'color-mix(in srgb, var(--status-danger-subtle) 82%, transparent)',
+    color: 'var(--status-danger-foreground)',
+    border: 'color-mix(in srgb, var(--status-danger-border) 82%, transparent)',
   };
 }
 
@@ -775,22 +795,22 @@ export function getAiAssistantReviewAccentColor(
 ): string {
   if (typeof review.readinessScore === 'number') {
     if (review.readinessScore >= 80) {
-      return '#047857';
+      return 'var(--status-success-foreground)';
     }
     if (review.readinessScore >= 60) {
-      return '#b45309';
+      return 'var(--status-warning-foreground)';
     }
-    return '#b91c1c';
+    return 'var(--status-danger-foreground)';
   }
 
   const severities = review.findings.map((finding) => finding.severity);
   if (severities.includes('high')) {
-    return '#b91c1c';
+    return 'var(--status-danger-foreground)';
   }
   if (severities.includes('medium')) {
-    return '#b45309';
+    return 'var(--status-warning-foreground)';
   }
-  return '#475569';
+  return 'var(--text-secondary)';
 }
 
 export function formatAiAssistantElementStatus(
@@ -848,7 +868,7 @@ function getAiAssistantPriorityBadgeTone(
     case 'low':
       return {
         background: 'rgba(240, 249, 255, 0.72)',
-        color: '#0ea5e9',
+        color: 'var(--status-info)',
         border: 'rgba(186, 230, 253, 0.62)',
       };
     case 'medium':
@@ -860,8 +880,9 @@ function getAiAssistantPriorityBadgeTone(
     case 'high':
     case 'highest':
       return {
-        background: 'rgba(254, 242, 242, 0.72)',
-        color: '#ef4444',
+        background:
+          'color-mix(in srgb, var(--status-danger-subtle) 72%, transparent)',
+        color: 'var(--status-danger)',
         border: 'rgba(252, 165, 165, 0.62)',
       };
   }
@@ -886,20 +907,20 @@ function getAiAssistantPriorityIconColor(priority: UiPriority): string {
   switch (priority) {
     case 'lowest':
     case 'low':
-      return '#0ea5e9';
+      return 'var(--status-info)';
     case 'medium':
       return '#f97316';
     case 'high':
     case 'highest':
-      return '#ef4444';
+      return 'var(--status-danger)';
   }
 }
 
 function getAiAssistantNeutralBadgeTone(): AiAssistantBadgeTone {
   return {
-    background: 'rgba(241, 245, 249, 0.7)',
-    color: '#64748b',
-    border: 'rgba(203, 213, 225, 0.44)',
+    background: 'color-mix(in srgb, var(--surface-muted) 70%, transparent)',
+    color: 'var(--text-muted)',
+    border: 'color-mix(in srgb, var(--border-strong) 44%, transparent)',
   };
 }
 
@@ -977,8 +998,7 @@ function getAiAssistantGroupedActionEyebrow(
       );
     case 'remove_relation':
       return (
-        i18n?.t('aiChat.actionGroup.relationsToRemove') ??
-        'Relations to remove'
+        i18n?.t('aiChat.actionGroup.relationsToRemove') ?? 'Relations to remove'
       );
     case 'update_relation':
       return (
@@ -988,8 +1008,7 @@ function getAiAssistantGroupedActionEyebrow(
     case 'suggest_update':
     default:
       return (
-        i18n?.t('aiChat.actionGroup.suggestedUpdates') ??
-        'Suggested updates'
+        i18n?.t('aiChat.actionGroup.suggestedUpdates') ?? 'Suggested updates'
       );
   }
 }

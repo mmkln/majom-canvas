@@ -49,7 +49,7 @@ function createTriggerTrailing(
     size: 14,
     strokeWidth: 1.9,
   });
-  chevron.classList.add('shrink-0', 'text-slate-400');
+  chevron.classList.add('shrink-0', 'text-muted-foreground');
   chevron.setAttribute('aria-hidden', 'true');
   trailing.append(createLocaleCodeBadge(i18n, locale), chevron);
   return trailing;

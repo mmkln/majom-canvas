@@ -88,8 +88,9 @@ const HOUR_ROW_HEIGHT_PX = 56;
 const TIME_GUTTER_WIDTH_PX = 56;
 const DAY_VIEW_MIN_WIDTH_PX = 300;
 const WEEK_VIEW_DAY_WIDTH_PX = 136;
-const CURRENT_TIME_LINE_COLOR = '#2563eb';
-const CURRENT_TIME_DASH_COLOR = 'rgba(37, 99, 235, 0.55)';
+const CURRENT_TIME_LINE_COLOR = 'var(--status-info)';
+const CURRENT_TIME_DASH_COLOR =
+  'color-mix(in srgb, var(--status-info) 55%, transparent)';
 const CURRENT_TIME_DASH_SIZE = '20px 2px';
 const CURRENT_TIME_DASH_PATTERN = `linear-gradient(to right, ${CURRENT_TIME_DASH_COLOR} 0 12px, transparent 12px 20px)`;
 const CLUSTER_STEP_MINUTES = MIN_CLUSTER_DURATION_MINUTES;
@@ -146,46 +147,55 @@ type RecentClusterClick = {
 
 const CLUSTER_PALETTES: ClusterPalette[] = [
   {
-    accent: '#2563eb',
-    background: '#dbeafe',
-    border: '#93c5fd',
-    text: '#1d4ed8',
-    mutedText: '#1e40af',
+    accent: 'var(--status-info)',
+    background:
+      'color-mix(in srgb, var(--status-info) 14%, var(--surface-base))',
+    border: 'color-mix(in srgb, var(--status-info) 42%, var(--surface-base))',
+    text: 'var(--status-info-foreground)',
+    mutedText: 'var(--status-info-foreground)',
   },
   {
-    accent: '#059669',
-    background: '#d1fae5',
-    border: '#86efac',
-    text: '#047857',
-    mutedText: '#065f46',
+    accent: 'var(--status-success)',
+    background:
+      'color-mix(in srgb, var(--status-success) 14%, var(--surface-base))',
+    border:
+      'color-mix(in srgb, var(--status-success) 42%, var(--surface-base))',
+    text: 'var(--status-success-foreground)',
+    mutedText: 'var(--status-success-foreground)',
   },
   {
-    accent: '#d97706',
-    background: '#fef3c7',
-    border: '#fcd34d',
-    text: '#b45309',
-    mutedText: '#92400e',
+    accent: 'var(--status-warning)',
+    background:
+      'color-mix(in srgb, var(--status-warning) 14%, var(--surface-base))',
+    border:
+      'color-mix(in srgb, var(--status-warning) 42%, var(--surface-base))',
+    text: 'var(--status-warning-foreground)',
+    mutedText: 'var(--status-warning-foreground)',
   },
   {
-    accent: '#db2777',
-    background: '#fce7f3',
-    border: '#f9a8d4',
-    text: '#be185d',
-    mutedText: '#9d174d',
+    accent: 'var(--status-danger)',
+    background:
+      'color-mix(in srgb, var(--status-danger) 14%, var(--surface-base))',
+    border: 'color-mix(in srgb, var(--status-danger) 42%, var(--surface-base))',
+    text: 'var(--status-danger-foreground)',
+    mutedText: 'var(--status-danger-foreground)',
   },
   {
-    accent: '#7c3aed',
-    background: '#ede9fe',
-    border: '#c4b5fd',
-    text: '#6d28d9',
-    mutedText: '#5b21b6',
+    accent: 'var(--interactive-primary)',
+    background: 'var(--interactive-primary-subtle)',
+    border:
+      'color-mix(in srgb, var(--interactive-primary) 42%, var(--surface-base))',
+    text: 'var(--interactive-primary-foreground)',
+    mutedText: 'var(--interactive-primary-foreground)',
   },
   {
-    accent: '#0891b2',
-    background: '#cffafe',
-    border: '#67e8f9',
-    text: '#0e7490',
-    mutedText: '#155e75',
+    accent: 'light-dark(#0891b2, #22d3ee)',
+    background:
+      'color-mix(in srgb, light-dark(#0891b2, #22d3ee) 14%, var(--surface-base))',
+    border:
+      'color-mix(in srgb, light-dark(#0891b2, #22d3ee) 42%, var(--surface-base))',
+    text: 'light-dark(#0e7490, #67e8f9)',
+    mutedText: 'light-dark(#155e75, #a5f3fc)',
   },
 ];
 
@@ -243,16 +253,18 @@ function createCalendarDayChip(params: {
     selected: params.selected,
     size: 'compact',
     className:
-      '!relative !h-auto min-h-[42px] w-full min-w-0 flex-col gap-0 rounded-xl px-2 py-2 text-center data-[selected=true]:bg-slate-100 data-[selected=true]:text-slate-900 data-[selected=true]:hover:bg-slate-200/80',
+      '!relative !h-auto min-h-[42px] w-full min-w-0 flex-col gap-0 rounded-xl px-2 py-2 text-center data-[selected=true]:bg-surface-muted data-[selected=true]:text-foreground data-[selected=true]:hover:bg-surface-active/80',
   });
   chip.onclick = params.onClick;
 
   const weekday = document.createElement('p');
-  weekday.className = `text-[9px] font-semibold uppercase leading-none tracking-[0.08em] ${getCalendarWeekdayToneClass({
-    selected: params.selected,
-    isToday: params.isToday,
-    variant: 'compact',
-  })}`;
+  weekday.className = `text-[9px] font-semibold uppercase leading-none tracking-[0.08em] ${getCalendarWeekdayToneClass(
+    {
+      selected: params.selected,
+      isToday: params.isToday,
+      variant: 'compact',
+    }
+  )}`;
   weekday.textContent = params.weekdayLabel;
 
   const dayNumber = document.createElement('p');
@@ -286,10 +298,8 @@ function createCalendarTodayMarker(options: {
   const marker = document.createElement('span');
   marker.className = [
     'pointer-events-none absolute bottom-0 block h-[2px] w-3 rounded-full',
-    options.alignment === 'center'
-      ? 'left-1/2 -translate-x-1/2'
-      : 'left-3',
-    options.selected ? 'bg-indigo-600' : 'bg-indigo-500',
+    options.alignment === 'center' ? 'left-1/2 -translate-x-1/2' : 'left-3',
+    options.selected ? 'bg-primary' : 'bg-primary-hover',
   ]
     .filter(Boolean)
     .join(' ');
@@ -304,12 +314,16 @@ function getCalendarWeekdayToneClass(options: {
   variant: 'compact' | 'header';
 }): string {
   if (options.isToday) {
-    return 'text-indigo-500';
+    return 'text-primary-emphasis';
   }
   if (options.selected) {
-    return options.variant === 'header' ? 'text-slate-600' : 'text-slate-500';
+    return options.variant === 'header'
+      ? 'text-secondary-foreground'
+      : 'text-muted-foreground';
   }
-  return options.variant === 'header' ? 'text-slate-500' : 'text-slate-400';
+  return options.variant === 'header'
+    ? 'text-muted-foreground'
+    : 'text-muted-foreground';
 }
 
 function getCalendarDayNumberToneClass(options: {
@@ -318,9 +332,11 @@ function getCalendarDayNumberToneClass(options: {
   variant: 'compact' | 'header';
 }): string {
   if (options.selected || options.isToday) {
-    return 'text-indigo-700';
+    return 'text-primary-emphasis';
   }
-  return options.variant === 'header' ? 'text-slate-900' : 'text-slate-700';
+  return options.variant === 'header'
+    ? 'text-foreground'
+    : 'text-secondary-foreground';
 }
 
 function getCalendarHeaderSurfaceClass(options: {
@@ -328,12 +344,12 @@ function getCalendarHeaderSurfaceClass(options: {
   isSelectedDate: boolean;
 }): string {
   if (options.isToday) {
-    return 'hover:bg-sky-100/60';
+    return 'hover:bg-info-subtle/60';
   }
   if (options.isSelectedDate) {
-    return 'hover:bg-slate-100/80';
+    return 'hover:bg-surface-muted/80';
   }
-  return 'hover:bg-slate-100';
+  return 'hover:bg-surface-muted';
 }
 
 function formatWeekdayShort(i18n: I18nService, weekday: number): string {
@@ -700,26 +716,9 @@ function getClusterPalette(colorToken: string): ClusterPalette {
   return CLUSTER_PALETTES[paletteIndex];
 }
 
-function mixHexWithWhite(hex: string, ratio: number): string {
-  const normalized = hex.replace('#', '');
-  const expanded =
-    normalized.length === 3
-      ? normalized
-          .split('')
-          .map((character) => `${character}${character}`)
-          .join('')
-      : normalized;
-  if (expanded.length !== 6) return 'rgb(241, 245, 249)';
-  const red = Number.parseInt(expanded.slice(0, 2), 16);
-  const green = Number.parseInt(expanded.slice(2, 4), 16);
-  const blue = Number.parseInt(expanded.slice(4, 6), 16);
-  if ([red, green, blue].some((value) => Number.isNaN(value))) {
-    return 'rgb(241, 245, 249)';
-  }
-  const weight = Math.max(0, Math.min(1, ratio));
-  const blend = (channel: number) =>
-    Math.round(channel + (255 - channel) * weight);
-  return `rgb(${blend(red)}, ${blend(green)}, ${blend(blue)})`;
+function mixColorWithSurface(color: string, surfaceRatio: number): string {
+  const weight = Math.max(0, Math.min(1, surfaceRatio));
+  return `color-mix(in srgb, ${color} ${Math.round((1 - weight) * 100)}%, var(--surface-base))`;
 }
 
 export class TimeClusteringRootView {
@@ -794,11 +793,11 @@ export class TimeClusteringRootView {
 
     this.root = document.createElement('div');
     this.root.className =
-      'flex h-full w-full flex-col overflow-hidden bg-slate-50 text-slate-900';
+      'flex h-full w-full flex-col overflow-hidden bg-surface-hover text-foreground';
 
     const header = document.createElement('div');
     header.className =
-      'flex flex-col gap-2.5 border-b border-slate-200 bg-white py-3';
+      'flex flex-col gap-2.5 border-b border-border bg-card py-3';
 
     this.timeClusteringMenuContainer = document.createElement('div');
     this.timeClusteringMenuContainer.className =
@@ -830,8 +829,14 @@ export class TimeClusteringRootView {
       container: this.timeClusteringMenuContainer,
       panel: this.timeClusteringMenuPanel,
       onOpenChange: (open) => {
-        this.timeClusteringMenuButton.classList.toggle('bg-indigo-50', open);
-        this.timeClusteringMenuButton.classList.toggle('text-indigo-700', open);
+        this.timeClusteringMenuButton.classList.toggle(
+          'bg-primary-subtle',
+          open
+        );
+        this.timeClusteringMenuButton.classList.toggle(
+          'text-primary-emphasis',
+          open
+        );
         if (open) {
           this.renderTimeClusteringMenu(this.store.getSnapshot());
         }
@@ -845,7 +850,7 @@ export class TimeClusteringRootView {
     this.clusterActionMenu = createSurface({
       elevated: true,
       className:
-        'fixed z-40 hidden items-center gap-1 rounded-full px-2.5 py-1 text-sm text-slate-800',
+        'fixed z-40 hidden items-center gap-1 rounded-full px-2.5 py-1 text-sm text-foreground',
     });
     this.clusterActionMenu.dataset.role = 'cluster-action-menu';
 
@@ -888,7 +893,7 @@ export class TimeClusteringRootView {
     this.calendarContextMenu = createSurface({
       elevated: true,
       className:
-        'fixed z-50 hidden min-w-[220px] overflow-hidden rounded-xl p-0 text-sm text-slate-800',
+        'fixed z-50 hidden min-w-[220px] overflow-hidden rounded-xl p-0 text-sm text-foreground',
     });
     this.calendarContextMenu.dataset.role = 'calendar-context-menu';
     this.calendarContextMenu.setAttribute('role', 'menu');
@@ -1008,11 +1013,11 @@ export class TimeClusteringRootView {
 
     this.warningBanner = document.createElement('div');
     this.warningBanner.className =
-      'hidden border-b border-amber-200 bg-amber-50 px-5 py-3 text-sm text-amber-900';
+      'hidden border-b border-warning-border bg-warning-subtle px-5 py-3 text-sm text-warning-emphasis';
     this.warningBanner.dataset.role = 'warning-banner';
 
     const body = document.createElement('div');
-    body.className = 'flex min-h-0 flex-1 flex-col bg-slate-100';
+    body.className = 'flex min-h-0 flex-1 flex-col bg-surface-muted';
 
     this.calendarSurface = document.createElement('div');
     this.calendarSurface.className = 'min-h-0 flex-1';
@@ -1384,8 +1389,10 @@ export class TimeClusteringRootView {
       .forEach((token) => this.weekModeButton.classList.add(token));
     this.weekModeButton
       .querySelector('svg')
-      ?.classList.remove('text-indigo-400');
-    this.weekModeButton.querySelector('svg')?.classList.add('text-slate-500');
+      ?.classList.remove('text-primary-emphasis');
+    this.weekModeButton
+      .querySelector('svg')
+      ?.classList.add('text-muted-foreground');
   }
 
   private renderSecondaryNavigation(
@@ -1645,7 +1652,7 @@ export class TimeClusteringRootView {
 
     const surface = document.createElement('div');
     surface.className =
-      'min-h-full bg-white shadow-[0_18px_40px_rgba(15,23,42,0.06)]';
+      'min-h-full bg-card shadow-[0_18px_40px_rgba(15,23,42,0.06)]';
     surface.style.minHeight = '100%';
 
     if (isWeekMode) {
@@ -1738,7 +1745,7 @@ export class TimeClusteringRootView {
 
     const header = document.createElement('div');
     header.className =
-      'sticky top-0 z-40 flex min-w-0 items-end bg-white py-1.5 shadow-[0_1px_0_rgba(226,232,240,0.95)]';
+      'sticky top-0 z-40 flex min-w-0 items-end bg-card py-1.5 shadow-[0_1px_0_rgba(226,232,240,0.95)]';
     header.dataset.role = 'week-calendar-header';
     header.style.minWidth = `${TIME_GUTTER_WIDTH_PX + WEEK_VIEW_DAY_WIDTH_PX * 7}px`;
 
@@ -1804,7 +1811,8 @@ export class TimeClusteringRootView {
 
     for (let hour = 0; hour < 24; hour += 1) {
       const slot = document.createElement('div');
-      slot.className = 'px-2 text-right text-[11px] font-medium text-slate-400';
+      slot.className =
+        'px-2 text-right text-[11px] font-medium text-muted-foreground';
       slot.style.height = `${HOUR_ROW_HEIGHT_PX}px`;
       slot.textContent = `${hour.toString().padStart(2, '0')}:00`;
       gutter.appendChild(slot);
@@ -2205,7 +2213,7 @@ export class TimeClusteringRootView {
     descriptionInput.rows = 4;
     descriptionInput.dataset.role = 'cluster-edit-description-input';
     descriptionInput.className =
-      'min-h-[6.5rem] w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm leading-6 text-slate-900 shadow-sm transition focus:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-200/70';
+      'min-h-[6.5rem] w-full resize-y rounded-lg border border-border bg-card px-3 py-2 text-sm leading-6 text-foreground shadow-sm transition focus:border-primary-border focus:outline-none focus:ring-2 focus:ring-ring/70';
     descriptionField.setControl(descriptionInput);
 
     const timeGrid = document.createElement('div');
@@ -2402,7 +2410,7 @@ export class TimeClusteringRootView {
     colorField.setControl(colorPicker.element);
 
     const errorMessage = document.createElement('p');
-    errorMessage.className = 'hidden text-sm text-rose-600';
+    errorMessage.className = 'hidden text-sm text-destructive-emphasis';
     errorMessage.dataset.role = 'cluster-edit-error';
 
     const setError = (message: string | null): void => {
@@ -2655,14 +2663,14 @@ export class TimeClusteringRootView {
     const handle = document.createElement('button');
     handle.type = 'button';
     handle.className =
-      'absolute left-1/2 z-20 flex h-4 min-w-[2.75rem] -translate-x-1/2 items-center justify-center rounded-full border px-1.5 transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70';
+      'absolute left-1/2 z-20 flex h-4 min-w-[2.75rem] -translate-x-1/2 items-center justify-center rounded-full border px-1.5 transition-colors duration-150 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70';
     handle.dataset.role = 'cluster-resize-handle';
     handle.dataset.edge = edge;
     handle.style.top = edge === 'start' ? '-6px' : '';
     handle.style.bottom = edge === 'end' ? '-6px' : '';
     handle.style.touchAction = 'none';
-    handle.style.background = mixHexWithWhite(palette.accent, 0.97);
-    handle.style.borderColor = mixHexWithWhite(palette.accent, 0.82);
+    handle.style.background = mixColorWithSurface(palette.accent, 0.97);
+    handle.style.borderColor = mixColorWithSurface(palette.accent, 0.82);
     handle.style.boxShadow = '0 6px 14px rgba(15, 23, 42, 0.12)';
     handle.setAttribute(
       'aria-label',
@@ -2681,7 +2689,7 @@ export class TimeClusteringRootView {
 
     const topBar = document.createElement('span');
     topBar.className = 'block h-px w-3 rounded-full';
-    topBar.style.background = mixHexWithWhite(palette.accent, 0.2);
+    topBar.style.background = mixColorWithSurface(palette.accent, 0.2);
 
     const bottomBar = document.createElement('span');
     bottomBar.className = 'block h-px w-2 rounded-full';
@@ -2713,9 +2721,9 @@ export class TimeClusteringRootView {
     const column = document.createElement('div');
     const columnClassNames = ['relative'];
     if (isToday) {
-      columnClassNames.push('bg-sky-50/40');
+      columnClassNames.push('bg-info-subtle/40');
     } else if (calendarMode === 'week' && isSelectedDate) {
-      columnClassNames.push('bg-slate-100');
+      columnClassNames.push('bg-surface-muted');
     }
     column.className = columnClassNames.join(' ');
     column.style.height = `${HOUR_ROW_HEIGHT_PX * 24}px`;
@@ -2732,7 +2740,7 @@ export class TimeClusteringRootView {
 
     for (let hour = 0; hour < 24; hour += 1) {
       const hourSlot = document.createElement('div');
-      hourSlot.className = 'box-border border-t border-slate-300/90';
+      hourSlot.className = 'box-border border-t border-strong-border/90';
       hourSlot.style.height = `${HOUR_ROW_HEIGHT_PX}px`;
       hourSlot.dataset.role = 'calendar-hour-slot';
       column.appendChild(hourSlot);
@@ -2917,7 +2925,7 @@ export class TimeClusteringRootView {
           : `calc(100% - ${horizontalInsetPx * 2}px)`;
     }
     block.style.background = isSelected
-      ? mixHexWithWhite(palette.accent, 0.3)
+      ? mixColorWithSurface(palette.accent, 0.3)
       : palette.background;
     block.style.boxShadow = isSelected
       ? '0 10px 18px rgba(15, 23, 42, 0.08)'
@@ -2953,14 +2961,14 @@ export class TimeClusteringRootView {
 
     const title = document.createElement('p');
     title.className = isSelected
-      ? 'truncate text-[13px] font-medium text-white'
-      : 'truncate text-[13px] font-medium text-slate-900';
+      ? 'truncate text-[13px] font-medium text-primary-foreground'
+      : 'truncate text-[13px] font-medium text-foreground';
     title.textContent = cluster.title;
 
     const details = document.createElement('p');
     details.className = isSelected
-      ? 'mt-0.5 truncate text-[11px] text-white'
-      : 'mt-0.5 truncate text-[11px] text-slate-500';
+      ? 'mt-0.5 truncate text-[11px] text-primary-foreground'
+      : 'mt-0.5 truncate text-[11px] text-muted-foreground';
     details.textContent = formatClusterSegmentRange(clusterSegment);
 
     content.append(title, details);
@@ -3001,7 +3009,7 @@ export class TimeClusteringRootView {
     cell.type = 'button';
     cell.dataset.selected = isSelectedDate ? 'true' : 'false';
     cell.className =
-      'relative rounded-xl px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200';
+      'relative rounded-xl px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
     cell.classList.add(
       ...getCalendarHeaderSurfaceClass({
         isToday,

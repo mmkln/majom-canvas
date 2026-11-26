@@ -10,7 +10,7 @@ export function InteractiveRow(
   const element = document.createElement('button');
   element.type = 'button';
   element.className = [
-    'w-full rounded-[18px] text-left transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300/80',
+    'w-full rounded-[18px] text-left transition hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/80',
     options.className ?? '',
   ]
     .join(' ')

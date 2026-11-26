@@ -83,7 +83,7 @@ export class ExistingGoalPicker {
 
     const querySurface = document.createElement('div');
     querySurface.className =
-      'rounded-[1.125rem] border border-slate-200 bg-white px-3 py-2 shadow-[0_1px_2px_rgba(15,23,42,0.04)]';
+      'rounded-[1.125rem] border border-border bg-card px-3 py-2 shadow-[0_1px_2px_rgba(15,23,42,0.04)]';
     querySurface.dataset.role = 'goal-picker-query-surface';
 
     const queryRow = document.createElement('div');
@@ -91,7 +91,7 @@ export class ExistingGoalPicker {
 
     const searchIcon = document.createElement('span');
     searchIcon.className =
-      'inline-flex shrink-0 items-center justify-center text-slate-400';
+      'inline-flex shrink-0 items-center justify-center text-muted-foreground';
     searchIcon.dataset.role = 'goal-picker-query-search-icon';
     searchIcon.setAttribute('aria-hidden', 'true');
     searchIcon.appendChild(
@@ -105,7 +105,7 @@ export class ExistingGoalPicker {
     const queryInput = document.createElement('input');
     queryInput.type = 'text';
     queryInput.className =
-      'min-w-[10rem] flex-1 border-0 bg-transparent px-0 py-1 text-[14px] text-slate-900 outline-none placeholder:text-slate-400';
+      'min-w-[10rem] flex-1 border-0 bg-transparent px-0 py-1 text-[14px] text-foreground outline-none placeholder:text-muted-foreground';
     queryInput.placeholder = api.runtime.i18n.t(
       'existingPicker.goalSearchOmniboxPlaceholder'
     );
@@ -135,7 +135,7 @@ export class ExistingGoalPicker {
     querySurface.appendChild(queryRow);
 
     const helperText = document.createElement('div');
-    helperText.className = 'mt-2 hidden text-[11px] text-slate-500';
+    helperText.className = 'mt-2 hidden text-[11px] text-muted-foreground';
     helperText.dataset.role = 'goal-picker-query-helper';
 
     const summaryRow = document.createElement('div');
@@ -143,7 +143,8 @@ export class ExistingGoalPicker {
     summaryRow.dataset.role = 'goal-picker-query-summary';
 
     const summaryLabel = document.createElement('div');
-    summaryLabel.className = 'min-w-0 flex-1 text-[12px] font-medium text-slate-600';
+    summaryLabel.className =
+      'min-w-0 flex-1 text-[12px] font-medium text-secondary-foreground';
     summaryLabel.dataset.role = 'goal-picker-query-summary-label';
 
     const summaryActions = document.createElement('div');
@@ -154,12 +155,12 @@ export class ExistingGoalPicker {
 
     const suggestionsPanel = document.createElement('div');
     suggestionsPanel.className =
-      'hidden overflow-hidden rounded-[1rem] border border-slate-200/80 bg-white shadow-[0_6px_16px_rgba(15,23,42,0.06)]';
+      'hidden overflow-hidden rounded-[1rem] border border-border/80 bg-card shadow-[0_6px_16px_rgba(15,23,42,0.06)]';
     suggestionsPanel.dataset.role = 'goal-picker-query-suggestions';
 
     const suggestionsHeader = document.createElement('div');
     suggestionsHeader.className =
-      'border-b border-slate-100 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-slate-400';
+      'border-b border-border px-3 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground';
     suggestionsHeader.textContent = api.runtime.i18n.t(
       'existingPicker.goalTagSuggestions'
     );
@@ -169,10 +170,16 @@ export class ExistingGoalPicker {
     suggestionsPanel.append(suggestionsHeader, suggestionsList);
 
     const stateMessage = document.createElement('div');
-    stateMessage.className = 'hidden px-1 text-[11px] text-slate-500';
+    stateMessage.className = 'hidden px-1 text-[11px] text-muted-foreground';
     stateMessage.dataset.role = 'goal-picker-query-state';
 
-    root.append(querySurface, helperText, summaryRow, suggestionsPanel, stateMessage);
+    root.append(
+      querySurface,
+      helperText,
+      summaryRow,
+      suggestionsPanel,
+      stateMessage
+    );
     api.controlsHost.appendChild(root);
 
     const render = (): void => {
@@ -180,13 +187,15 @@ export class ExistingGoalPicker {
 
       tokenWrap.innerHTML = '';
       snapshot.selectedTags.forEach((tag) => {
-        tokenWrap.appendChild(this.createSelectedTagToken(tag, api.runtime, () => {
-          const request = this.queryModel.removeTag(tag.id);
-          this.clearSearchDebounce();
-          api.reload({ term: request.term });
-          render();
-          queryInput.focus();
-        }));
+        tokenWrap.appendChild(
+          this.createSelectedTagToken(tag, api.runtime, () => {
+            const request = this.queryModel.removeTag(tag.id);
+            this.clearSearchDebounce();
+            api.reload({ term: request.term });
+            render();
+            queryInput.focus();
+          })
+        );
       });
 
       queryInput.value = snapshot.inputValue;
@@ -207,7 +216,7 @@ export class ExistingGoalPicker {
               text: api.runtime.i18n.t('existingPicker.goalSummaryClearText'),
               tone: 'text',
               className:
-                'h-auto rounded-full px-0 py-0 text-[11px] font-medium text-slate-500 hover:text-slate-700',
+                'h-auto rounded-full px-0 py-0 text-[11px] font-medium text-muted-foreground hover:text-secondary-foreground',
               onClick: () => {
                 const request = this.queryModel.clearText();
                 this.clearSearchDebounce();
@@ -225,7 +234,7 @@ export class ExistingGoalPicker {
               text: api.runtime.i18n.t('existingPicker.goalSummaryClearTags'),
               tone: 'text',
               className:
-                'h-auto rounded-full px-0 py-0 text-[11px] font-medium text-slate-500 hover:text-slate-700',
+                'h-auto rounded-full px-0 py-0 text-[11px] font-medium text-muted-foreground hover:text-secondary-foreground',
               onClick: () => {
                 const request = this.queryModel.clearTags();
                 this.clearSearchDebounce();
@@ -337,7 +346,7 @@ export class ExistingGoalPicker {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className =
-      'inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-100';
+      'inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-hover px-2.5 py-1 text-[11px] font-medium text-secondary-foreground transition hover:border-strong-border hover:bg-surface-muted';
     chip.dataset.role = 'goal-picker-query-tag-token';
     chip.dataset.tagId = String(tag.id);
     chip.setAttribute(
@@ -357,7 +366,7 @@ export class ExistingGoalPicker {
     label.textContent = `#${tag.slug}`;
 
     const remove = document.createElement('span');
-    remove.className = 'text-slate-400';
+    remove.className = 'text-muted-foreground';
     remove.textContent = 'x';
 
     chip.append(dot, label, remove);
@@ -372,7 +381,7 @@ export class ExistingGoalPicker {
     const row = document.createElement('button');
     row.type = 'button';
     row.className =
-      'flex w-full items-center gap-3 px-3 py-2.5 text-left transition hover:bg-slate-50';
+      'flex w-full items-center gap-3 px-3 py-2.5 text-left transition hover:bg-surface-hover';
     row.dataset.role = 'goal-picker-query-suggestion';
     row.dataset.tagId = String(tag.id);
     row.setAttribute(
@@ -392,16 +401,16 @@ export class ExistingGoalPicker {
     textWrap.className = 'min-w-0 flex-1';
 
     const title = document.createElement('div');
-    title.className = 'truncate text-[13px] font-medium text-slate-800';
+    title.className = 'truncate text-[13px] font-medium text-foreground';
     title.textContent = `#${tag.slug}`;
 
     const subtitle = document.createElement('div');
-    subtitle.className = 'mt-0.5 truncate text-[11px] text-slate-500';
+    subtitle.className = 'mt-0.5 truncate text-[11px] text-muted-foreground';
     subtitle.textContent = tag.title;
 
     const badge = document.createElement('span');
     badge.className =
-      'shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[10px] font-medium uppercase tracking-[0.06em] text-slate-500';
+      'shrink-0 rounded-full bg-surface-muted px-2 py-1 text-[10px] font-medium uppercase tracking-[0.06em] text-muted-foreground';
     badge.textContent = runtime.i18n.t('existingPicker.goalQueryUseTag');
 
     textWrap.append(title, subtitle);
@@ -413,7 +422,11 @@ export class ExistingGoalPicker {
     snapshot: ReturnType<ExistingGoalPickerQueryModel['getSnapshot']>,
     runtime: AppRuntime
   ): string {
-    if (snapshot.pendingHashQuery && !snapshot.tagsLoading && !snapshot.tagsLoadFailed) {
+    if (
+      snapshot.pendingHashQuery &&
+      !snapshot.tagsLoading &&
+      !snapshot.tagsLoadFailed
+    ) {
       if (snapshot.suggestedTags.length === 0) {
         return runtime.i18n.t('existingPicker.goalQueryNoMatchingTags', {
           query: `#${snapshot.pendingHashQuery}`,
@@ -466,7 +479,9 @@ export class ExistingGoalPicker {
     };
   }
 
-  private getEmptyState(runtime: AppRuntime): { title: string; subtitle: string } | null {
+  private getEmptyState(
+    runtime: AppRuntime
+  ): { title: string; subtitle: string } | null {
     const snapshot = this.queryModel.getSnapshot();
     if (!snapshot.hasActiveQuery) return null;
 
@@ -496,7 +511,9 @@ export class ExistingGoalPicker {
     };
   }
 
-  private getLoadErrorState(runtime: AppRuntime): { title: string; subtitle: string } | null {
+  private getLoadErrorState(
+    runtime: AppRuntime
+  ): { title: string; subtitle: string } | null {
     const snapshot = this.queryModel.getSnapshot();
     if (!snapshot.hasActiveQuery) return null;
 

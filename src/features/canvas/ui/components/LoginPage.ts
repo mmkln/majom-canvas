@@ -62,7 +62,7 @@ export class LoginPage {
 
     const shell = document.createElement('section');
     shell.className =
-      'w-full max-w-[26rem] rounded-2xl border border-slate-200/90 bg-white/95 px-5 py-6 sm:px-8 sm:py-8';
+      'w-full max-w-[26rem] rounded-2xl border border-border/90 bg-card/95 px-5 py-6 sm:px-8 sm:py-8';
     shell.setAttribute(
       'aria-label',
       this.options.title ?? this.i18n.t('login.title')
@@ -80,15 +80,15 @@ export class LoginPage {
 
     const heading = document.createElement('h1');
     heading.className =
-      'text-[22px] font-semibold leading-[1.1] tracking-tight text-slate-900 sm:text-[25px]';
+      'text-[22px] font-semibold leading-[1.1] tracking-tight text-foreground sm:text-[25px]';
     heading.textContent = this.options.title ?? this.i18n.t('login.title');
 
     const caption = document.createElement('p');
-    caption.className = 'mt-2 text-sm leading-5 text-slate-600';
+    caption.className = 'mt-2 text-sm leading-5 text-secondary-foreground';
     caption.textContent = this.i18n.t('login.caption');
 
     const accessNote = document.createElement('p');
-    accessNote.className = 'mt-3 text-xs leading-5 text-slate-500';
+    accessNote.className = 'mt-3 text-xs leading-5 text-muted-foreground';
     accessNote.textContent = this.i18n.t('login.accessLimited');
 
     header.append(logo, heading, caption, accessNote);
@@ -155,7 +155,7 @@ export class LoginPage {
       type: 'submit',
     });
     const trustNote = document.createElement('p');
-    trustNote.className = 'text-center text-xs leading-5 text-slate-500';
+    trustNote.className = 'text-center text-xs leading-5 text-muted-foreground';
     trustNote.textContent = this.i18n.t('login.privateWorkspaceNote');
 
     this.usernameInput.addEventListener('input', () => {
@@ -224,9 +224,12 @@ export class LoginPage {
       parent.appendChild(this.root);
     }
     if (!this.disposeRuntimeSubscription) {
-      this.disposeRuntimeSubscription = this.runtime.subscribe(() => {
-        this.refreshTranslations();
-      }, { emitCurrent: true });
+      this.disposeRuntimeSubscription = this.runtime.subscribe(
+        () => {
+          this.refreshTranslations();
+        },
+        { emitCurrent: true }
+      );
     } else {
       this.refreshTranslations();
     }

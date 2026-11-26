@@ -20,7 +20,7 @@ export function SegmentedSwitch<T extends string>(
 ): HTMLDivElement {
   const root = document.createElement('div');
   root.className = [
-    'inline-flex flex-wrap items-center gap-0.5 rounded-full bg-slate-50 p-0.5',
+    'inline-flex flex-wrap items-center gap-0.5 rounded-full bg-surface-hover p-0.5',
     options.className ?? '',
   ]
     .join(' ')
@@ -37,10 +37,12 @@ export function SegmentedSwitch<T extends string>(
     button.className = [
       'inline-flex items-center justify-center rounded-full px-3.5 py-2 text-[13px] font-medium transition-[background-color,color] duration-150',
       active
-        ? 'bg-white text-slate-950 font-semibold'
-        : 'text-slate-400 hover:bg-white/70 hover:text-slate-700',
+        ? 'bg-card text-foreground font-semibold'
+        : 'text-muted-foreground hover:bg-card/70 hover:text-secondary-foreground',
       options.buttonClassName ?? '',
-      active ? options.activeClassName ?? '' : options.inactiveClassName ?? '',
+      active
+        ? (options.activeClassName ?? '')
+        : (options.inactiveClassName ?? ''),
     ]
       .join(' ')
       .trim();

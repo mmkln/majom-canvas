@@ -3,10 +3,7 @@ import type { LearningStudioOverviewModel } from './LearningStudioScreenModels.t
 import { LearningStudioStageNavigation } from './LearningStudioStageNavigation.ts';
 import { ActionButton } from './primitives/index.ts';
 
-type LearningStudioCourseShellStage =
-  | 'overview'
-  | 'build'
-  | 'preview';
+type LearningStudioCourseShellStage = 'overview' | 'build' | 'preview';
 
 type LearningStudioCourseShellViewOptions = {
   runtime: AppRuntime;
@@ -55,7 +52,7 @@ export class LearningStudioCourseShellView {
     const { course } = this.options;
 
     const card = document.createElement('section');
-    card.className = 'bg-white px-3 py-2.5 md:px-4';
+    card.className = 'bg-card px-3 py-2.5 md:px-4';
     card.dataset.role = 'learning-studio-course-shell-header';
 
     const row = document.createElement('div');
@@ -87,8 +84,10 @@ export class LearningStudioCourseShellView {
     if (this.options.currentStage !== 'overview') {
       const status = document.createElement('span');
       status.className =
-        'text-[11px] font-medium uppercase tracking-[0.12em] text-slate-300';
-      status.textContent = i18n.t(`learningStudio.status.${course.lifecycleState}`);
+        'text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground';
+      status.textContent = i18n.t(
+        `learningStudio.status.${course.lifecycleState}`
+      );
       breadcrumbRow.append(status);
     }
 

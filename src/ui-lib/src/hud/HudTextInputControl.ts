@@ -152,7 +152,7 @@ export function createHudInput(options: HudInputOptions = {}): HudInput {
   ): HTMLSpanElement => {
     const adornment = document.createElement('span');
     adornment.className = [
-      'pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400',
+      'pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground',
       side === 'leading' ? 'left-3' : 'right-3',
       className ?? '',
     ]
@@ -227,7 +227,7 @@ export function createHudInput(options: HudInputOptions = {}): HudInput {
       ariaLabel: passwordToggleLabels.show,
       type: 'button',
       className:
-        'absolute right-1 top-1/2 -translate-y-1/2 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-700',
+        'absolute right-1 top-1/2 -translate-y-1/2 rounded-md text-muted-foreground hover:bg-surface-muted hover:text-secondary-foreground',
     });
     toggleButton.setAttribute('aria-pressed', 'false');
     toggleButton.title = passwordToggleLabels.show;
@@ -255,7 +255,7 @@ export function createHudInput(options: HudInputOptions = {}): HudInput {
       ariaLabel: searchClearLabel,
       type: 'button',
       className:
-        'absolute right-1 top-1/2 -translate-y-1/2 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-700',
+        'absolute right-1 top-1/2 -translate-y-1/2 rounded-md text-muted-foreground hover:bg-surface-muted hover:text-secondary-foreground',
     });
     searchClearButton.addEventListener('click', () => {
       if (input.disabled || input.value.length === 0) return;

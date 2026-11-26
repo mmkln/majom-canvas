@@ -56,9 +56,12 @@ type ActionContext = {
 type ActionButtonVariant = 'default' | 'danger' | 'warning';
 
 const ACTION_BUTTON_VARIANT_CLASS: Record<ActionButtonVariant, string> = {
-  default: '!text-slate-500 hover:!bg-slate-100 hover:!text-slate-700',
-  danger: '!text-rose-500 hover:!bg-rose-50 hover:!text-rose-600',
-  warning: '!text-amber-600 hover:!bg-amber-50 hover:!text-amber-700',
+  default:
+    '!text-muted-foreground hover:!bg-surface-muted hover:!text-secondary-foreground',
+  danger:
+    '!text-destructive-emphasis hover:!bg-destructive-subtle hover:!text-destructive-emphasis',
+  warning:
+    '!text-warning-emphasis hover:!bg-warning-subtle hover:!text-warning-emphasis',
 };
 
 type ActionNode =
@@ -299,7 +302,7 @@ export class SelectionActionMenu {
     this.actionNodes.forEach((node) => {
       if (node.kind === 'divider') {
         const divider = document.createElement('div');
-        divider.className = 'mx-1 h-4 w-px shrink-0 bg-slate-200/70';
+        divider.className = 'mx-1 h-4 w-px shrink-0 bg-surface-active/70';
         this.actionElements.set(node.id, divider);
         this.container.appendChild(divider);
         return;

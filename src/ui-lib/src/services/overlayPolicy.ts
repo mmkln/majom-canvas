@@ -1,7 +1,4 @@
-import type {
-  OverlayIntent,
-  OverlayPresentation,
-} from './ModalService.ts';
+import type { OverlayIntent, OverlayPresentation } from './ModalService.ts';
 
 export type OverlayDeviceContext = {
   viewportWidth: number;
@@ -45,9 +42,7 @@ export function getOverlayDeviceContext(
   };
 }
 
-export function isMobileOverlayContext(
-  context: OverlayDeviceContext
-): boolean {
+export function isMobileOverlayContext(context: OverlayDeviceContext): boolean {
   return context.viewportWidth <= 767 || context.coarsePointer;
 }
 

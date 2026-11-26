@@ -652,16 +652,17 @@ export class EditElementModal {
 
       const dateObj = new Date(`${date}T12:00:00`);
       const dayLabel = document.createElement('div');
-      dayLabel.className = 'text-[11px] font-medium leading-4 text-slate-600';
+      dayLabel.className =
+        'text-[11px] font-medium leading-4 text-secondary-foreground';
       dayLabel.textContent = this.formatRoutineHistoryWeekday(dateObj);
 
       const metaLabel = document.createElement('div');
-      metaLabel.className = 'text-[11px] leading-4 text-slate-400';
+      metaLabel.className = 'text-[11px] leading-4 text-muted-foreground';
       metaLabel.textContent = this.formatRoutineHistoryDate(dateObj);
 
       const label = document.createElement('label');
       label.className =
-        'flex items-center justify-between gap-3 rounded-xl bg-slate-50/80 px-3 py-2.5';
+        'flex items-center justify-between gap-3 rounded-xl bg-surface-hover/80 px-3 py-2.5';
       const textWrap = document.createElement('div');
       textWrap.className = 'min-w-0';
       textWrap.append(dayLabel, metaLabel);
@@ -878,7 +879,7 @@ export class EditElementModal {
           value: 'lowest',
           label: 'Lowest',
           icon: 'chevron-double-down',
-          iconColorClassName: 'text-sky-500',
+          iconColorClassName: 'text-info-emphasis',
           title: 'Lowest priority. Can be ignored for now.',
         },
         {
@@ -886,7 +887,7 @@ export class EditElementModal {
           value: 'low',
           label: 'Low',
           icon: 'chevron-down',
-          iconColorClassName: 'text-sky-500',
+          iconColorClassName: 'text-info-emphasis',
           title: 'Low urgency. Important, but not time-sensitive.',
         },
         {
@@ -902,7 +903,7 @@ export class EditElementModal {
           value: 'high',
           label: 'High',
           icon: 'chevron-up',
-          iconColorClassName: 'text-red-500',
+          iconColorClassName: 'text-destructive-emphasis',
           title: 'High urgency. Should be scheduled and completed soon.',
         },
         {
@@ -910,7 +911,7 @@ export class EditElementModal {
           value: 'highest',
           label: 'Highest',
           icon: 'chevron-double-up',
-          iconColorClassName: 'text-red-500',
+          iconColorClassName: 'text-destructive-emphasis',
           title:
             'Highest priority. Super urgent and should be handled immediately.',
         },
@@ -937,7 +938,8 @@ export class EditElementModal {
       label: 'Description',
       placeholder: 'No description yet.',
       previewAriaLabel: 'Description preview. Press Enter to edit.',
-      emptyPreviewAriaLabel: 'No description yet. Press Enter to add description.',
+      emptyPreviewAriaLabel:
+        'No description yet. Press Enter to add description.',
       ...options,
     });
   }

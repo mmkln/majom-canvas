@@ -200,7 +200,7 @@ export class StoryDetailsModal {
     });
     tasksToggleButton.setAttribute('data-story-tasks-toggle', 'true');
     const headerDivider = document.createElement('div');
-    headerDivider.className = 'h-5 w-px shrink-0 bg-slate-200';
+    headerDivider.className = 'h-5 w-px shrink-0 bg-surface-active';
     headerDivider.setAttribute('aria-hidden', 'true');
     if (closeButton) {
       actions.insertBefore(tasksToggleButton, closeButton);
@@ -259,15 +259,18 @@ export class StoryDetailsModal {
     formLayout.appendChild(formContent);
 
     const divider = document.createElement('div');
-    divider.className = 'hidden h-full w-px bg-slate-200 md:block';
+    divider.className = 'hidden h-full w-px bg-surface-active md:block';
 
-    const storyTasksPanel = this.buildStoryTasksPanel(() => {
-      tasksVisible = false;
-      syncTasksVisibility();
-    }, () => {
-      this.createTaskInStory();
-      this.loadStoryTasks(storyTasksPanel);
-    });
+    const storyTasksPanel = this.buildStoryTasksPanel(
+      () => {
+        tasksVisible = false;
+        syncTasksVisibility();
+      },
+      () => {
+        this.createTaskInStory();
+        this.loadStoryTasks(storyTasksPanel);
+      }
+    );
     contentLayout.append(divider, storyTasksPanel.element);
     syncTasksVisibility();
     this.loadStoryTasks(storyTasksPanel);
@@ -323,9 +326,11 @@ export class StoryDetailsModal {
     formContent.appendChild(priorityField.element);
 
     saveAndClose = () => {
-        const normalizedTitle = tempTitle.trim();
+      const normalizedTitle = tempTitle.trim();
       if (normalizedTitle.length === 0) {
-        titleField.setRequiredError(this.t('planningDetails.validation.titleRequired'));
+        titleField.setRequiredError(
+          this.t('planningDetails.validation.titleRequired')
+        );
         titleField.setMode('edit', { focus: true });
         titleField.focusInput({ select: true });
         return;
@@ -348,7 +353,7 @@ export class StoryDetailsModal {
     };
 
     const formActions = document.createElement('div');
-    formActions.className = 'shrink-0 border-t border-slate-200';
+    formActions.className = 'shrink-0 border-t border-border';
     formActions.setAttribute('data-story-form-actions', 'true');
 
     const formActionsInner = document.createElement('div');
@@ -422,7 +427,9 @@ export class StoryDetailsModal {
     this.storyTaskLoadSubscription = storiesApi.getStory(ref).subscribe({
       next: (loadedStory) => {
         const remoteTasks = Array.isArray(loadedStory.tasks)
-          ? loadedStory.tasks.map((task) => this.mapPlatformTaskToListItem(task))
+          ? loadedStory.tasks.map((task) =>
+              this.mapPlatformTaskToListItem(task)
+            )
           : [];
         panel.setTasks(this.mergeStoryTaskItems(remoteTasks, localTasks));
       },
@@ -460,10 +467,10 @@ export class StoryDetailsModal {
       variant: 'ghost',
       size: 'sm',
     });
-    titleIcon.classList.add('!text-emerald-600');
+    titleIcon.classList.add('!text-success-emphasis');
 
     const title = document.createElement('h3');
-    title.className = 'text-sm font-semibold text-slate-900';
+    title.className = 'text-sm font-semibold text-foreground';
     title.textContent = this.t('planningDetails.story.tasks.title');
 
     const headerActions = document.createElement('div');
@@ -476,7 +483,7 @@ export class StoryDetailsModal {
       title: this.t('planningDetails.story.tasks.create'),
       ariaLabel: this.t('planningDetails.story.tasks.create'),
       className:
-        '!h-8 !px-2.5 inline-flex items-center gap-1.5 whitespace-nowrap text-slate-500 hover:text-slate-700',
+        '!h-8 !px-2.5 inline-flex items-center gap-1.5 whitespace-nowrap text-muted-foreground hover:text-secondary-foreground',
       onClick: () => {
         onCreateTask();
       },
@@ -485,7 +492,7 @@ export class StoryDetailsModal {
       size: 14,
       strokeWidth: 1.9,
     });
-    createTaskIcon.className.baseVal = 'shrink-0 text-slate-500';
+    createTaskIcon.className.baseVal = 'shrink-0 text-muted-foreground';
     createTaskIcon.setAttribute('aria-hidden', 'true');
     createTaskButton.prepend(createTaskIcon);
     createTaskButton.setAttribute('data-story-tasks-create', 'true');
@@ -540,7 +547,7 @@ export class StoryDetailsModal {
 
           const taskTitle = document.createElement('div');
           taskTitle.className =
-            'min-w-0 flex-1 truncate text-sm font-medium leading-5 text-slate-800';
+            'min-w-0 flex-1 truncate text-sm font-medium leading-5 text-foreground';
           taskTitle.textContent = task.title;
           taskTitle.title = task.title;
 
@@ -595,7 +602,7 @@ export class StoryDetailsModal {
           value: 'lowest',
           label: this.t('priority.lowest'),
           icon: 'chevron-double-down',
-          iconColorClassName: 'text-sky-500',
+          iconColorClassName: 'text-info-emphasis',
           title: this.t('planningDetails.priority.lowestTitle'),
         },
         {
@@ -603,7 +610,7 @@ export class StoryDetailsModal {
           value: 'low',
           label: this.t('priority.low'),
           icon: 'chevron-down',
-          iconColorClassName: 'text-sky-500',
+          iconColorClassName: 'text-info-emphasis',
           title: this.t('planningDetails.priority.lowTitle'),
         },
         {
@@ -619,7 +626,7 @@ export class StoryDetailsModal {
           value: 'high',
           label: this.t('priority.high'),
           icon: 'chevron-up',
-          iconColorClassName: 'text-red-500',
+          iconColorClassName: 'text-destructive-emphasis',
           title: this.t('planningDetails.priority.highTitle'),
         },
         {
@@ -627,7 +634,7 @@ export class StoryDetailsModal {
           value: 'highest',
           label: this.t('priority.highest'),
           icon: 'chevron-double-up',
-          iconColorClassName: 'text-red-500',
+          iconColorClassName: 'text-destructive-emphasis',
           title: this.t('planningDetails.priority.highestTitle'),
         },
       ],
@@ -671,7 +678,9 @@ export class StoryDetailsModal {
     const backendRef =
       typeof task.backendId === 'number' ? `id:${task.backendId}` : null;
     return {
-      key: task.uuid ? `uuid:${task.uuid}` : backendRef ?? `canvas:${task.id}`,
+      key: task.uuid
+        ? `uuid:${task.uuid}`
+        : (backendRef ?? `canvas:${task.id}`),
       title: task.title?.trim() || this.t('existingPicker.untitled.task'),
       status: task.status,
       canvasTask: task,
@@ -736,7 +745,7 @@ export class StoryDetailsModal {
     titleElement: HTMLHeadingElement
   ): void {
     titleElement.className =
-      'min-w-0 truncate text-base font-semibold leading-6 tracking-tight text-slate-900';
+      'min-w-0 truncate text-base font-semibold leading-6 tracking-tight text-foreground';
     titleElement.title = titleElement.textContent ?? '';
 
     const titleRow = document.createElement('div');
@@ -761,7 +770,7 @@ export class StoryDetailsModal {
       tone: 'text',
       size: 'sm',
       className:
-        '!h-9 !px-2.5 inline-flex items-center gap-2 whitespace-nowrap text-slate-600',
+        '!h-9 !px-2.5 inline-flex items-center gap-2 whitespace-nowrap text-secondary-foreground',
       ariaLabel: this.t('planningDetails.story.tasks.toggle'),
       onClick: () => {
         options.onToggle();
@@ -780,7 +789,7 @@ export class StoryDetailsModal {
       size: 15,
       strokeWidth: 1.9,
     });
-    icon.className.baseVal = 'shrink-0 text-slate-500';
+    icon.className.baseVal = 'shrink-0 text-muted-foreground';
     icon.setAttribute('aria-hidden', 'true');
 
     const label = document.createElement('span');
@@ -856,7 +865,8 @@ export class StoryDetailsModal {
 
     const panel = createSurface({
       elevated: true,
-      className: 'absolute left-0 top-0 z-40 hidden min-w-[220px] overflow-hidden',
+      className:
+        'absolute left-0 top-0 z-40 hidden min-w-[220px] overflow-hidden',
     });
     panel.addEventListener('mousedown', (event) => {
       event.stopPropagation();
@@ -872,9 +882,11 @@ export class StoryDetailsModal {
     });
     controller.mount();
 
-    const buildItemIcon = (name: 'edit' | 'map-pin' | 'slash'): SVGSVGElement => {
+    const buildItemIcon = (
+      name: 'edit' | 'map-pin' | 'slash'
+    ): SVGSVGElement => {
       const icon = createIcon(name, { size: 14, strokeWidth: 1.8 });
-      icon.classList.add('shrink-0', 'text-slate-500');
+      icon.classList.add('shrink-0', 'text-muted-foreground');
       icon.setAttribute('aria-hidden', 'true');
       return icon;
     };

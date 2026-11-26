@@ -44,9 +44,9 @@ const BUTTON_BASE_CLASS = '!rounded-lg inline-flex items-center gap-1.5';
 
 const BUTTON_VARIANT_CLASS: Record<HudMenuButtonVariant, string> = {
   default:
-    '!border !border-slate-200 !bg-slate-50 !font-semibold !text-slate-700 hover:!bg-white hover:!text-slate-800',
+    '!border !border-border !bg-surface-hover !font-semibold !text-secondary-foreground hover:!bg-card hover:!text-secondary-foreground',
   plain:
-    '!border-transparent !bg-transparent !font-medium !text-slate-600 hover:!bg-slate-100 hover:!text-slate-800',
+    '!border-transparent !bg-transparent !font-medium !text-secondary-foreground hover:!bg-surface-muted hover:!text-secondary-foreground',
 };
 
 const BUTTON_OPEN_CLASS: Record<
@@ -54,12 +54,12 @@ const BUTTON_OPEN_CLASS: Record<
   { background: string; text: string }
 > = {
   default: {
-    background: '!bg-white',
-    text: '!text-slate-800',
+    background: '!bg-card',
+    text: '!text-secondary-foreground',
   },
   plain: {
-    background: '!bg-slate-100',
-    text: '!text-slate-800',
+    background: '!bg-surface-muted',
+    text: '!text-secondary-foreground',
   },
 };
 

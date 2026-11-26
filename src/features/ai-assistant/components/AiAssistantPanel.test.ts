@@ -434,7 +434,7 @@ describe('AiAssistantPanel auto-scroll', () => {
 
     expect(toggleButton).not.toBeNull();
     expect(toggleButton?.className).toContain('focus-visible:ring-2');
-    expect(toggleButton?.className).toContain('focus-visible:ring-indigo-300');
+    expect(toggleButton?.className).toContain('focus-visible:ring-ring');
     expect(toggleButton?.classList.contains('truncate')).toBe(false);
     expect(toggleButton?.style.outline).toBe('');
     panel.unmount();
@@ -471,7 +471,7 @@ describe('AiAssistantPanel auto-scroll', () => {
     const typingWrap = messagesList.children[1] as HTMLDivElement;
     const typingBubble = typingWrap.children[1] as HTMLDivElement;
 
-    expect(roleLabel.style.color).toBe('rgb(100, 116, 139)');
+    expect(roleLabel.style.color).toBe('var(--text-muted)');
     expect(messageBubble.style.border).toBe('');
     expect(typingBubble.style.border).toBe('');
     panel.unmount();
@@ -487,18 +487,18 @@ describe('AiAssistantPanel auto-scroll', () => {
     const { sendButton } = getPanelInternals(panel);
 
     expect(sendButton.getAttribute('aria-label')).toBe('Send message');
-    expect(sendButton.querySelector('svg')?.getAttribute('data-icon-name')).toBe(
-      'arrow-up'
-    );
+    expect(
+      sendButton.querySelector('svg')?.getAttribute('data-icon-name')
+    ).toBe('arrow-up');
 
     runtime.setLocale('uk');
 
     expect(sendButton.getAttribute('aria-label')).toBe(
       'Надіслати повідомлення'
     );
-    expect(sendButton.querySelector('svg')?.getAttribute('data-icon-name')).toBe(
-      'arrow-up'
-    );
+    expect(
+      sendButton.querySelector('svg')?.getAttribute('data-icon-name')
+    ).toBe('arrow-up');
     panel.unmount();
   });
 
@@ -520,7 +520,7 @@ describe('AiAssistantPanel auto-scroll', () => {
       );
 
       expect(toggleButton).not.toBeNull();
-      expect(toggleButton?.className).toContain('bg-indigo-50');
+      expect(toggleButton?.className).toContain('bg-primary-subtle');
       expect(toggleButton?.dataset.selected).toBe('true');
       toggleButton?.click();
 

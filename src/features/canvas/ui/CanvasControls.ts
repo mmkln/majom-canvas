@@ -182,7 +182,7 @@ export class CanvasControls {
       }
 
       const divider = document.createElement('span');
-      divider.className = 'mx-1 h-6 w-px bg-slate-200/80';
+      divider.className = 'mx-1 h-6 w-px bg-surface-active/80';
       divider.setAttribute('aria-hidden', 'true');
 
       this.container.append(zoomCluster, divider, actionsCluster);
@@ -195,7 +195,7 @@ export class CanvasControls {
       }
 
       const divider = document.createElement('span');
-      divider.className = 'my-1 h-px w-8 bg-slate-200/80';
+      divider.className = 'my-1 h-px w-8 bg-surface-active/80';
       divider.setAttribute('aria-hidden', 'true');
 
       this.container.append(zoomCluster, divider, actionsCluster);
@@ -298,8 +298,8 @@ export class CanvasControls {
         'aria-expanded',
         open ? 'true' : 'false'
       );
-      this.zoomIndicatorBtn.classList.toggle('bg-slate-100', open);
-      this.zoomIndicatorBtn.classList.toggle('text-slate-800', open);
+      this.zoomIndicatorBtn.classList.toggle('bg-surface-muted', open);
+      this.zoomIndicatorBtn.classList.toggle('text-foreground', open);
     }
     if (open) {
       this.renderZoomMenu();

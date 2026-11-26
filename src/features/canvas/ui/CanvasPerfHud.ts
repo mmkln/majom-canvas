@@ -12,7 +12,7 @@ export class CanvasPerfHud {
   constructor(private readonly canvasManager: CanvasManager) {
     this.root = document.createElement('div');
     this.root.className =
-      'absolute bottom-4 left-4 z-20 rounded-md border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs text-slate-100 shadow-lg backdrop-blur-sm';
+      'absolute bottom-4 left-4 z-20 rounded-md border border-strong-border bg-neutral-solid/80 px-3 py-2 text-xs text-neutral-foreground shadow-lg backdrop-blur-sm';
     this.root.dataset.uiPointerEvents = 'none';
 
     this.content = document.createElement('pre');

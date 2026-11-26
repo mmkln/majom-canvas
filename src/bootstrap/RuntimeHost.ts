@@ -16,7 +16,6 @@ import {
 } from '../features/shell/services/WallpaperService.ts';
 import {
   analyzeWorkspaceWallpaperImageBrightness,
-  resolveBrightnessFromHex,
   resolveWorkspaceWallpaperHeaderTheme,
   type WorkspaceWallpaperHeaderTheme,
 } from '../features/shell/services/workspaceWallpaperTheme.ts';
@@ -77,6 +76,7 @@ import { buildAiAssistantCapabilityContext } from '../features/ai-assistant/serv
 import type { TimeClusteringLayoutMode } from '../features/time-clustering/domain/types.ts';
 import {
   AppRuntime,
+  type AppTheme,
   type AppRuntimeSnapshot,
   createAppRuntime,
 } from '../app-runtime/index.ts';
@@ -165,6 +165,7 @@ export class RuntimeHost {
   private readonly wallpaperService: WallpaperService;
   private readonly wallpaperSubscription: Subscription;
   private runtimeSubscriptionDispose: (() => void) | null = null;
+  private activeTheme: AppTheme = 'light';
   private currentWallpaperUrl = '';
   private wallpaperThemeRequestId = 0;
   private wallpaperPickerOpen = false;
@@ -201,6 +202,7 @@ export class RuntimeHost {
     options: RuntimeHostOptions = {}
   ) {
     this.wallpaperService = wallpaperService;
+    this.activeTheme = this.runtime.getTheme();
     this.userApiService = options.userApiService ?? null;
     this.workspaceRoot = document.createElement('div');
     this.workspaceRoot.id = 'workspace-modules-root';
@@ -243,11 +245,11 @@ export class RuntimeHost {
     this.timeClusteringIslandRoot.style.display = 'none';
     this.timeClusteringIslandRoot.style.pointerEvents = 'none';
     this.timeClusteringIslandRoot.style.overflow = 'hidden';
-    this.timeClusteringIslandRoot.style.background = '#09090b';
+    this.timeClusteringIslandRoot.style.background = 'var(--surface-canvas)';
     this.timeClusteringIslandRoot.style.transition =
       'left 180ms ease, top 180ms ease, right 180ms ease, bottom 180ms ease, width 180ms ease, border-radius 180ms ease';
     this.timeClusteringIslandRoot.style.borderRight =
-      '1px solid rgb(234, 238, 245)';
+      '1px solid var(--border-default)';
     document.body.appendChild(this.timeClusteringIslandRoot);
 
     this.wallpaperSubscription = this.wallpaperService.wallpaper$.subscribe(
@@ -383,36 +385,36 @@ export class RuntimeHost {
       this.hostVisible && this.activeView === 'learning-studio';
     if (isCanvasVisible) {
       this.workspaceRoot.style.backgroundImage = '';
-      this.workspaceRoot.style.backgroundColor = '#ffffff';
-      this.syncWorkspaceWallpaperHeaderTheme('#ffffff');
+      this.workspaceRoot.style.backgroundColor = 'var(--surface-canvas)';
+      this.syncWorkspaceWallpaperHeaderTheme();
       return;
     }
 
     if (isLearningStudioVisible) {
       this.workspaceRoot.style.backgroundImage = '';
-      this.workspaceRoot.style.backgroundColor = '#f8fafc';
-      this.syncWorkspaceWallpaperHeaderTheme('#f8fafc');
+      this.workspaceRoot.style.backgroundColor = 'var(--surface-canvas)';
+      this.syncWorkspaceWallpaperHeaderTheme();
       return;
     }
 
     if (isBoardsVisible) {
-      this.applyWorkspaceImageWallpaper('#f4f7fb');
+      this.applyWorkspaceImageWallpaper('var(--surface-canvas)');
       return;
     }
 
     if (isFlowsVisible || isFocusBoardVisible) {
-      this.applyWorkspaceImageWallpaper('#f4f7fb');
+      this.applyWorkspaceImageWallpaper('var(--surface-canvas)');
       return;
     }
 
     if (!isKanbanVisible) {
       this.workspaceRoot.style.backgroundImage = '';
       this.workspaceRoot.style.backgroundColor = '';
-      this.syncWorkspaceWallpaperHeaderTheme('#ffffff');
+      this.syncWorkspaceWallpaperHeaderTheme();
       return;
     }
 
-    this.applyWorkspaceImageWallpaper('#e2e8f0');
+    this.applyWorkspaceImageWallpaper('var(--surface-muted)');
   }
 
   private applyWorkspaceImageWallpaper(fallbackColor: string): void {
@@ -422,12 +424,12 @@ export class RuntimeHost {
       this.workspaceRoot.style.backgroundImage = '';
     }
     this.workspaceRoot.style.backgroundColor = fallbackColor;
-    this.syncWorkspaceWallpaperHeaderTheme(fallbackColor);
+    this.syncWorkspaceWallpaperHeaderTheme();
   }
 
-  private syncWorkspaceWallpaperHeaderTheme(fallbackColor: string): void {
+  private syncWorkspaceWallpaperHeaderTheme(): void {
     const imageUrl = this.currentWallpaperUrl.trim();
-    const fallbackBrightness = resolveBrightnessFromHex(fallbackColor);
+    const fallbackBrightness = this.activeTheme === 'dark' ? 'dark' : 'light';
     const requestId = ++this.wallpaperThemeRequestId;
     this.applyWorkspaceWallpaperHeaderTheme(
       resolveWorkspaceWallpaperHeaderTheme({
@@ -540,7 +542,9 @@ export class RuntimeHost {
   }
 
   private applyRuntimeSnapshot(snapshot: AppRuntimeSnapshot): void {
-    document.documentElement.dataset.theme = snapshot.theme;
+    if (this.activeTheme === snapshot.theme) return;
+    this.activeTheme = snapshot.theme;
+    this.syncWorkspaceWallpaper();
   }
 
   public hideCanvas(): void {
@@ -1073,7 +1077,7 @@ export class RuntimeHost {
       this.timeClusteringIslandRoot.style.right = 'auto';
       this.timeClusteringIslandRoot.style.width = `${TIME_CLUSTERING_ISLAND_WIDTH_PX}px`;
       this.timeClusteringIslandRoot.style.borderRight =
-        '1px solid rgb(234, 238, 245)';
+        '1px solid var(--border-default)';
       return;
     }
 
@@ -1102,7 +1106,7 @@ export class RuntimeHost {
       this.timeClusteringIslandRoot.style.right = 'auto';
       this.timeClusteringIslandRoot.style.width = `${TIME_CLUSTERING_ISLAND_WIDTH_PX}px`;
       this.timeClusteringIslandRoot.style.borderRight =
-        '1px solid rgb(234, 238, 245)';
+        '1px solid var(--border-default)';
     }
     this.timeClusteringIslandRoot.style.display = 'block';
     this.timeClusteringIslandRoot.style.pointerEvents = 'auto';

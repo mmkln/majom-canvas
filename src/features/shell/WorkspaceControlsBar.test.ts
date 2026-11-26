@@ -50,7 +50,7 @@ describe('WorkspaceControlsBar sidebar variant', () => {
     expect(canvasButton).not.toBeNull();
     expect(canvasButton?.getAttribute('data-component')).toBe('HudIconButton');
     expect(canvasButton?.getAttribute('data-sidebar-rail-button')).toBe('true');
-    expect(canvasButton?.className).toContain('focus-visible:ring-slate-300');
+    expect(canvasButton?.className).toContain('focus-visible:ring-ring');
     expect(canvasButton?.dataset.active).toBe('true');
     expect(canvasButton?.getAttribute('aria-checked')).toBe('true');
     expect(canvasButton?.style.background).toBe('');
@@ -82,13 +82,12 @@ describe('WorkspaceControlsBar sidebar variant', () => {
     const railButtons = Array.from(
       bar.element.querySelectorAll<HTMLButtonElement>('button[aria-label]')
     );
-    expect(railButtons.indexOf(chatButton as HTMLButtonElement)).toBeGreaterThan(
-      railButtons.indexOf(routinesButton as HTMLButtonElement)
-    );
+    expect(
+      railButtons.indexOf(chatButton as HTMLButtonElement)
+    ).toBeGreaterThan(railButtons.indexOf(routinesButton as HTMLButtonElement));
     expect(
       railButtons.indexOf(energyButton as HTMLButtonElement)
     ).toBeGreaterThan(railButtons.indexOf(chatButton as HTMLButtonElement));
-
   });
 
   it('updates sidebar active state via shared data attributes instead of inline styles', () => {
@@ -225,7 +224,6 @@ describe('WorkspaceControlsBar sidebar variant', () => {
 
     expect(events).toEqual(['canvas']);
   });
-
 });
 
 describe('WorkspaceControlsBar floating variant', () => {
@@ -257,15 +255,25 @@ describe('WorkspaceControlsBar floating variant', () => {
     ) as HTMLButtonElement;
 
     expect(kanbanButton.dataset.active).toBe('true');
-    expect(kanbanButton.style.background).toBe('rgb(238, 242, 255)');
-    expect(kanbanButton.style.color).toBe('rgb(67, 56, 202)');
+    expect(kanbanButton.style.background).toBe(
+      'var(--interactive-primary-subtle)'
+    );
+    expect(kanbanButton.style.color).toBe(
+      'var(--interactive-primary-foreground)'
+    );
     expect(canvasButton.dataset.active).toBe('false');
     expect(canvasButton.style.background).toBe('transparent');
     expect(timeButton.dataset.active).toBe('true');
-    expect(timeButton.style.background).toBe('rgb(238, 242, 255)');
+    expect(timeButton.style.background).toBe(
+      'var(--interactive-primary-subtle)'
+    );
     expect(chatButton.dataset.active).toBe('true');
-    expect(chatButton.style.background).toBe('rgb(238, 242, 255)');
-    expect(chatButton.style.color).toBe('rgb(67, 56, 202)');
+    expect(chatButton.style.background).toBe(
+      'var(--interactive-primary-subtle)'
+    );
+    expect(chatButton.style.color).toBe(
+      'var(--interactive-primary-foreground)'
+    );
   });
 
   it('renders a trailing accessory inside the same floating controls block', () => {
@@ -436,11 +444,11 @@ describe('WorkspaceControlsBar floating variant', () => {
     highOption?.click();
     await Promise.resolve();
 
-    expect(energyButton.getAttribute('aria-label')).toBe("Energy: It's rolling");
+    expect(energyButton.getAttribute('aria-label')).toBe(
+      "Energy: It's rolling"
+    );
     expect(
-      energyButton
-        .querySelector('svg')
-        ?.getAttribute('data-energy-glyph')
+      energyButton.querySelector('svg')?.getAttribute('data-energy-glyph')
     ).toBe(EnergyLevel.HIGH);
     const sidebarEnergyButton = getButtonByAriaLabel(
       sidebarBar.element,
@@ -545,7 +553,9 @@ describe('WorkspaceControlsBar floating variant', () => {
     energyButton.click();
 
     const optionOrder = Array.from(
-      bar.element.querySelectorAll<HTMLButtonElement>('button[data-energy-level]')
+      bar.element.querySelectorAll<HTMLButtonElement>(
+        'button[data-energy-level]'
+      )
     ).map((button) => button.dataset.energyLevel);
 
     expect(optionOrder).toEqual([
@@ -594,7 +604,9 @@ describe('WorkspaceControlsBar floating variant', () => {
       'button[data-role="energy-stats-button"]'
     );
     expect(statsButton).not.toBeNull();
-    expect(bar.element.querySelector('[data-component="HudDivider"]')).not.toBeNull();
+    expect(
+      bar.element.querySelector('[data-component="HudDivider"]')
+    ).not.toBeNull();
 
     statsButton?.click();
     await Promise.resolve();

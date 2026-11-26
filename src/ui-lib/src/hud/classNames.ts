@@ -1,221 +1,220 @@
 export const HUD_SURFACE_CLASS =
-  'rounded-xl border border-slate-200/85 bg-white shadow-[0_4px_14px_rgba(15,23,42,0.08)]';
+  'rounded-xl border border-border bg-card shadow-[var(--shadow-surface)]';
 
 export const HUD_SURFACE_ELEVATED_CLASS =
-  'rounded-xl border border-slate-200/90 bg-white shadow-[0_14px_32px_rgba(15,23,42,0.14)]';
+  'rounded-xl border border-border bg-elevated shadow-[var(--shadow-elevated)]';
 
 export const HUD_BUTTON_BASE_CLASS =
-  'inline-flex items-center justify-center gap-2 rounded-lg border border-transparent text-sm font-medium leading-5 transition-[background-color,color,border-color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-300 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none';
+  'inline-flex items-center justify-center gap-2 rounded-lg border border-transparent text-sm font-medium leading-5 transition-[background-color,color,border-color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-muted-foreground disabled:shadow-none';
 
 export const HUD_TEXT_BUTTON_SECONDARY_CLASS =
-  'inline-flex items-center justify-center truncate rounded-lg bg-transparent text-sm font-medium text-indigo-600 transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-indigo-50 hover:text-indigo-700 active:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-300 disabled:cursor-not-allowed disabled:bg-transparent disabled:text-slate-400';
+  'inline-flex items-center justify-center truncate rounded-lg bg-transparent text-sm font-medium text-primary-emphasis transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-primary-subtle hover:text-primary-emphasis active:bg-primary-subtle-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-transparent disabled:text-muted-foreground';
 
 export const HUD_TEXT_BUTTON_TERTIARY_CLASS =
-  'inline-flex items-center justify-center truncate rounded-lg bg-transparent text-sm font-medium text-slate-600 transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-slate-100 hover:text-slate-800 active:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-300 disabled:cursor-not-allowed disabled:bg-transparent disabled:text-slate-400';
+  'inline-flex items-center justify-center truncate rounded-lg bg-transparent text-sm font-medium text-secondary-foreground transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-surface-muted hover:text-secondary-foreground active:bg-surface-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-transparent disabled:text-muted-foreground';
 
 export const HUD_TEXT_BUTTON_DANGER_CLASS =
-  'inline-flex items-center justify-center truncate rounded-lg bg-transparent text-sm font-medium text-rose-600 transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-rose-50 hover:text-rose-700 active:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rose-200 disabled:cursor-not-allowed disabled:bg-transparent disabled:text-slate-400';
+  'inline-flex items-center justify-center truncate rounded-lg bg-transparent text-sm font-medium text-destructive-emphasis transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-destructive-subtle hover:text-destructive-emphasis active:bg-destructive-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-destructive-border disabled:cursor-not-allowed disabled:bg-transparent disabled:text-muted-foreground';
 
 export const HUD_ICON_BUTTON_SECONDARY_CLASS =
-  'inline-flex shrink-0 items-center justify-center rounded-lg p-0 text-[15px] font-medium leading-none text-indigo-600 transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-indigo-50 hover:text-indigo-700 active:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-300 disabled:cursor-not-allowed disabled:bg-transparent disabled:text-slate-400';
+  'inline-flex shrink-0 items-center justify-center rounded-lg p-0 text-[15px] font-medium leading-none text-primary-emphasis transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-primary-subtle hover:text-primary-emphasis active:bg-primary-subtle-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-transparent disabled:text-muted-foreground';
 
 export const HUD_ICON_BUTTON_TERTIARY_CLASS =
-  'inline-flex shrink-0 items-center justify-center rounded-lg p-0 text-[15px] font-medium leading-none text-slate-600 transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-slate-100 hover:text-slate-800 active:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-300 disabled:cursor-not-allowed disabled:bg-transparent disabled:text-slate-400';
+  'inline-flex shrink-0 items-center justify-center rounded-lg p-0 text-[15px] font-medium leading-none text-secondary-foreground transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-surface-muted hover:text-secondary-foreground active:bg-surface-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-transparent disabled:text-muted-foreground';
 
 export const HUD_ICON_BUTTON_DANGER_CLASS =
-  'inline-flex shrink-0 items-center justify-center rounded-lg p-0 text-[15px] font-medium leading-none text-rose-600 transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-rose-50 hover:text-rose-700 active:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rose-200 disabled:cursor-not-allowed disabled:bg-transparent disabled:text-slate-400';
+  'inline-flex shrink-0 items-center justify-center rounded-lg p-0 text-[15px] font-medium leading-none text-destructive-emphasis transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-destructive-subtle hover:text-destructive-emphasis active:bg-destructive-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-destructive-border disabled:cursor-not-allowed disabled:bg-transparent disabled:text-muted-foreground';
 
 export const HUD_ICON_BUTTON_SIZE_SM_CLASS = 'h-8 w-8';
 export const HUD_ICON_BUTTON_SIZE_MD_CLASS = 'h-9 w-9';
 export const HUD_ICON_BUTTON_SIZE_LG_CLASS = 'h-11 w-11';
 
 export const HUD_PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center justify-center rounded-lg border border-transparent bg-indigo-600 px-4 text-sm font-medium leading-5 text-white shadow-[0_1px_2px_rgba(15,23,42,0.08)] transition-[background-color,color,border-color,box-shadow] duration-150 ease-out hover:bg-indigo-500 active:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-300 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none';
+  'inline-flex items-center justify-center rounded-lg border border-transparent bg-primary px-4 text-sm font-medium leading-5 text-primary-foreground shadow-[var(--shadow-control)] transition-[background-color,color,border-color,box-shadow] duration-150 ease-out hover:bg-primary-hover active:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-muted-foreground disabled:shadow-none';
 
 export const HUD_DESTRUCTIVE_BUTTON_CLASS =
-  'inline-flex items-center justify-center rounded-lg border border-transparent bg-rose-600 px-4 text-sm font-medium leading-5 text-white shadow-[0_1px_2px_rgba(15,23,42,0.08)] transition-[background-color,color,border-color,box-shadow] duration-150 ease-out hover:bg-rose-500 active:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rose-200 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none';
+  'inline-flex items-center justify-center rounded-lg border border-transparent bg-destructive px-4 text-sm font-medium leading-5 text-destructive-foreground shadow-[var(--shadow-control)] transition-[background-color,color,border-color,box-shadow] duration-150 ease-out hover:bg-destructive-hover active:bg-destructive-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-destructive-border disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-muted-foreground disabled:shadow-none';
 
 export const HUD_DROPDOWN_CLASS = `${HUD_SURFACE_ELEVATED_CLASS} overflow-hidden`;
 
 export const HUD_SELECTION_TRIGGER_CLASS =
-  'flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white text-left transition-[background-color,border-color,color,box-shadow] duration-150 ease-out hover:border-slate-300 hover:bg-slate-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-300';
+  'flex w-full items-center gap-3 rounded-xl border border-border bg-card text-left transition-[background-color,border-color,color,box-shadow] duration-150 ease-out hover:border-strong-border hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring';
 
-export const HUD_SELECTION_TRIGGER_SM_CLASS =
-  'min-h-[40px] px-3 py-2 text-sm';
+export const HUD_SELECTION_TRIGGER_SM_CLASS = 'min-h-[40px] px-3 py-2 text-sm';
 
 export const HUD_SELECTION_TRIGGER_MD_CLASS =
   'min-h-[48px] px-3.5 py-3 text-sm';
 
 export const HUD_SELECTION_PANEL_CLASS =
-  'overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_16px_40px_rgba(15,23,42,0.12)]';
+  'overflow-hidden rounded-xl border border-border bg-elevated shadow-[var(--shadow-elevated)]';
 
-export const HUD_SELECTION_PANEL_HEADER_CLASS =
-  'border-b border-slate-200 p-2';
+export const HUD_SELECTION_PANEL_HEADER_CLASS = 'border-b border-border p-2';
 
 export const HUD_SELECTION_PANEL_LIST_CLASS = 'max-h-72 overflow-y-auto py-1';
 
 export const HUD_SELECTION_ROW_BASE_CLASS =
-  'flex w-full items-center justify-between px-3.5 py-3 text-left text-sm leading-5 transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-inset';
+  'flex w-full items-center justify-between px-3.5 py-3 text-left text-sm leading-5 transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset';
 
 export const HUD_SELECTION_ROW_DEFAULT_CLASS =
-  'font-normal text-slate-700 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100';
+  'font-normal text-secondary-foreground hover:bg-surface-hover hover:text-foreground active:bg-surface-muted';
 
 export const HUD_SELECTION_ROW_SELECTED_CLASS =
-  'bg-indigo-50/80 font-medium text-slate-900';
+  'bg-primary-subtle font-medium text-foreground';
 
-export const HUD_SELECTION_STATE_ROW_CLASS = 'px-3.5 py-4 text-sm text-slate-500';
+export const HUD_SELECTION_STATE_ROW_CLASS =
+  'px-3.5 py-4 text-sm text-muted-foreground';
 
 export const HUD_SELECTION_STATE_ROW_ERROR_CLASS =
-  'px-3.5 py-4 text-sm text-rose-600';
+  'px-3.5 py-4 text-sm text-destructive-emphasis';
 
 export const HUD_DIVIDER_BASE_CLASS = 'border-t';
-export const HUD_DIVIDER_DEFAULT_TONE_CLASS = 'border-slate-200';
-export const HUD_DIVIDER_SOFT_TONE_CLASS = 'border-slate-100';
+export const HUD_DIVIDER_DEFAULT_TONE_CLASS = 'border-border';
+export const HUD_DIVIDER_SOFT_TONE_CLASS = 'border-border/60';
 export const HUD_DIVIDER_INSET_CLASS = 'mx-2';
 export const HUD_DIVIDER_SPACED_CLASS = 'my-1';
 
 export const HUD_MENU_ITEM_BASE_CLASS =
-  'flex w-full items-center justify-between px-3.5 py-3 text-left text-sm leading-5 transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-inset';
+  'flex w-full items-center justify-between px-3.5 py-3 text-left text-sm leading-5 transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset';
 
 export const HUD_MENU_ITEM_DEFAULT_CLASS =
-  'font-normal text-slate-700 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100';
+  'font-normal text-secondary-foreground hover:bg-surface-hover hover:text-foreground active:bg-surface-muted';
 
 export const HUD_MENU_ITEM_EMPHASIS_CLASS =
-  'font-medium text-slate-800 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100';
+  'font-medium text-secondary-foreground hover:bg-surface-hover hover:text-foreground active:bg-surface-muted';
 
 export const HUD_MENU_ITEM_SELECTED_CLASS =
-  'bg-indigo-50/80 font-medium text-slate-900';
+  'bg-primary-subtle font-medium text-foreground';
 
 export const HUD_MENU_ITEM_ACCENT_CREATE_CLASS =
-  'font-medium text-indigo-600 hover:bg-indigo-50/50 hover:text-indigo-700 active:bg-indigo-100/80';
+  'font-medium text-primary-emphasis hover:bg-primary-subtle hover:text-primary-emphasis active:bg-primary-subtle-hover';
 
 export const HUD_MENU_ITEM_DANGER_CLASS =
-  'font-medium text-rose-600 hover:bg-rose-50/70 hover:text-rose-700 active:bg-rose-100/80';
+  'font-medium text-destructive-emphasis hover:bg-destructive-subtle hover:text-destructive-emphasis active:bg-destructive-subtle';
 
 export const HUD_MENU_ITEM_DISABLED_CLASS =
-  'cursor-not-allowed text-slate-400 hover:bg-transparent hover:text-slate-400';
+  'cursor-not-allowed text-muted-foreground hover:bg-transparent hover:text-muted-foreground';
 export const HUD_MENU_ITEM_HINT_TRIGGER_CLASS =
-  'inline-flex shrink-0 cursor-help items-center justify-center text-slate-400 transition-colors hover:text-slate-500';
+  'inline-flex shrink-0 cursor-help items-center justify-center text-muted-foreground transition-colors hover:text-muted-foreground';
 export const HUD_DISCLOSURE_ROW_BASE_CLASS =
-  'flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-inset disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none';
+  'flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-muted-foreground disabled:shadow-none';
 export const HUD_DISCLOSURE_ROW_DEFAULT_CLASS =
-  'bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100';
+  'bg-card text-secondary-foreground hover:bg-surface-hover hover:text-foreground active:bg-surface-muted';
 export const HUD_DISCLOSURE_ROW_DEFAULT_EXPANDED_CLASS =
-  'bg-indigo-50/70 text-slate-900';
+  'bg-primary-subtle text-foreground';
 export const HUD_DISCLOSURE_ROW_DANGER_CLASS =
-  'bg-white text-rose-700 hover:bg-rose-50/70 hover:text-rose-800 active:bg-rose-100/80';
+  'bg-card text-destructive-emphasis hover:bg-destructive-subtle hover:text-destructive-emphasis active:bg-destructive-subtle';
 export const HUD_DISCLOSURE_ROW_DANGER_EXPANDED_CLASS =
-  'bg-rose-50/80 text-rose-800';
-export const HUD_MENU_ICON_ROW_CLASS =
-  'flex w-full items-stretch';
+  'bg-destructive-subtle text-destructive-emphasis';
+export const HUD_MENU_ICON_ROW_CLASS = 'flex w-full items-stretch';
 export const HUD_MENU_CONTROL_ROW_CLASS = 'w-full px-3.5 py-3';
 export const HUD_MENU_CONTROL_ITEM_CLASS =
   'flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left text-sm leading-5 transition-[background-color,color,box-shadow] duration-150 ease-out';
-export const HUD_MENU_PREFERENCE_GROUP_CLASS =
-  'w-full';
+export const HUD_MENU_PREFERENCE_GROUP_CLASS = 'w-full';
 export const HUD_MENU_PREFERENCE_GROUP_SUMMARY_CLASS =
-  'flex w-full items-center gap-3 px-3.5 py-3 text-left transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-inset';
+  'flex w-full items-center gap-3 px-3.5 py-3 text-left transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset';
 export const HUD_MENU_PREFERENCE_GROUP_SUMMARY_DEFAULT_CLASS =
-  'text-slate-700 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100';
+  'text-secondary-foreground hover:bg-surface-hover hover:text-foreground active:bg-surface-muted';
 export const HUD_MENU_PREFERENCE_GROUP_SUMMARY_EXPANDED_CLASS =
-  'bg-indigo-50/70 text-slate-900 hover:bg-indigo-50/80 active:bg-indigo-100/70';
+  'bg-primary-subtle text-foreground hover:bg-primary-subtle active:bg-primary-subtle-hover';
 export const HUD_MENU_PREFERENCE_GROUP_SUMMARY_DISABLED_CLASS =
-  'cursor-not-allowed text-slate-400 hover:bg-transparent hover:text-slate-400';
-export const HUD_MENU_PREFERENCE_GROUP_BODY_CLASS =
-  'px-3.5 pb-2 pt-0';
+  'cursor-not-allowed text-muted-foreground hover:bg-transparent hover:text-muted-foreground';
+export const HUD_MENU_PREFERENCE_GROUP_BODY_CLASS = 'px-3.5 pb-2 pt-0';
 export const HUD_MENU_PREFERENCE_GROUP_BODY_INSET_SM_CLASS = 'pl-7';
 export const HUD_MENU_PREFERENCE_GROUP_BODY_INSET_MD_CLASS = 'pl-9';
-export const HUD_MENU_PREFERENCE_GROUP_BODY_DENSITY_DEFAULT_CLASS = 'space-y-1.5';
+export const HUD_MENU_PREFERENCE_GROUP_BODY_DENSITY_DEFAULT_CLASS =
+  'space-y-1.5';
 export const HUD_MENU_PREFERENCE_GROUP_BODY_DENSITY_COMPACT_CLASS = 'space-y-1';
 export const HUD_MENU_ICON_BUTTON_BASE_CLASS =
-  'flex min-w-0 flex-1 items-center justify-center px-0 py-3 text-sm transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-inset disabled:cursor-not-allowed';
+  'flex min-w-0 flex-1 items-center justify-center px-0 py-3 text-sm transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:cursor-not-allowed';
 export const HUD_MENU_ICON_BUTTON_DEFAULT_CLASS =
-  'text-slate-600 hover:bg-slate-50 hover:text-slate-800 active:bg-slate-100';
+  'text-secondary-foreground hover:bg-surface-hover hover:text-secondary-foreground active:bg-surface-muted';
 export const HUD_MENU_ICON_BUTTON_WARNING_CLASS =
-  'font-medium text-amber-700 hover:bg-amber-50/70 hover:text-amber-800 active:bg-amber-100/80';
+  'font-medium text-warning-emphasis hover:bg-warning-subtle hover:text-warning-emphasis active:bg-warning-subtle';
 export const HUD_MENU_ICON_BUTTON_DANGER_CLASS =
-  'font-medium text-rose-600 hover:bg-rose-50/70 hover:text-rose-700 active:bg-rose-100/80';
+  'font-medium text-destructive-emphasis hover:bg-destructive-subtle hover:text-destructive-emphasis active:bg-destructive-subtle';
 
 export const HUD_MENU_HEADER_CLASS = 'px-4 pb-3 pt-3';
 export const HUD_MENU_HEADER_TITLE_CLASS =
-  'text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400';
+  'text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground';
 export const HUD_MENU_HEADER_SUBTITLE_CLASS =
-  'mt-1 text-sm leading-5 text-slate-600';
-export const HUD_SUBMENU_PANEL_CLASS =
-  'fixed hidden z-40';
-export const HUD_SUBMENU_TRIGGER_OPEN_CLASS = 'bg-indigo-50 text-slate-800';
+  'mt-1 text-sm leading-5 text-secondary-foreground';
+export const HUD_SUBMENU_PANEL_CLASS = 'fixed hidden z-40';
+export const HUD_SUBMENU_TRIGGER_OPEN_CLASS =
+  'bg-primary-subtle text-secondary-foreground';
 
 export const HUD_PAGE_EYEBROW_CLASS =
-  'mb-2 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400';
+  'mb-2 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground';
 
 export const HUD_PAGE_TITLE_CLASS =
-  'text-[30px] font-semibold leading-none tracking-tight text-slate-900';
+  'text-[30px] font-semibold leading-none tracking-tight text-foreground';
 
 export const HUD_FIELD_CLASS = 'mb-4 space-y-1.5';
 export const HUD_FIELD_LABEL_BASE_CLASS =
   'block text-[12px] font-semibold leading-[1.4] tracking-[0.005em]';
-export const HUD_FIELD_LABEL_DEFAULT_CLASS = 'text-slate-700';
-export const HUD_FIELD_LABEL_MUTED_CLASS = 'text-slate-600';
-export const HUD_FIELD_LABEL_ERROR_CLASS = 'text-rose-700';
-export const HUD_FIELD_LABEL_DISABLED_CLASS = 'text-slate-400';
-export const HUD_FIELD_REQUIRED_MARK_CLASS = 'ml-1 text-rose-400';
-export const HUD_FIELD_HINT_CLASS = 'text-[12px] leading-[1.4] text-slate-500';
+export const HUD_FIELD_LABEL_DEFAULT_CLASS = 'text-secondary-foreground';
+export const HUD_FIELD_LABEL_MUTED_CLASS = 'text-secondary-foreground';
+export const HUD_FIELD_LABEL_ERROR_CLASS = 'text-destructive-emphasis';
+export const HUD_FIELD_LABEL_DISABLED_CLASS = 'text-muted-foreground';
+export const HUD_FIELD_REQUIRED_MARK_CLASS = 'ml-1 text-destructive-emphasis';
+export const HUD_FIELD_HINT_CLASS =
+  'text-[12px] leading-[1.4] text-muted-foreground';
 export const HUD_FIELD_ERROR_CLASS =
-  'text-[12px] font-medium leading-[1.4] text-rose-600';
+  'text-[12px] font-medium leading-[1.4] text-destructive-emphasis';
 
 // Backward-compatible alias.
 export const HUD_FIELD_LABEL_CLASS = `${HUD_FIELD_LABEL_BASE_CLASS} ${HUD_FIELD_LABEL_DEFAULT_CLASS}`;
 
 export const HUD_INPUT_BASE_CLASS =
-  'w-full outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 aria-[invalid=true]:border-rose-300 aria-[invalid=true]:bg-rose-50 aria-[invalid=true]:ring-rose-100';
+  'w-full outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-muted-foreground aria-[invalid=true]:border-destructive-border aria-[invalid=true]:bg-destructive-subtle aria-[invalid=true]:ring-destructive-border';
 
 export const HUD_INPUT_DEFAULT_CLASS =
-  'h-12 rounded-xl border border-slate-200 bg-white px-3.5 text-base leading-6 text-slate-900 placeholder:text-slate-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] hover:border-slate-300 hover:bg-slate-50/40 focus-visible:border-indigo-500 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-300 md:text-sm';
+  'h-12 rounded-xl border border-border bg-card px-3.5 text-base leading-6 text-foreground placeholder:text-muted-foreground shadow-[var(--shadow-inset-highlight)] hover:border-strong-border hover:bg-surface-hover focus-visible:border-ring focus-visible:bg-card focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:text-sm';
 
 export const HUD_INPUT_INLINE_CLASS =
-  'h-[34px] rounded-lg border border-indigo-200/80 bg-indigo-50/70 px-3 text-base font-medium leading-5 text-indigo-700 placeholder:text-indigo-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] hover:border-indigo-300 focus-visible:border-indigo-400 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-200 md:text-sm';
+  'h-[34px] rounded-lg border border-ring bg-primary-subtle px-3 text-base font-medium leading-5 text-primary-emphasis placeholder:text-primary-emphasis shadow-[var(--shadow-inset-highlight)] hover:border-ring focus-visible:border-ring focus-visible:bg-card focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:text-sm';
 
 export const HUD_TEXTAREA_BASE_CLASS =
-  'w-full min-h-[88px] resize-y outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 aria-[invalid=true]:border-rose-300 aria-[invalid=true]:bg-rose-50 aria-[invalid=true]:ring-rose-100';
+  'w-full min-h-[88px] resize-y outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-muted-foreground aria-[invalid=true]:border-destructive-border aria-[invalid=true]:bg-destructive-subtle aria-[invalid=true]:ring-destructive-border';
 
 export const HUD_TEXTAREA_DEFAULT_CLASS =
-  'rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base leading-6 text-slate-900 placeholder:text-slate-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] hover:border-slate-300 hover:bg-slate-50/40 focus-visible:border-indigo-500 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-300 md:text-sm';
+  'rounded-xl border border-border bg-card px-3.5 py-3 text-base leading-6 text-foreground placeholder:text-muted-foreground shadow-[var(--shadow-inset-highlight)] hover:border-strong-border hover:bg-surface-hover focus-visible:border-ring focus-visible:bg-card focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:text-sm';
 
 export const HUD_TEXTAREA_INLINE_CLASS =
-  'rounded-lg border border-indigo-200/80 bg-indigo-50/70 px-3 py-2 text-base font-medium leading-5 text-indigo-700 placeholder:text-indigo-400 hover:border-indigo-300 focus-visible:border-indigo-400 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-200 md:text-sm';
+  'rounded-lg border border-ring bg-primary-subtle px-3 py-2 text-base font-medium leading-5 text-primary-emphasis placeholder:text-primary-emphasis hover:border-ring focus-visible:border-ring focus-visible:bg-card focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:text-sm';
 
 export const HUD_SELECT_BASE_CLASS =
-  'w-full cursor-pointer outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 aria-[invalid=true]:border-rose-300 aria-[invalid=true]:bg-rose-50 aria-[invalid=true]:ring-rose-100';
+  'w-full cursor-pointer outline-none transition-[background-color,border-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-muted-foreground aria-[invalid=true]:border-destructive-border aria-[invalid=true]:bg-destructive-subtle aria-[invalid=true]:ring-destructive-border';
 
 export const HUD_SELECT_DEFAULT_CLASS =
-  'h-12 rounded-xl border border-slate-200 bg-white px-3.5 text-base leading-6 text-slate-900 hover:border-slate-300 focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-300 md:text-sm';
+  'h-12 rounded-xl border border-border bg-card px-3.5 text-base leading-6 text-foreground hover:border-strong-border focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:text-sm';
 
 export const HUD_SELECT_INLINE_CLASS =
-  'h-[34px] rounded-lg border border-indigo-200/80 bg-indigo-50/70 px-3 text-base font-medium leading-5 text-indigo-700 hover:border-indigo-300 focus-visible:border-indigo-400 focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-200 md:text-sm';
+  'h-[34px] rounded-lg border border-ring bg-primary-subtle px-3 text-base font-medium leading-5 text-primary-emphasis hover:border-ring focus-visible:border-ring focus-visible:bg-card focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:text-sm';
 
 export const HUD_SEGMENTED_CONTROL_CLASS =
-  'inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1';
+  'inline-flex items-center gap-1 rounded-lg border border-border bg-card p-1';
 
 export const HUD_SEGMENTED_CONTROL_BARE_CLASS =
   'inline-flex items-center gap-1 rounded-lg border-transparent bg-transparent p-0';
 
 export const HUD_SEGMENTED_ITEM_CLASS =
-  'inline-flex items-center justify-center rounded-md px-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-200';
+  'inline-flex items-center justify-center rounded-md px-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring';
 
 export const HUD_SEGMENTED_ITEM_SM_CLASS = 'h-7 min-w-7 text-xs';
 export const HUD_SEGMENTED_ITEM_MD_CLASS = 'h-8 min-w-8 text-sm';
 export const HUD_SEGMENTED_ITEM_BARE_SM_CLASS = 'h-8 min-w-8 text-xs';
 
-export const HUD_SEGMENTED_ITEM_ACTIVE_CLASS = 'bg-indigo-50 text-indigo-800';
+export const HUD_SEGMENTED_ITEM_ACTIVE_CLASS =
+  'bg-primary-subtle text-primary-emphasis';
 
 export const HUD_SEGMENTED_ITEM_INACTIVE_CLASS =
-  'text-slate-600 hover:bg-slate-50 hover:text-slate-800';
+  'text-secondary-foreground hover:bg-surface-hover hover:text-secondary-foreground';
 
 export const HUD_SEGMENTED_ITEM_DISABLED_CLASS =
-  'cursor-not-allowed text-slate-400 hover:bg-transparent hover:text-slate-400';
+  'cursor-not-allowed text-muted-foreground hover:bg-transparent hover:text-muted-foreground';
 
 export const HUD_SELECTION_CHIP_BASE_CLASS =
-  'inline-flex items-center justify-center rounded-lg transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-300 disabled:cursor-not-allowed disabled:text-slate-400';
+  'inline-flex items-center justify-center rounded-lg transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:cursor-not-allowed disabled:text-muted-foreground';
 
 export const HUD_SELECTION_CHIP_DEFAULT_CLASS = 'h-10 px-3 text-sm font-medium';
 
@@ -223,10 +222,10 @@ export const HUD_SELECTION_CHIP_COMPACT_CLASS =
   'h-9 px-2 text-[11px] font-semibold';
 
 export const HUD_SELECTION_CHIP_SELECTED_CLASS =
-  'data-[selected=true]:bg-indigo-50 data-[selected=true]:text-indigo-700 data-[selected=true]:hover:bg-indigo-100';
+  'data-[selected=true]:bg-primary-subtle data-[selected=true]:text-primary-emphasis data-[selected=true]:hover:bg-primary-subtle-hover';
 
 export const HUD_SELECTION_CHIP_UNSELECTED_CLASS =
-  'bg-transparent text-slate-500 hover:bg-slate-100 hover:text-slate-700';
+  'bg-transparent text-muted-foreground hover:bg-surface-muted hover:text-secondary-foreground';
 
 // Backward-compatible aliases.
 export const HUD_SOFT_TEXT_BUTTON_CLASS = HUD_TEXT_BUTTON_SECONDARY_CLASS;
@@ -292,8 +291,7 @@ export const MENU_ICON_BUTTON_DEFAULT_CLASS =
   HUD_MENU_ICON_BUTTON_DEFAULT_CLASS;
 export const MENU_ICON_BUTTON_WARNING_CLASS =
   HUD_MENU_ICON_BUTTON_WARNING_CLASS;
-export const MENU_ICON_BUTTON_DANGER_CLASS =
-  HUD_MENU_ICON_BUTTON_DANGER_CLASS;
+export const MENU_ICON_BUTTON_DANGER_CLASS = HUD_MENU_ICON_BUTTON_DANGER_CLASS;
 export const SUBMENU_PANEL_CLASS = HUD_SUBMENU_PANEL_CLASS;
 export const SUBMENU_TRIGGER_OPEN_CLASS = HUD_SUBMENU_TRIGGER_OPEN_CLASS;
 export const PAGE_EYEBROW_CLASS = HUD_PAGE_EYEBROW_CLASS;

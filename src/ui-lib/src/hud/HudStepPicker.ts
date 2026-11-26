@@ -31,7 +31,8 @@ function createStepButton(options: {
     title: options.label,
     ariaLabel: options.label,
     iconStrokeWidth: 1.7,
-    className: '!h-8 rounded-none hover:bg-slate-100 active:bg-slate-100',
+    className:
+      '!h-8 rounded-none hover:bg-surface-muted active:bg-surface-muted',
   });
   button.style.width = '24px';
   button.style.minWidth = '24px';
@@ -60,7 +61,7 @@ export function createHudStepPicker(
   const triggerButton = document.createElement('button');
   triggerButton.type = 'button';
   triggerButton.className = [
-    'relative inline-flex h-8 min-w-0 items-center justify-center rounded-sm px-3 text-[12px] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800 active:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300',
+    'relative inline-flex h-8 min-w-0 items-center justify-center rounded-sm px-3 text-[12px] font-medium text-secondary-foreground transition-colors hover:bg-surface-muted hover:text-secondary-foreground active:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
     options.triggerClassName ?? '',
   ]
     .filter(Boolean)

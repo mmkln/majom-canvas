@@ -474,7 +474,9 @@ describe('TimeClusteringRootView', () => {
       store.getSnapshot().clusters.find((cluster) => cluster.id === 'cluster-1')
     ).toBeUndefined();
     expect(
-      parent.querySelector('[data-role="cluster-block"][data-cluster-id="cluster-1"]')
+      parent.querySelector(
+        '[data-role="cluster-block"][data-cluster-id="cluster-1"]'
+      )
     ).toBeNull();
 
     view.unmount();
@@ -627,12 +629,12 @@ describe('TimeClusteringRootView', () => {
   });
 
   it('preserves calendar scroll when creating a cluster from empty space', () => {
-    vi
-      .spyOn(window, 'requestAnimationFrame')
-      .mockImplementation((callback: FrameRequestCallback): number => {
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation(
+      (callback: FrameRequestCallback): number => {
         callback(0);
         return 1;
-      });
+      }
+    );
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
       function mockGetBoundingClientRect(this: HTMLElement): DOMRect {
         if (
@@ -748,7 +750,9 @@ describe('TimeClusteringRootView', () => {
       clientY: 100 + 56 * 7.5,
     });
     parent
-      .querySelector<HTMLButtonElement>('[data-role="calendar-context-create-button"]')
+      .querySelector<HTMLButtonElement>(
+        '[data-role="calendar-context-create-button"]'
+      )
       ?.click();
 
     const createdClusterId = store.getSnapshot().clusters.at(-1)?.id;
@@ -865,7 +869,8 @@ describe('TimeClusteringRootView', () => {
       titleInput.dispatchEvent(new Event('input', { bubbles: true }));
     }
     if (descriptionInput) {
-      descriptionInput.value = 'A longer note that should stay inside the edit modal only.';
+      descriptionInput.value =
+        'A longer note that should stay inside the edit modal only.';
       descriptionInput.dispatchEvent(new Event('input', { bubbles: true }));
     }
     if (startDateInput) {
@@ -1279,7 +1284,7 @@ describe('TimeClusteringRootView', () => {
       '[data-role="day-switch-button"][data-date-key="2026-03-26"]'
     );
     expect(selectedButton).not.toBeNull();
-    expect(selectedButton?.className).toContain('bg-indigo-50');
+    expect(selectedButton?.className).toContain('bg-primary-subtle');
 
     view.unmount();
     store.destroy();
@@ -1305,9 +1310,9 @@ describe('TimeClusteringRootView', () => {
     );
     menuButton?.click();
 
-    const todayAction = Array.from(parent.querySelectorAll<HTMLButtonElement>('button')).find(
-      (button) => button.textContent?.trim() === 'Go to today'
-    );
+    const todayAction = Array.from(
+      parent.querySelectorAll<HTMLButtonElement>('button')
+    ).find((button) => button.textContent?.trim() === 'Go to today');
     todayAction?.click();
 
     expect(store.getSnapshot().selectedDateKey).toBe('2026-03-25');
@@ -1451,9 +1456,9 @@ describe('TimeClusteringRootView', () => {
       weekIndicator?.querySelector('[data-role="current-time-indicator-dot"]')
     ).not.toBeNull();
     expect(
-      weekIndicator
-        ?.querySelector<HTMLElement>('[data-role="current-time-indicator-line"]')
-        ?.style.backgroundSize
+      weekIndicator?.querySelector<HTMLElement>(
+        '[data-role="current-time-indicator-line"]'
+      )?.style.backgroundSize
     ).toBe('20px 2px');
     expect(
       weekIndicator?.querySelector<HTMLElement>(
@@ -1483,7 +1488,7 @@ describe('TimeClusteringRootView', () => {
     expect(todayHeader).toBeDefined();
     expect(
       Array.from(todayHeader?.querySelectorAll('p') ?? []).every((node) =>
-        node.className.includes('text-indigo')
+        node.className.includes('text-primary')
       )
     ).toBe(true);
     expect(
@@ -1502,8 +1507,8 @@ describe('TimeClusteringRootView', () => {
     const mondayColumn = parent.querySelector(
       '[data-role="calendar-day-column"][data-date-key="2026-03-23"]'
     ) as HTMLDivElement | null;
-    expect(todayColumn?.className).toContain('bg-sky-50/40');
-    expect(mondayColumn?.className).toContain('bg-slate-100');
+    expect(todayColumn?.className).toContain('bg-info-subtle/40');
+    expect(mondayColumn?.className).toContain('bg-surface-muted');
 
     view.unmount();
     store.destroy();
@@ -1688,12 +1693,12 @@ describe('TimeClusteringRootView', () => {
   });
 
   it('preserves vertical calendar scroll when toggling between day and week layouts', () => {
-    vi
-      .spyOn(window, 'requestAnimationFrame')
-      .mockImplementation((callback: FrameRequestCallback): number => {
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation(
+      (callback: FrameRequestCallback): number => {
         callback(0);
         return 1;
-      });
+      }
+    );
     const store = new TimeClusteringStore(createRepository(createSnapshot()));
     const { view } = createView(store);
     const parent = document.createElement('div');

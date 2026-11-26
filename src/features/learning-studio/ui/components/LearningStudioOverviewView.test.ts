@@ -91,7 +91,9 @@ describe('LearningStudioOverviewView', () => {
         )
       ).not.toBeNull();
       expect(
-        pageMeta?.querySelector('[data-role="learning-studio-overview-publish"]')
+        pageMeta?.querySelector(
+          '[data-role="learning-studio-overview-publish"]'
+        )
       ).not.toBeNull();
       expect(
         view.element.querySelector(
@@ -203,10 +205,14 @@ describe('LearningStudioOverviewView', () => {
     expect(nextStepTitle?.textContent).toContain('Continue building');
     expect(readiness?.contains(nextStep)).toBe(true);
     expect(
-      view.element.querySelector('[data-role="learning-studio-overview-audience-input"]')
+      view.element.querySelector(
+        '[data-role="learning-studio-overview-audience-input"]'
+      )
     ).toBeNull();
     expect(
-      view.element.querySelector('[data-role="learning-studio-overview-outcomes-input"]')
+      view.element.querySelector(
+        '[data-role="learning-studio-overview-outcomes-input"]'
+      )
     ).toBeNull();
     expect(courseTitle?.textContent).toContain('Systems Thinking');
     expect(courseDescription?.textContent).toContain('A short course.');
@@ -216,7 +222,7 @@ describe('LearningStudioOverviewView', () => {
       )?.textContent
     ).toContain('Last updated');
     expect(moduleRows).toHaveLength(2);
-    expect(firstModuleRow?.className).toContain('hover:bg-slate-50');
+    expect(firstModuleRow?.className).toContain('hover:bg-surface-hover');
     expect(firstModuleStatus?.textContent).toBe('Needs lessons');
     expect(firstModuleOrder?.textContent).toBe('01');
 
@@ -325,7 +331,7 @@ describe('LearningStudioOverviewView', () => {
     ).toBe('Ready');
     expect(nextStep).not.toBeNull();
     expect(readiness?.contains(nextStep)).toBe(true);
-    expect(nextStep?.className).toContain('bg-white/10');
+    expect(nextStep?.className).toContain('bg-card/10');
 
     if (!nextStep) {
       throw new Error('Expected readiness next-step CTA.');

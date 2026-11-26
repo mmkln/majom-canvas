@@ -1,4 +1,7 @@
-import { createIcon, type IconName } from '../../../../../ui-lib/src/hud/icons.ts';
+import {
+  createIcon,
+  type IconName,
+} from '../../../../../ui-lib/src/hud/icons.ts';
 
 type TextFieldOptions = {
   value: string;
@@ -26,12 +29,14 @@ export function TextField(options: TextFieldOptions): HTMLLabelElement {
   const rounded = options.rounded ?? 'full';
   field.className = [
     'group flex min-w-[220px] flex-1 items-center transition-[background-color,color] duration-150',
-    size === 'sm' ? 'gap-2.5 px-3.5 py-2.5 md:max-w-[360px]' : 'gap-3 px-4 py-3 md:max-w-[420px]',
+    size === 'sm'
+      ? 'gap-2.5 px-3.5 py-2.5 md:max-w-[360px]'
+      : 'gap-3 px-4 py-3 md:max-w-[420px]',
     rounded === 'full' ? 'rounded-full' : 'rounded-[16px]',
     tone === 'muted'
       ? options.quietUntilFocus
-        ? 'bg-slate-50 focus-within:bg-slate-100'
-        : 'bg-slate-100'
+        ? 'bg-surface-hover focus-within:bg-surface-muted'
+        : 'bg-surface-muted'
       : 'bg-transparent',
     options.className ?? '',
   ]
@@ -47,8 +52,8 @@ export function TextField(options: TextFieldOptions): HTMLLabelElement {
         });
   if (icon) {
     const iconClassName = [
-      'shrink-0 text-slate-400 transition-colors duration-150',
-      options.quietUntilFocus ? 'group-focus-within:text-slate-500' : '',
+      'shrink-0 text-muted-foreground transition-colors duration-150',
+      options.quietUntilFocus ? 'group-focus-within:text-muted-foreground' : '',
       options.iconClassName ?? '',
     ]
       .join(' ')
@@ -63,8 +68,10 @@ export function TextField(options: TextFieldOptions): HTMLLabelElement {
   input.placeholder = options.placeholder;
   input.setAttribute('aria-label', options.ariaLabel);
   input.className = [
-    'min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none',
-    options.quietUntilFocus ? 'placeholder:text-slate-300' : 'placeholder:text-slate-400',
+    'min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none',
+    options.quietUntilFocus
+      ? 'placeholder:text-muted-foreground'
+      : 'placeholder:text-muted-foreground',
     options.inputClassName ?? '',
   ]
     .join(' ')

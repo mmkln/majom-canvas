@@ -37,18 +37,18 @@ const NOTIFICATION_TONE: Record<
 > = {
   success: {
     icon: 'check-circle',
-    iconClassName: 'text-emerald-600',
-    progressClassName: 'bg-emerald-500',
+    iconClassName: 'text-success-emphasis',
+    progressClassName: 'bg-success',
   },
   error: {
     icon: 'x-mark',
-    iconClassName: 'text-rose-600',
-    progressClassName: 'bg-rose-500',
+    iconClassName: 'text-destructive-emphasis',
+    progressClassName: 'bg-destructive-hover',
   },
   info: {
     icon: 'exclamation-circle',
-    iconClassName: 'text-sky-600',
-    progressClassName: 'bg-sky-500',
+    iconClassName: 'text-info-emphasis',
+    progressClassName: 'bg-info',
   },
 };
 
@@ -118,12 +118,13 @@ export class Notification extends Component<NotificationProps> {
     const hiddenClasses =
       'translate-x-2 opacity-0 transition duration-200 ease-out motion-reduce:translate-x-0 motion-reduce:transition-none';
     const base =
-      'pointer-events-auto relative flex items-start gap-3 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 text-slate-700 shadow-[0_14px_32px_rgba(15,23,42,0.14)]';
+      'pointer-events-auto relative flex items-start gap-3 overflow-hidden rounded-2xl border border-border bg-card p-4 text-secondary-foreground shadow-[var(--shadow-elevated)]';
     note.className = twMerge(base, className, hiddenClasses);
 
     // Progress bar
     const barWrap = document.createElement('div');
-    barWrap.className = 'absolute bottom-0 left-0 h-1 w-full bg-slate-200/80';
+    barWrap.className =
+      'absolute bottom-0 left-0 h-1 w-full bg-surface-active/80';
     const bar = document.createElement('div');
     // Progress bar filler
     bar.className = twMerge('progress-bar h-full', tone.progressClassName);
@@ -154,7 +155,7 @@ export class Notification extends Component<NotificationProps> {
     const btnEl = document.createElement('button');
     btnEl.type = 'button';
     btnEl.className =
-      'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-1';
+      'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-surface-muted hover:text-secondary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1';
     btnEl.setAttribute('data-toast-dismiss', 'true');
     btnEl.setAttribute('aria-label', 'Dismiss notification');
     const closeIcon = createIcon('x-mark', { size: 14, strokeWidth: 1.9 });

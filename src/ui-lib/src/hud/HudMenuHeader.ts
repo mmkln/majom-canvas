@@ -15,7 +15,8 @@ export function createHudMenuHeader(
 ): HTMLDivElement {
   const header = document.createElement('div');
   header.setAttribute('data-component', 'HudMenuHeader');
-  header.className = `${HUD_MENU_HEADER_CLASS} ${options.className ?? ''}`.trim();
+  header.className =
+    `${HUD_MENU_HEADER_CLASS} ${options.className ?? ''}`.trim();
 
   const title = document.createElement('p');
   title.className = HUD_MENU_HEADER_TITLE_CLASS;

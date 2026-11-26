@@ -30,14 +30,14 @@ export class AiAssistantMarkdownRenderer {
       p.style.margin = '0';
       p.style.fontSize = '14px';
       p.style.lineHeight = '1.6';
-      p.style.color = '#0f172a';
+      p.style.color = 'var(--text-primary)';
     });
 
     root.querySelectorAll('h1, h2, h3').forEach((element) => {
       const heading = element as HTMLElement;
       heading.style.margin = '0';
       heading.style.fontWeight = '600';
-      heading.style.color = '#0f172a';
+      heading.style.color = 'var(--text-primary)';
       heading.style.lineHeight = '1.25';
     });
 
@@ -69,8 +69,8 @@ export class AiAssistantMarkdownRenderer {
       pre.style.margin = '0';
       pre.style.padding = '10px 12px';
       pre.style.borderRadius = '12px';
-      pre.style.background = '#0f172a';
-      pre.style.color = '#e2e8f0';
+      pre.style.background = 'var(--text-primary)';
+      pre.style.color = 'var(--border-default)';
       pre.style.overflowX = 'auto';
       pre.style.fontSize = '13px';
       pre.style.lineHeight = '1.55';
@@ -81,8 +81,9 @@ export class AiAssistantMarkdownRenderer {
       if (code.parentElement?.tagName === 'PRE') return;
       code.style.padding = '1px 5px';
       code.style.borderRadius = '6px';
-      code.style.background = 'rgba(226, 232, 240, 0.8)';
-      code.style.color = '#0f172a';
+      code.style.background =
+        'color-mix(in srgb, var(--border-default) 80%, transparent)';
+      code.style.color = 'var(--text-primary)';
       code.style.fontSize = '13px';
       code.style.fontFamily =
         'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
@@ -92,13 +93,14 @@ export class AiAssistantMarkdownRenderer {
       const blockquote = element as HTMLQuoteElement;
       blockquote.style.margin = '0';
       blockquote.style.padding = '2px 0 2px 12px';
-      blockquote.style.borderLeft = '2px solid rgba(148, 163, 184, 0.55)';
-      blockquote.style.color = '#475569';
+      blockquote.style.borderLeft =
+        '2px solid color-mix(in srgb, var(--text-muted) 55%, transparent)';
+      blockquote.style.color = 'var(--text-secondary)';
     });
 
     root.querySelectorAll('a').forEach((element) => {
       const link = element as HTMLAnchorElement;
-      link.style.color = '#4338ca';
+      link.style.color = 'var(--interactive-primary-active)';
       link.style.textDecoration = 'underline';
       link.target = '_blank';
       link.rel = 'noreferrer noopener';
@@ -110,14 +112,16 @@ export class AiAssistantMarkdownRenderer {
       table.style.borderCollapse = 'separate';
       table.style.borderSpacing = '0';
       table.style.fontSize = '13px';
-      table.style.border = '1px solid rgba(226, 232, 240, 0.82)';
+      table.style.border =
+        '1px solid color-mix(in srgb, var(--border-default) 82%, transparent)';
       table.style.borderRadius = '12px';
-      table.style.background = 'rgba(255, 255, 255, 0.98)';
+      table.style.background =
+        'color-mix(in srgb, var(--surface-base) 98%, transparent)';
     });
 
     root.querySelectorAll('thead').forEach((element) => {
       (element as HTMLTableSectionElement).style.background =
-        'rgba(248, 250, 252, 0.96)';
+        'color-mix(in srgb, var(--surface-hover) 96%, transparent)';
     });
 
     root.querySelectorAll('th').forEach((element) => {
@@ -127,8 +131,9 @@ export class AiAssistantMarkdownRenderer {
       cell.style.fontSize = '12px';
       cell.style.fontWeight = '600';
       cell.style.lineHeight = '1.4';
-      cell.style.color = '#475569';
-      cell.style.borderBottom = '1px solid rgba(226, 232, 240, 0.82)';
+      cell.style.color = 'var(--text-secondary)';
+      cell.style.borderBottom =
+        '1px solid color-mix(in srgb, var(--border-default) 82%, transparent)';
     });
 
     root.querySelectorAll('td').forEach((element) => {
@@ -137,8 +142,9 @@ export class AiAssistantMarkdownRenderer {
       cell.style.textAlign = 'left';
       cell.style.fontSize = '13px';
       cell.style.lineHeight = '1.5';
-      cell.style.color = '#0f172a';
-      cell.style.borderBottom = '1px solid rgba(226, 232, 240, 0.72)';
+      cell.style.color = 'var(--text-primary)';
+      cell.style.borderBottom =
+        '1px solid color-mix(in srgb, var(--border-default) 72%, transparent)';
     });
 
     root.querySelectorAll('tbody tr:last-child td').forEach((element) => {
@@ -149,7 +155,8 @@ export class AiAssistantMarkdownRenderer {
       const hr = element as HTMLHRElement;
       hr.style.width = '100%';
       hr.style.border = 'none';
-      hr.style.borderTop = '1px solid rgba(226, 232, 240, 0.9)';
+      hr.style.borderTop =
+        '1px solid color-mix(in srgb, var(--border-default) 90%, transparent)';
       hr.style.margin = '4px 0';
     });
   }

@@ -297,7 +297,7 @@ export class GoalDetailsModal {
     });
     storiesToggleButton.setAttribute('data-goal-stories-toggle', 'true');
     const headerDivider = document.createElement('div');
-    headerDivider.className = 'h-5 w-px shrink-0 bg-slate-200';
+    headerDivider.className = 'h-5 w-px shrink-0 bg-surface-active';
     headerDivider.setAttribute('aria-hidden', 'true');
     if (closeButton) {
       actions.insertBefore(storiesToggleButton, closeButton);
@@ -365,7 +365,7 @@ export class GoalDetailsModal {
     formLayout.appendChild(formContent);
 
     const storiesDivider = document.createElement('div');
-    storiesDivider.className = 'hidden h-full w-px bg-slate-200 md:block';
+    storiesDivider.className = 'hidden h-full w-px bg-surface-active md:block';
 
     const goalStoriesPanel = this.buildGoalStoriesPanel(
       () => {
@@ -388,7 +388,7 @@ export class GoalDetailsModal {
     );
 
     const tasksDivider = document.createElement('div');
-    tasksDivider.className = 'hidden h-full w-px bg-slate-200 md:block';
+    tasksDivider.className = 'hidden h-full w-px bg-surface-active md:block';
 
     const goalStoryTasksPanel = this.buildGoalStoryTasksPanel(() => {
       selectedStory = null;
@@ -635,7 +635,7 @@ export class GoalDetailsModal {
     };
 
     const formActions = document.createElement('div');
-    formActions.className = 'shrink-0 border-t border-slate-200';
+    formActions.className = 'shrink-0 border-t border-border';
     formActions.setAttribute('data-goal-form-actions', 'true');
 
     const formActionsInner = document.createElement('div');
@@ -762,7 +762,7 @@ export class GoalDetailsModal {
     });
 
     const title = document.createElement('h3');
-    title.className = 'text-sm font-semibold text-slate-900';
+    title.className = 'text-sm font-semibold text-foreground';
     title.textContent = this.t('planningDetails.goal.stories.title');
 
     const headerActions = document.createElement('div');
@@ -775,7 +775,7 @@ export class GoalDetailsModal {
       title: this.t('planningDetails.goal.stories.create'),
       ariaLabel: this.t('planningDetails.goal.stories.create'),
       className:
-        '!h-8 !px-2.5 inline-flex items-center gap-1.5 whitespace-nowrap text-slate-500 hover:text-slate-700',
+        '!h-8 !px-2.5 inline-flex items-center gap-1.5 whitespace-nowrap text-muted-foreground hover:text-secondary-foreground',
       onClick: () => {
         onCreateStory();
       },
@@ -784,7 +784,7 @@ export class GoalDetailsModal {
       size: 14,
       strokeWidth: 1.9,
     });
-    createStoryIcon.className.baseVal = 'shrink-0 text-slate-500';
+    createStoryIcon.className.baseVal = 'shrink-0 text-muted-foreground';
     createStoryIcon.setAttribute('aria-hidden', 'true');
     createStoryButton.prepend(createStoryIcon);
     createStoryButton.setAttribute('data-goal-stories-create', 'true');
@@ -861,7 +861,7 @@ export class GoalDetailsModal {
 
           const storyTitle = document.createElement('div');
           storyTitle.className =
-            'min-w-0 truncate text-sm font-medium leading-5 text-slate-800';
+            'min-w-0 truncate text-sm font-medium leading-5 text-foreground';
           storyTitle.textContent = story.title;
           storyTitle.title = story.title;
 
@@ -979,11 +979,11 @@ export class GoalDetailsModal {
     });
 
     const title = document.createElement('h3');
-    title.className = 'text-sm font-semibold text-slate-900';
+    title.className = 'text-sm font-semibold text-foreground';
     title.textContent = this.t('planningDetails.goal.tasks.title');
 
     const storyTitle = document.createElement('p');
-    storyTitle.className = 'min-w-0 truncate text-xs text-slate-500';
+    storyTitle.className = 'min-w-0 truncate text-xs text-muted-foreground';
 
     const titleStack = document.createElement('div');
     titleStack.className = 'flex min-w-0 flex-col';
@@ -1038,7 +1038,7 @@ export class GoalDetailsModal {
 
           const taskTitle = document.createElement('div');
           taskTitle.className =
-            'min-w-0 truncate text-sm font-medium leading-5 text-slate-800';
+            'min-w-0 truncate text-sm font-medium leading-5 text-foreground';
           taskTitle.textContent = task.title;
           taskTitle.title = task.title;
 
@@ -1135,7 +1135,7 @@ export class GoalDetailsModal {
     onDeleteRelation: (item: RelatedGoalListItem) => Promise<void>
   ): RelatedGoalsSectionController {
     const element = document.createElement('section');
-    element.className = 'border-t border-slate-200 pt-4';
+    element.className = 'border-t border-border pt-4';
     element.setAttribute('data-goal-related-goals', 'true');
     const rowMenus: AnchoredMenu[] = [];
 
@@ -1149,11 +1149,11 @@ export class GoalDetailsModal {
       size: 14,
       strokeWidth: 1.9,
     });
-    titleIcon.className.baseVal = 'shrink-0 text-slate-500';
+    titleIcon.className.baseVal = 'shrink-0 text-muted-foreground';
     titleIcon.setAttribute('aria-hidden', 'true');
 
     const title = document.createElement('h3');
-    title.className = 'text-sm font-semibold text-slate-900';
+    title.className = 'text-sm font-semibold text-foreground';
     title.setAttribute('data-goal-related-goals-title', 'true');
     titleWrap.append(titleIcon, title);
 
@@ -1164,7 +1164,7 @@ export class GoalDetailsModal {
       title: this.t('planningDetails.goal.relatedGoals.add'),
       ariaLabel: this.t('planningDetails.goal.relatedGoals.add'),
       className:
-        '!h-8 !px-2.5 inline-flex items-center gap-1.5 whitespace-nowrap text-slate-500 hover:text-slate-700',
+        '!h-8 !px-2.5 inline-flex items-center gap-1.5 whitespace-nowrap text-muted-foreground hover:text-secondary-foreground',
       onClick: () => {
         onAddRelation();
       },
@@ -1173,7 +1173,7 @@ export class GoalDetailsModal {
       size: 14,
       strokeWidth: 1.9,
     });
-    addRelationIcon.className.baseVal = 'shrink-0 text-slate-500';
+    addRelationIcon.className.baseVal = 'shrink-0 text-muted-foreground';
     addRelationIcon.setAttribute('aria-hidden', 'true');
     addRelationButton.prepend(addRelationIcon);
     addRelationButton.setAttribute('data-goal-related-goals-add', 'true');
@@ -1204,7 +1204,7 @@ export class GoalDetailsModal {
       items.forEach((item) => {
         const row = document.createElement('div');
         row.className =
-          'group flex items-center gap-2 rounded-lg px-3 py-2 ring-1 ring-inset ring-slate-200/80 transition-[background-color,box-shadow,border-color] bg-slate-50/70 hover:bg-white hover:ring-slate-300';
+          'group flex items-center gap-2 rounded-lg px-3 py-2 ring-1 ring-inset ring-ring/80 transition-[background-color,box-shadow,border-color] bg-surface-hover/70 hover:bg-card hover:ring-ring';
         row.setAttribute('data-goal-related-goal-item', 'true');
 
         const contentStack = document.createElement('div');
@@ -1212,7 +1212,7 @@ export class GoalDetailsModal {
 
         const goalTitle = document.createElement('div');
         goalTitle.className =
-          'min-w-0 truncate text-sm font-medium leading-5 text-slate-800';
+          'min-w-0 truncate text-sm font-medium leading-5 text-foreground';
         goalTitle.textContent = item.title;
         goalTitle.title = item.title;
 
@@ -1317,7 +1317,7 @@ export class GoalDetailsModal {
           value: 'lowest',
           label: this.t('priority.lowest'),
           icon: 'chevron-double-down',
-          iconColorClassName: 'text-sky-500',
+          iconColorClassName: 'text-info-emphasis',
           title: this.t('planningDetails.priority.lowestTitle'),
         },
         {
@@ -1325,7 +1325,7 @@ export class GoalDetailsModal {
           value: 'low',
           label: this.t('priority.low'),
           icon: 'chevron-down',
-          iconColorClassName: 'text-sky-500',
+          iconColorClassName: 'text-info-emphasis',
           title: this.t('planningDetails.priority.lowTitle'),
         },
         {
@@ -1341,7 +1341,7 @@ export class GoalDetailsModal {
           value: 'high',
           label: this.t('priority.high'),
           icon: 'chevron-up',
-          iconColorClassName: 'text-red-500',
+          iconColorClassName: 'text-destructive-emphasis',
           title: this.t('planningDetails.priority.highTitle'),
         },
         {
@@ -1349,7 +1349,7 @@ export class GoalDetailsModal {
           value: 'highest',
           label: this.t('priority.highest'),
           icon: 'chevron-double-up',
-          iconColorClassName: 'text-red-500',
+          iconColorClassName: 'text-destructive-emphasis',
           title: this.t('planningDetails.priority.highestTitle'),
         },
       ],
@@ -1791,7 +1791,7 @@ export class GoalDetailsModal {
     titleElement: HTMLHeadingElement
   ): void {
     titleElement.className =
-      'min-w-0 truncate text-base font-semibold leading-6 tracking-tight text-slate-900';
+      'min-w-0 truncate text-base font-semibold leading-6 tracking-tight text-foreground';
     titleElement.title = titleElement.textContent ?? '';
 
     const titleRow = document.createElement('div');
@@ -1816,7 +1816,7 @@ export class GoalDetailsModal {
       tone: 'text',
       size: 'sm',
       className:
-        '!h-9 !px-2.5 inline-flex items-center gap-2 whitespace-nowrap text-slate-600',
+        '!h-9 !px-2.5 inline-flex items-center gap-2 whitespace-nowrap text-secondary-foreground',
       ariaLabel: this.t('planningDetails.goal.stories.toggle'),
       onClick: () => {
         options.onToggle();
@@ -1835,7 +1835,7 @@ export class GoalDetailsModal {
       size: 15,
       strokeWidth: 1.9,
     });
-    icon.className.baseVal = 'shrink-0 text-slate-500';
+    icon.className.baseVal = 'shrink-0 text-muted-foreground';
     icon.setAttribute('aria-hidden', 'true');
 
     const label = document.createElement('span');
@@ -1922,7 +1922,7 @@ export class GoalDetailsModal {
       name: 'edit' | 'map-pin' | 'slash'
     ): SVGSVGElement => {
       const icon = createIcon(name, { size: 14, strokeWidth: 1.8 });
-      icon.classList.add('shrink-0', 'text-slate-500');
+      icon.classList.add('shrink-0', 'text-muted-foreground');
       icon.setAttribute('aria-hidden', 'true');
       return icon;
     };
@@ -2033,7 +2033,7 @@ export class GoalDetailsModal {
     });
     icon.classList.add(
       'shrink-0',
-      iconSpec?.iconColorClassName ?? 'text-slate-500'
+      iconSpec?.iconColorClassName ?? 'text-muted-foreground'
     );
     icon.setAttribute('aria-hidden', 'true');
 
@@ -2063,7 +2063,7 @@ export class GoalDetailsModal {
     const button = document.createElement('button');
     button.type = 'button';
     button.className =
-      'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-slate-200/80 bg-white px-2.5 text-[11px] font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300';
+      'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-border/80 bg-card px-2.5 text-[11px] font-medium text-secondary-foreground transition-colors hover:border-strong-border hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
     button.setAttribute(
       'title',
       this.t('planningDetails.goal.relatedGoals.changeRelationFor', {
@@ -2104,7 +2104,7 @@ export class GoalDetailsModal {
       size: 12,
       strokeWidth: 1.9,
     });
-    chevron.classList.add('shrink-0', 'text-slate-400');
+    chevron.classList.add('shrink-0', 'text-muted-foreground');
     chevron.setAttribute('aria-hidden', 'true');
 
     button.append(leadingIcon, label, chevron);
@@ -2229,7 +2229,7 @@ export class GoalDetailsModal {
       size: 14,
       strokeWidth: 1.8,
     });
-    deleteIcon.classList.add('shrink-0', 'text-rose-600');
+    deleteIcon.classList.add('shrink-0', 'text-destructive-emphasis');
     deleteIcon.setAttribute('aria-hidden', 'true');
 
     const deleteItem = createDropdownItem({
@@ -2273,39 +2273,45 @@ export class GoalDetailsModal {
 
   private getPriorityChipPalette(priority: UiPriority): string {
     if (priority === 'highest' || priority === 'high') {
-      return 'border-rose-200/80 bg-rose-50 text-rose-700';
+      return 'border-destructive-border/80 bg-destructive-subtle text-destructive-emphasis';
     }
     if (priority === 'medium') {
       return 'border-orange-200/80 bg-orange-50 text-orange-700';
     }
     if (priority === 'low') {
-      return 'border-emerald-200/80 bg-emerald-50 text-emerald-700';
+      return 'border-success-border/80 bg-success-subtle text-success-emphasis';
     }
     if (priority === 'lowest') {
-      return 'border-teal-200/80 bg-teal-50 text-teal-700';
+      return 'border-success-border/80 bg-success-subtle text-success-emphasis';
     }
-    return 'border-slate-200/80 bg-white text-slate-600';
+    return 'border-border/80 bg-card text-secondary-foreground';
   }
 
   private getPriorityIconSpec(
     priority: UiPriority
   ): { icon: IconName; iconColorClassName: string } | null {
     if (priority === 'highest') {
-      return { icon: 'chevron-double-up', iconColorClassName: 'text-red-500' };
+      return {
+        icon: 'chevron-double-up',
+        iconColorClassName: 'text-destructive-emphasis',
+      };
     }
     if (priority === 'high') {
-      return { icon: 'chevron-up', iconColorClassName: 'text-red-500' };
+      return {
+        icon: 'chevron-up',
+        iconColorClassName: 'text-destructive-emphasis',
+      };
     }
     if (priority === 'medium') {
       return { icon: 'bars-2', iconColorClassName: 'text-orange-500' };
     }
     if (priority === 'low') {
-      return { icon: 'chevron-down', iconColorClassName: 'text-sky-500' };
+      return { icon: 'chevron-down', iconColorClassName: 'text-info-emphasis' };
     }
     if (priority === 'lowest') {
       return {
         icon: 'chevron-double-down',
-        iconColorClassName: 'text-sky-500',
+        iconColorClassName: 'text-info-emphasis',
       };
     }
     return null;

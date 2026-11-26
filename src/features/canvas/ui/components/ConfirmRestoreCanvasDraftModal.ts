@@ -58,7 +58,7 @@ export function confirmRestoreCanvasDraftModal(
     );
 
     const message = document.createElement('p');
-    message.className = 'text-sm leading-relaxed text-slate-600';
+    message.className = 'text-sm leading-relaxed text-secondary-foreground';
     message.id = `confirm-restore-canvas-draft-message-${Math.random().toString(36).slice(2, 9)}`;
     container.setAttribute('aria-describedby', message.id);
     message.textContent = options.hasCanvasMetaChanges
@@ -68,7 +68,7 @@ export function confirmRestoreCanvasDraftModal(
 
     if (options.savedAt) {
       const note = document.createElement('p');
-      note.className = 'mt-3 text-xs text-slate-500';
+      note.className = 'mt-3 text-xs text-muted-foreground';
       note.textContent = `Unsaved changes were last saved on ${formatCanvasDraftSavedAt(options.savedAt)}.`;
       body.appendChild(note);
     }

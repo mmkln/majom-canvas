@@ -44,11 +44,11 @@ const HABIT_PRIORITY_ICON_MAP: Record<
   highest: 'chevron-double-up',
 };
 const HABIT_PRIORITY_ICON_TONE_CLASS: Record<UiPriority, string> = {
-  lowest: 'text-sky-500',
-  low: 'text-sky-500',
+  lowest: 'text-info-emphasis',
+  low: 'text-info-emphasis',
   medium: 'text-orange-500',
-  high: 'text-red-500',
-  highest: 'text-red-500',
+  high: 'text-destructive-emphasis',
+  highest: 'text-destructive-emphasis',
 };
 export type HabitDay = {
   date: Date;
@@ -117,13 +117,14 @@ export class HabitTrackerTable {
     this.i18n = i18n;
     this.element = document.createElement('div');
     this.element.className =
-      'w-full overflow-auto rounded-xl border border-slate-200/80 bg-white';
+      'w-full overflow-auto rounded-xl border border-border/80 bg-card';
     this.element.style.position = 'relative';
     this.element.style.maxHeight = 'min(56vh, 34rem)';
     this.element.style.overscrollBehavior = 'contain';
 
     this.table = document.createElement('table');
-    this.table.className = 'min-w-[940px] w-full border-separate border-spacing-0';
+    this.table.className =
+      'min-w-[940px] w-full border-separate border-spacing-0';
     this.table.style.position = 'relative';
     this.table.style.zIndex = '1';
 
@@ -138,7 +139,9 @@ export class HabitTrackerTable {
     this.lastOptions = options;
     if (
       this.editingHabitUuid &&
-      !options.rows.some((row) => this.getHabitRef(row.habit) === this.editingHabitUuid)
+      !options.rows.some(
+        (row) => this.getHabitRef(row.habit) === this.editingHabitUuid
+      )
     ) {
       this.editingHabitUuid = null;
       this.focusEditHabitUuid = null;
@@ -162,20 +165,22 @@ export class HabitTrackerTable {
 
     const headRow = document.createElement('tr');
     const headerCellBaseClass =
-      'h-11 border-b border-slate-200/80 px-3 py-1.5 align-middle text-[12px] font-semibold leading-[1.35] text-slate-600';
-    const stickyLeftHeaderClass = 'sticky left-0 top-0 z-20 bg-slate-50';
+      'h-11 border-b border-border/80 px-3 py-1.5 align-middle text-[12px] font-semibold leading-[1.35] text-secondary-foreground';
+    const stickyLeftHeaderClass = 'sticky left-0 top-0 z-20 bg-surface-hover';
     const stickyRightHeaderClass =
-      'sticky right-0 top-0 z-20 bg-slate-50 text-center';
+      'sticky right-0 top-0 z-20 bg-surface-hover text-center';
 
     const priorityHead = document.createElement('th');
     priorityHead.setAttribute('scope', 'col');
-    priorityHead.className =
-      `${headerCellBaseClass} ${stickyLeftHeaderClass} w-[44px] text-center`;
+    priorityHead.className = `${headerCellBaseClass} ${stickyLeftHeaderClass} w-[44px] text-center`;
     const prioritySortButton = document.createElement('button');
     prioritySortButton.type = 'button';
     prioritySortButton.className =
-      'inline-flex items-center justify-center rounded-md p-1.5 text-[12px] font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80';
-    prioritySortButton.setAttribute('aria-label', this.i18n.t('habits.priority'));
+      'inline-flex items-center justify-center rounded-md p-1.5 text-[12px] font-semibold text-secondary-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/80';
+    prioritySortButton.setAttribute(
+      'aria-label',
+      this.i18n.t('habits.priority')
+    );
     prioritySortButton.title = this.i18n.t('habits.priority');
     const prioritySortIcon = createIcon(
       this.getPrioritySortIconName(
@@ -189,7 +194,9 @@ export class HabitTrackerTable {
     );
     prioritySortIcon.classList.add(
       'shrink-0',
-      options.sortMode === 'priority' ? 'text-indigo-600' : 'text-slate-400'
+      options.sortMode === 'priority'
+        ? 'text-primary-emphasis'
+        : 'text-muted-foreground'
     );
     prioritySortButton.append(prioritySortIcon);
     prioritySortButton.addEventListener('click', options.onTogglePrioritySort);
@@ -197,7 +204,7 @@ export class HabitTrackerTable {
     headRow.appendChild(priorityHead);
 
     const titleHead = document.createElement('th');
-    titleHead.className = `${headerCellBaseClass} sticky top-0 z-20 bg-slate-50 text-left`;
+    titleHead.className = `${headerCellBaseClass} sticky top-0 z-20 bg-surface-hover text-left`;
     titleHead.style.left = '44px';
     titleHead.setAttribute('scope', 'col');
     titleHead.textContent = this.i18n.t('habits.table.routine');
@@ -208,22 +215,23 @@ export class HabitTrackerTable {
       const th = document.createElement('th');
       th.setAttribute('scope', 'col');
       th.className = `${headerCellBaseClass} sticky top-0 z-20 text-center ${
-        day.key === todayKey ? 'bg-indigo-50' : 'bg-slate-50'
+        day.key === todayKey ? 'bg-primary-subtle' : 'bg-surface-hover'
       }`;
       const trigger = document.createElement('button');
       trigger.type = 'button';
       trigger.className =
-        'flex w-full flex-col items-center rounded-md px-1 py-0.5 text-center transition-colors hover:bg-slate-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80';
+        'flex w-full flex-col items-center rounded-md px-1 py-0.5 text-center transition-colors hover:bg-surface-muted/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/80';
       trigger.dataset.habitDayOpen = day.key;
       trigger.setAttribute('aria-label', `${day.dayLabel} ${day.shortLabel}`);
       trigger.addEventListener('click', () => {
         options.onOpenDay(day);
       });
       const dayLabel = document.createElement('div');
-      dayLabel.className = 'text-[12px] font-semibold text-slate-600';
+      dayLabel.className =
+        'text-[12px] font-semibold text-secondary-foreground';
       dayLabel.textContent = day.dayLabel;
       const shortLabel = document.createElement('div');
-      shortLabel.className = 'text-[12px] font-normal text-slate-500';
+      shortLabel.className = 'text-[12px] font-normal text-muted-foreground';
       shortLabel.textContent = day.shortLabel;
       trigger.append(dayLabel, shortLabel);
       th.appendChild(trigger);
@@ -247,12 +255,12 @@ export class HabitTrackerTable {
     this.tbody.replaceChildren();
     const streakRows: StreakRowOverlayMeta[] = [];
     const rowCellStateClass =
-      'transition-colors group-hover:bg-slate-50/70 group-focus-within:bg-slate-50/90';
-    const stickyPriorityCellClass = 'sticky left-0 z-10 bg-white';
-    const stickyTitleCellClass = 'sticky z-10 bg-white';
-    const stickyRightCellClass = 'sticky right-0 z-10 bg-white';
+      'transition-colors group-hover:bg-surface-hover/70 group-focus-within:bg-surface-hover/90';
+    const stickyPriorityCellClass = 'sticky left-0 z-10 bg-card';
+    const stickyTitleCellClass = 'sticky z-10 bg-card';
+    const stickyRightCellClass = 'sticky right-0 z-10 bg-card';
     const stickyRowCellStateClass =
-      'transition-colors group-hover:bg-slate-50 group-focus-within:bg-slate-50';
+      'transition-colors group-hover:bg-surface-hover group-focus-within:bg-surface-hover';
 
     options.rows.forEach((row) => {
       const habitUuid = this.getHabitRef(row.habit);
@@ -264,7 +272,7 @@ export class HabitTrackerTable {
       const dayAnchors: Array<{ xAnchor: HTMLElement; yAnchor: HTMLElement }> =
         [];
       const tr = document.createElement('tr');
-      tr.className = 'group h-11 border-b border-slate-200/80 last:border-b-0';
+      tr.className = 'group h-11 border-b border-border/80 last:border-b-0';
 
       const priorityCell = this.renderPrioritySelectorCell(
         row,
@@ -275,8 +283,7 @@ export class HabitTrackerTable {
       tr.appendChild(priorityCell);
 
       const title = document.createElement('td');
-      title.className =
-        `${stickyTitleCellClass} px-3 align-middle text-sm text-slate-900 ${stickyRowCellStateClass}`;
+      title.className = `${stickyTitleCellClass} px-3 align-middle text-sm text-foreground ${stickyRowCellStateClass}`;
       title.style.left = '44px';
       const titleWrap = document.createElement('div');
       titleWrap.className = 'flex items-center gap-1.5';
@@ -286,7 +293,7 @@ export class HabitTrackerTable {
           value: row.habit.title,
           disabled: options.loading || options.createPending || habitPending,
           className:
-            'h-[34px] min-w-0 flex-1 border-slate-200 bg-white px-2 text-base font-medium leading-5 text-slate-900 shadow-none hover:border-slate-300 focus-visible:bg-white md:text-sm disabled:border-transparent disabled:bg-transparent disabled:text-slate-500',
+            'h-[34px] min-w-0 flex-1 border-border bg-card px-2 text-base font-medium leading-5 text-foreground shadow-none hover:border-strong-border focus-visible:bg-card md:text-sm disabled:border-transparent disabled:bg-transparent disabled:text-muted-foreground',
           onKeyDown: (event: KeyboardEvent) => {
             if (event.key === 'Enter') {
               event.preventDefault();
@@ -306,7 +313,8 @@ export class HabitTrackerTable {
         titleInput.addEventListener('blur', () => {
           const nextTitle = titleInput.value;
           const shouldRename =
-            nextTitle.trim().length === 0 || nextTitle.trim() !== row.habit.title;
+            nextTitle.trim().length === 0 ||
+            nextTitle.trim() !== row.habit.title;
           this.editingHabitUuid = null;
           this.focusEditHabitUuid = null;
           if (shouldRename) {
@@ -327,7 +335,7 @@ export class HabitTrackerTable {
         const titleLabel = document.createElement('button');
         titleLabel.type = 'button';
         titleLabel.className =
-          'min-w-0 flex-1 truncate rounded-md px-2 py-1 text-left text-base font-medium leading-5 text-slate-900 transition-colors hover:bg-slate-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200/80 md:text-sm';
+          'min-w-0 flex-1 truncate rounded-md px-2 py-1 text-left text-base font-medium leading-5 text-foreground transition-colors hover:bg-surface-muted/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/80 md:text-sm';
         titleLabel.dataset.habitTitleLabel = habitUuid;
         titleLabel.textContent = row.habit.title;
         titleLabel.title = row.habit.title;
@@ -386,8 +394,7 @@ export class HabitTrackerTable {
       });
 
       const actions = document.createElement('td');
-      actions.className =
-        `${stickyRightCellClass} w-14 px-3 text-center align-middle ${stickyRowCellStateClass}`;
+      actions.className = `${stickyRightCellClass} w-14 px-3 text-center align-middle ${stickyRowCellStateClass}`;
       const actionsRow = document.createElement('div');
       actionsRow.className = 'relative inline-flex';
 
@@ -399,7 +406,7 @@ export class HabitTrackerTable {
         ariaLabel: this.i18n.t('habits.openRowActions'),
         disabled: options.loading || options.createPending || habitPending,
       });
-      menuButton.classList.add('text-slate-600');
+      menuButton.classList.add('text-secondary-foreground');
       menuButton.setAttribute('aria-haspopup', 'menu');
 
       const menuPanel = createSurface({
@@ -413,8 +420,8 @@ export class HabitTrackerTable {
         panel: menuPanel,
         onOpenChange: (open) => {
           menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-          menuButton.classList.toggle('bg-indigo-50', open);
-          menuButton.classList.toggle('text-indigo-700', open);
+          menuButton.classList.toggle('bg-primary-subtle', open);
+          menuButton.classList.toggle('text-primary-emphasis', open);
           actions.style.zIndex = open ? '40' : '';
           actionsRow.style.zIndex = open ? '50' : '';
         },
@@ -495,7 +502,7 @@ export class HabitTrackerTable {
   ): HTMLTableCellElement {
     const priorityCell = document.createElement('td');
     priorityCell.className =
-      'h-11 px-2 text-center align-middle transition-colors group-hover:bg-slate-50/70 group-focus-within:bg-slate-50/90';
+      'h-11 px-2 text-center align-middle transition-colors group-hover:bg-surface-hover/70 group-focus-within:bg-surface-hover/90';
     const currentPriority = this.getHabitPriority(row.habit);
     const priorityControl = document.createElement('div');
     priorityControl.className = 'relative inline-flex';
@@ -510,7 +517,7 @@ export class HabitTrackerTable {
       title: `${this.i18n.t('habits.priority')}: ${this.getPriorityLabel(currentPriority)}`,
       ariaLabel: `${this.i18n.t('habits.priority')}: ${this.getPriorityLabel(currentPriority)}`,
       disabled: options.loading || options.createPending || habitPending,
-      className: 'hover:bg-slate-100',
+      className: 'hover:bg-surface-muted',
     });
     priorityButton.dataset.habitPriorityTrigger = this.getHabitRef(row.habit);
     priorityButton.setAttribute('aria-haspopup', 'menu');
@@ -528,7 +535,7 @@ export class HabitTrackerTable {
       onOpenChange: (open) => {
         priorityButton.setAttribute('aria-expanded', open ? 'true' : 'false');
         priorityButton.classList.toggle('ring-2', open);
-        priorityButton.classList.toggle('ring-indigo-200', open);
+        priorityButton.classList.toggle('ring-ring', open);
         priorityCell.style.zIndex = open ? '40' : '';
         priorityControl.style.zIndex = open ? '50' : '';
       },
@@ -542,9 +549,7 @@ export class HabitTrackerTable {
       leading.appendChild(this.createPriorityIcon(priority, 13, 1.8));
 
       const trailing =
-        currentPriority === priority
-          ? document.createElement('span')
-          : null;
+        currentPriority === priority ? document.createElement('span') : null;
       if (trailing) {
         trailing.className = 'inline-flex';
         trailing.appendChild(

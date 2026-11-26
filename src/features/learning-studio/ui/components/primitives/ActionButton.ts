@@ -1,11 +1,9 @@
-import { createIcon, type IconName } from '../../../../../ui-lib/src/hud/icons.ts';
+import {
+  createIcon,
+  type IconName,
+} from '../../../../../ui-lib/src/hud/icons.ts';
 
-type ActionButtonTone =
-  | 'neutral'
-  | 'subtle'
-  | 'ghost'
-  | 'primary'
-  | 'inverted';
+type ActionButtonTone = 'neutral' | 'subtle' | 'ghost' | 'primary' | 'inverted';
 
 type ActionButtonSize = 'sm' | 'md';
 
@@ -36,14 +34,14 @@ export function ActionButton(options: ActionButtonOptions): HTMLButtonElement {
     'inline-flex items-center justify-center gap-2 rounded-full transition-[background-color,color] duration-150',
     size === 'md' ? 'px-4 py-2.5 text-sm' : 'px-3 py-2 text-[13px]',
     tone === 'subtle'
-      ? 'bg-slate-50 text-slate-700 font-medium hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200'
+      ? 'bg-surface-hover text-secondary-foreground font-medium hover:bg-surface-muted hover:text-foreground active:bg-surface-active'
       : tone === 'ghost'
-        ? 'bg-transparent text-slate-500 font-medium hover:bg-slate-50 hover:text-slate-800 active:bg-slate-100 active:text-slate-900'
-      : tone === 'primary'
-        ? 'bg-slate-900 text-white font-semibold hover:bg-slate-800 active:bg-slate-700'
-      : tone === 'inverted'
-        ? 'bg-white/10 text-white font-semibold hover:bg-white/16 active:bg-white/22'
-        : 'bg-slate-50 text-slate-700 font-medium hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200',
+        ? 'bg-transparent text-muted-foreground font-medium hover:bg-surface-hover hover:text-foreground active:bg-surface-muted active:text-foreground'
+        : tone === 'primary'
+          ? 'bg-neutral-solid text-primary-foreground font-semibold hover:bg-neutral-solid active:bg-muted-foreground'
+          : tone === 'inverted'
+            ? 'bg-card/10 text-primary-foreground font-semibold hover:bg-card/16 active:bg-card/22'
+            : 'bg-surface-hover text-secondary-foreground font-medium hover:bg-surface-muted hover:text-foreground active:bg-surface-active',
     options.className ?? '',
   ]
     .join(' ')

@@ -53,7 +53,7 @@ export function createHudMenuPreferenceGroup(
 
   const body = document.createElement('div');
   body.setAttribute('data-slot', 'body');
-  const bodyId = `hud-menu-preference-group-body-${preferenceGroupId += 1}`;
+  const bodyId = `hud-menu-preference-group-body-${(preferenceGroupId += 1)}`;
   body.id = bodyId;
 
   const insetClass =
@@ -76,12 +76,12 @@ export function createHudMenuPreferenceGroup(
   label.textContent = options.label;
   content.appendChild(label);
 
-  const description = typeof options.description === 'string'
-    ? options.description.trim()
-    : '';
+  const description =
+    typeof options.description === 'string' ? options.description.trim() : '';
   if (description.length > 0) {
     const descriptionEl = document.createElement('span');
-    descriptionEl.className = 'text-[13px] font-normal leading-5 text-slate-500';
+    descriptionEl.className =
+      'text-[13px] font-normal leading-5 text-muted-foreground';
     descriptionEl.textContent = description;
     content.appendChild(descriptionEl);
   }
@@ -101,7 +101,12 @@ export function createHudMenuPreferenceGroup(
     size: 15,
     strokeWidth: 1.9,
   });
-  chevron.classList.add('shrink-0', 'text-slate-400', 'transition-transform', 'duration-150');
+  chevron.classList.add(
+    'shrink-0',
+    'text-muted-foreground',
+    'transition-transform',
+    'duration-150'
+  );
   chevron.setAttribute('aria-hidden', 'true');
   trailing.appendChild(chevron);
 
@@ -113,7 +118,10 @@ export function createHudMenuPreferenceGroup(
   });
 
   const applyExpandedState = (): void => {
-    summary.setAttribute('aria-expanded', expandedState.value ? 'true' : 'false');
+    summary.setAttribute(
+      'aria-expanded',
+      expandedState.value ? 'true' : 'false'
+    );
     summary.setAttribute('aria-controls', bodyId);
     summary.className = [
       HUD_MENU_PREFERENCE_GROUP_SUMMARY_CLASS,
@@ -125,14 +133,19 @@ export function createHudMenuPreferenceGroup(
       .filter(Boolean)
       .join(' ');
     body.classList.toggle('hidden', !expandedState.value);
-    chevron.style.transform = expandedState.value ? 'rotate(0deg)' : 'rotate(-90deg)';
+    chevron.style.transform = expandedState.value
+      ? 'rotate(0deg)'
+      : 'rotate(-90deg)';
   };
 
   const setExpanded = (expanded: boolean, event?: Event): void => {
     if (expandedState.value === expanded) return;
     expandedState.value = expanded;
     applyExpandedState();
-    options.onExpandedChange?.(expandedState.value, event ?? new Event('toggle'));
+    options.onExpandedChange?.(
+      expandedState.value,
+      event ?? new Event('toggle')
+    );
   };
 
   const handleToggle = (event: Event): void => {

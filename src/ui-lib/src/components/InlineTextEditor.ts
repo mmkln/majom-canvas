@@ -143,7 +143,9 @@ export class InlineTextEditor {
   }
 
   private render(): void {
-    this.element.replaceChildren(this.editing ? this.renderEditor() : this.renderDisplay());
+    this.element.replaceChildren(
+      this.editing ? this.renderEditor() : this.renderDisplay()
+    );
   }
 
   private renderDisplay(): HTMLDivElement {
@@ -154,7 +156,9 @@ export class InlineTextEditor {
     button.type = 'button';
     button.className = [
       'w-full appearance-none bg-transparent p-0 text-left',
-      this.hasContent() ? this.options.displayClassName : this.options.emptyDisplayClassName ?? this.options.displayClassName,
+      this.hasContent()
+        ? this.options.displayClassName
+        : (this.options.emptyDisplayClassName ?? this.options.displayClassName),
     ]
       .filter(Boolean)
       .join(' ');

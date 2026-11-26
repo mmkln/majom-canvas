@@ -4,7 +4,16 @@ import {
   createAppI18nService,
 } from '../i18n/index.ts';
 import type { EnergyLevel, EnergyRecord } from '../features/shell/energy.ts';
-import { ShellEnergyService, type AppEnergyService } from '../features/shell/services/ShellEnergyService.ts';
+import {
+  ShellEnergyService,
+  type AppEnergyService,
+} from '../features/shell/services/ShellEnergyService.ts';
+import {
+  DEFAULT_THEME_PREFERENCE,
+  resolveAppTheme,
+  type AppTheme,
+  type ThemePreference,
+} from './AppTheme.ts';
 
 export type AppEnergyState = {
   level: EnergyLevel | null;
@@ -16,16 +25,19 @@ export type AppEnergyState = {
 
 export type AppRuntimeSnapshot = {
   locale: AppLocale;
+  themePreference: ThemePreference;
   theme: AppTheme;
   energy: AppEnergyState;
 };
 
 export type AppRuntimeListener = (snapshot: AppRuntimeSnapshot) => void;
-export type AppTheme = 'light' | 'dark';
 
 type AppRuntimeOptions = {
   i18n?: I18nService;
   initialLocale?: AppLocale | string | string[] | null;
+  initialThemePreference?: ThemePreference;
+  initialSystemTheme?: AppTheme;
+  /** @deprecated Prefer initialThemePreference. */
   initialTheme?: AppTheme;
   energyService?: AppEnergyService | null;
 };
@@ -38,7 +50,8 @@ export class AppRuntime {
 
   private readonly listeners = new Set<AppRuntimeListener>();
   private readonly energyService: AppEnergyService | null;
-  private theme: AppTheme;
+  private themePreference: ThemePreference;
+  private systemTheme: AppTheme;
   private energyState: AppEnergyState = {
     level: null,
     recordId: null,
@@ -56,7 +69,11 @@ export class AppRuntime {
       options.energyService === undefined
         ? new ShellEnergyService()
         : options.energyService;
-    this.theme = options.initialTheme ?? 'light';
+    this.systemTheme = options.initialSystemTheme ?? 'light';
+    this.themePreference =
+      options.initialThemePreference ??
+      options.initialTheme ??
+      DEFAULT_THEME_PREFERENCE;
     this.i18n.subscribe(() => {
       this.emitSnapshot();
     });
@@ -65,13 +82,18 @@ export class AppRuntime {
   public getSnapshot(): AppRuntimeSnapshot {
     return {
       locale: this.i18n.getLocale(),
-      theme: this.theme,
+      themePreference: this.themePreference,
+      theme: this.getTheme(),
       energy: this.getEnergyState(),
     };
   }
 
   public getTheme(): AppTheme {
-    return this.theme;
+    return resolveAppTheme(this.themePreference, this.systemTheme);
+  }
+
+  public getThemePreference(): ThemePreference {
+    return this.themePreference;
   }
 
   public getEnergyState(): AppEnergyState {
@@ -97,13 +119,32 @@ export class AppRuntime {
     return this.i18n.setLocale(locale);
   }
 
-  public setTheme(theme: AppTheme): AppTheme {
-    if (this.theme === theme) {
-      return this.theme;
+  public setThemePreference(preference: ThemePreference): ThemePreference {
+    if (this.themePreference === preference) {
+      return this.themePreference;
     }
-    this.theme = theme;
+    this.themePreference = preference;
     this.emitSnapshot();
-    return this.theme;
+    return this.themePreference;
+  }
+
+  public setSystemTheme(theme: AppTheme): AppTheme {
+    if (this.systemTheme === theme) {
+      return this.getTheme();
+    }
+
+    const previousResolvedTheme = this.getTheme();
+    this.systemTheme = theme;
+    if (this.getTheme() !== previousResolvedTheme) {
+      this.emitSnapshot();
+    }
+    return this.getTheme();
+  }
+
+  /** @deprecated Prefer setThemePreference. */
+  public setTheme(theme: AppTheme): AppTheme {
+    this.setThemePreference(theme);
+    return this.getTheme();
   }
 
   public async ensureEnergyLoaded(): Promise<void> {

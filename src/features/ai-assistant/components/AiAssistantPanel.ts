@@ -74,11 +74,12 @@ import {
   isAiAssistantContextDetail,
   type AiAssistantCanvasElement,
 } from '../aiAssistantEvents.ts';
-import {
-  getAiAssistantSelectedItems,
-} from '../services/AiAssistantContent.ts';
+import { getAiAssistantSelectedItems } from '../services/AiAssistantContent.ts';
 import type { AiAssistantPreparedSubmission } from '../services/AiAssistantPreparedSubmission.ts';
-import { type AppRuntime, createAppRuntime } from '../../../app-runtime/index.ts';
+import {
+  type AppRuntime,
+  createAppRuntime,
+} from '../../../app-runtime/index.ts';
 import type { I18nService } from '../../../i18n/index.ts';
 
 type AiAssistantPanelOptions = {
@@ -90,20 +91,24 @@ type AiAssistantPanelOptions = {
 
 const CHAT_AUTO_SCROLL_THRESHOLD_PX = 40;
 const CHAT_PANEL_BORDER = '1px solid rgba(234, 238, 245, 1)';
-const CHAT_PANEL_SECTION_BORDER = '1px solid rgba(226, 232, 240, 0.72)';
-const CHAT_PANEL_SURFACE_BORDER = '1px solid rgba(226, 232, 240, 0.82)';
-const CHAT_PANEL_SUBTLE_BORDER = '1px solid rgba(226, 232, 240, 0.78)';
-const CHAT_PANEL_BACKGROUND = '#ffffff';
-const CHAT_PANEL_SUBTLE_BACKGROUND = 'rgba(248, 250, 252, 0.92)';
+const CHAT_PANEL_SECTION_BORDER =
+  '1px solid color-mix(in srgb, var(--border-default) 72%, transparent)';
+const CHAT_PANEL_SURFACE_BORDER =
+  '1px solid color-mix(in srgb, var(--border-default) 82%, transparent)';
+const CHAT_PANEL_SUBTLE_BORDER =
+  '1px solid color-mix(in srgb, var(--border-default) 78%, transparent)';
+const CHAT_PANEL_BACKGROUND = 'var(--surface-base)';
+const CHAT_PANEL_SUBTLE_BACKGROUND =
+  'color-mix(in srgb, var(--surface-hover) 92%, transparent)';
 const CHAT_PANEL_SURFACE_RADIUS_PX = 0;
 const CHAT_FONT_SIZE_LABEL = '12px';
 const CHAT_FONT_SIZE_META = '13px';
 const CHAT_FONT_SIZE_BODY = '14px';
-const CHAT_TEXT_PRIMARY = '#0f172a';
-const CHAT_TEXT_BODY = '#334155';
-const CHAT_TEXT_SECONDARY = '#475569';
-const CHAT_TEXT_MUTED = '#64748b';
-const CHAT_TEXT_SUBTLE = '#94a3b8';
+const CHAT_TEXT_PRIMARY = 'var(--text-primary)';
+const CHAT_TEXT_BODY = 'var(--text-secondary)';
+const CHAT_TEXT_SECONDARY = 'var(--text-secondary)';
+const CHAT_TEXT_MUTED = 'var(--text-muted)';
+const CHAT_TEXT_SUBTLE = 'var(--text-muted)';
 
 export class AiAssistantPanel {
   private readonly runtime: AppRuntime;
@@ -216,7 +221,8 @@ export class AiAssistantPanel {
       icon: 'chat-bubble-left',
       size: 'sm',
       tone: 'text',
-      className: 'bg-indigo-50 text-indigo-800 hover:bg-indigo-50 hover:text-indigo-800',
+      className:
+        'bg-primary-subtle text-primary-emphasis hover:bg-primary-subtle hover:text-primary-emphasis',
       title: this.i18n.t('header.toggleAiAssistantPanel'),
       ariaLabel: this.i18n.t('header.toggleAiAssistantPanel'),
       onClick: () => emitAiAssistantToggleRequested(false),
@@ -296,8 +302,7 @@ export class AiAssistantPanel {
       icon: 'arrow-down',
       title: this.i18n.t('aiChat.scrollToLatest'),
       ariaLabel: this.i18n.t('aiChat.scrollToLatest'),
-      className:
-        '!h-[34px] !w-[34px] !border-slate-200 !bg-white/95 shadow-none',
+      className: '!h-[34px] !w-[34px] !border-border !bg-card/95 shadow-none',
       onClick: () => {
         this.pinMessagesToBottom();
         this.scrollMessagesToBottom('smooth');
@@ -408,7 +413,7 @@ export class AiAssistantPanel {
       title: this.i18n.t('aiChat.composerHint'),
       ariaLabel: this.i18n.t('aiChat.composerHint'),
       surface: 'plain',
-      className: '!h-7 !w-7 !text-slate-400',
+      className: '!h-7 !w-7 !text-muted-foreground',
       onClick: (event) => {
         event.preventDefault();
       },
@@ -441,7 +446,7 @@ export class AiAssistantPanel {
       title: this.i18n.t('aiChat.clearChat'),
       ariaLabel: this.i18n.t('aiChat.clearChat'),
       surface: 'plain',
-      className: '!h-7 !w-7 !text-slate-400',
+      className: '!h-7 !w-7 !text-muted-foreground',
       onClick: () => {
         this.pinMessagesToBottom();
         this.chatController.clearConversation();
@@ -498,9 +503,12 @@ export class AiAssistantPanel {
       AI_ASSISTANT_CONTEXT_CHANGED_EVENT,
       this.chatContextChangedHandler
     );
-    this.disposeRuntimeSubscription = this.runtime.subscribe(() => {
-      this.render();
-    }, { emitCurrent: true });
+    this.disposeRuntimeSubscription = this.runtime.subscribe(
+      () => {
+        this.render();
+      },
+      { emitCurrent: true }
+    );
     this.unsubscribeController = this.chatController.subscribe(() => {
       this.render();
     });
@@ -612,8 +620,9 @@ export class AiAssistantPanel {
     this.pendingConfirmationTitle.textContent = pendingConfirmation.actionTitle;
     this.pendingConfirmationButton.textContent =
       pendingConfirmation.actionLabel;
-    this.pendingConfirmationButton.title =
-      this.i18n.t('aiChat.confirmPendingActions');
+    this.pendingConfirmationButton.title = this.i18n.t(
+      'aiChat.confirmPendingActions'
+    );
     this.pendingConfirmationButton.setAttribute(
       'aria-label',
       this.i18n.t('aiChat.confirmPendingActions')
@@ -1143,16 +1152,19 @@ export class AiAssistantPanel {
     this.composerInput.style.opacity = replying ? '0.8' : '1';
     this.composerInput.style.cursor = replying ? 'default' : 'text';
     this.composerInput.style.borderColor = replying
-      ? 'rgba(203, 213, 225, 0.24)'
+      ? 'color-mix(in srgb, var(--border-strong) 24%, transparent)'
       : '';
     this.composerInput.style.background = replying
-      ? 'rgba(248, 250, 252, 0.96)'
+      ? 'color-mix(in srgb, var(--surface-hover) 96%, transparent)'
       : '';
     this.updateContextModeButton(contextMode, replying);
     this.contextModeControl.style.opacity = replying ? '0.55' : '1';
     this.clearButton.disabled = replying;
     this.clearButton.title = this.i18n.t('aiChat.clearChat');
-    this.clearButton.setAttribute('aria-label', this.i18n.t('aiChat.clearChat'));
+    this.clearButton.setAttribute(
+      'aria-label',
+      this.i18n.t('aiChat.clearChat')
+    );
     this.clearButton.style.opacity = replying ? '0.55' : '1';
     this.clearButton.style.cursor = replying ? 'default' : 'pointer';
     this.composerHint.title = this.i18n.t('aiChat.composerHint');
@@ -1179,7 +1191,8 @@ export class AiAssistantPanel {
     if (!noContext || currentView === 'canvas') {
       return;
     }
-    this.composerInput.style.background = 'rgba(248, 250, 252, 0.96)';
+    this.composerInput.style.background =
+      'color-mix(in srgb, var(--surface-hover) 96%, transparent)';
   }
 
   private updateContextModeButton(
@@ -1314,8 +1327,8 @@ export class AiAssistantPanel {
             ? CHAT_TEXT_BODY
             : CHAT_TEXT_PRIMARY;
       bubble.style.background = isUserMessage
-        ? 'rgba(241, 245, 249, 0.96)'
-        : 'rgba(248, 250, 252, 0.82)';
+        ? 'color-mix(in srgb, var(--surface-muted) 96%, transparent)'
+        : 'color-mix(in srgb, var(--surface-hover) 82%, transparent)';
       const messageContent = this.createMessageContent(message);
       if (roleIconName) {
         const contentRow = document.createElement('div');
@@ -1410,7 +1423,7 @@ export class AiAssistantPanel {
             : this.i18n.t('aiChat.regenerate.action'),
           ariaLabel: this.i18n.t('aiChat.regenerate.action'),
           surface: 'plain',
-          className: '!h-6 !w-6 !text-slate-400',
+          className: '!h-6 !w-6 !text-muted-foreground',
           onClick: () => {
             this.pinMessagesToBottom();
             void this.chatController.regenerateMessage(message.id);
@@ -1709,7 +1722,8 @@ export class AiAssistantPanel {
     bubble.style.fontSize = CHAT_FONT_SIZE_BODY;
     bubble.style.lineHeight = '1.6';
     bubble.style.color = CHAT_TEXT_MUTED;
-    bubble.style.background = 'rgba(248, 250, 252, 0.9)';
+    bubble.style.background =
+      'color-mix(in srgb, var(--surface-hover) 90%, transparent)';
     bubble.style.display = 'inline-flex';
     bubble.style.flexDirection = 'column';
     bubble.style.alignItems = 'flex-start';
@@ -2176,7 +2190,8 @@ export class AiAssistantPanel {
         break;
       case 'applied':
       default:
-        pill.style.background = 'rgba(241, 245, 249, 0.82)';
+        pill.style.background =
+          'color-mix(in srgb, var(--surface-muted) 82%, transparent)';
         pill.style.border = 'none';
         pill.style.color = CHAT_TEXT_SECONDARY;
         break;
@@ -2601,7 +2616,9 @@ export class AiAssistantPanel {
     section.style.paddingTop = '1px';
     setAiActionComponentName(section, 'update-why-section');
 
-    const heading = createActionSectionHeading(this.i18n.t('aiChat.section.why'));
+    const heading = createActionSectionHeading(
+      this.i18n.t('aiChat.section.why')
+    );
     const body = createActionTextParagraphElement(
       text,
       AI_ASSISTANT_ACTION_TOKENS.typography.secondaryText
@@ -2764,8 +2781,9 @@ export class AiAssistantPanel {
       right: FULL_BLEED_ISLAND_CHROME.marginPx,
       bottom: FULL_BLEED_ISLAND_CHROME.marginPx,
       border: 'none',
-      borderLeft: '1px solid rgba(226, 232, 240, 0.92)',
-      background: '#ffffff',
+      borderLeft:
+        '1px solid color-mix(in srgb, var(--border-default) 92%, transparent)',
+      background: 'var(--surface-base)',
       boxShadow: 'none',
       backdropFilter: 'none',
       overflow: 'visible',
@@ -2819,7 +2837,7 @@ export class AiAssistantPanel {
       ariaLabel: options.ariaLabel,
       onClick: options.onClick,
       className:
-        '!h-8 !rounded-full !border !border-slate-200 !bg-slate-50 !px-3 !text-xs !font-semibold !text-slate-700 hover:!bg-white hover:!text-slate-800',
+        '!h-8 !rounded-full !border !border-border !bg-surface-hover !px-3 !text-xs !font-semibold !text-secondary-foreground hover:!bg-card hover:!text-foreground',
     });
   }
 
@@ -2855,7 +2873,7 @@ export class AiAssistantPanel {
       size: 'sm',
       tone: 'soft',
       className:
-        '!h-8 !w-8 !rounded-full !border-transparent !bg-indigo-600 !text-white shadow-none hover:!bg-indigo-500 disabled:!border-slate-200 disabled:!bg-slate-100 disabled:!text-slate-400',
+        '!h-8 !w-8 !rounded-full !border-transparent !bg-primary !text-primary-foreground shadow-none hover:!bg-primary-hover disabled:!border-border disabled:!bg-surface-muted disabled:!text-muted-foreground',
     });
   }
 
@@ -2871,8 +2889,8 @@ export class AiAssistantPanel {
   }): HTMLButtonElement {
     const surfaceClass =
       options.surface === 'plain'
-        ? '!border-transparent !bg-transparent hover:!bg-slate-100'
-        : '!border-slate-200 !bg-slate-50 hover:!bg-white';
+        ? '!border-transparent !bg-transparent hover:!bg-surface-muted'
+        : '!border-border !bg-surface-hover hover:!bg-card';
     return createIconButton({
       icon: options.icon,
       title: options.title,
@@ -3113,8 +3131,8 @@ export class AiAssistantPanel {
       surface: 'plain',
       className:
         feedbackForMessage?.status === 'copied'
-          ? '!h-6 !w-6 !bg-emerald-50 !text-emerald-600'
-          : '!h-6 !w-6 !text-slate-400',
+          ? '!h-6 !w-6 !bg-success-subtle !text-success-emphasis'
+          : '!h-6 !w-6 !text-muted-foreground',
       onClick: () => {
         void this.copyMessage(message);
       },

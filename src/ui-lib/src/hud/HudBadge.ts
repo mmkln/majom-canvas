@@ -12,8 +12,8 @@ const HUD_BADGE_BASE_CLASS =
   'inline-flex items-center justify-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.08em]';
 
 const HUD_BADGE_TONE_CLASS: Record<HudBadgeTone, string> = {
-  neutral: 'bg-slate-100 text-slate-500',
-  accent: 'bg-indigo-100 text-indigo-700',
+  neutral: 'bg-surface-muted text-muted-foreground',
+  accent: 'bg-primary-subtle-hover text-primary-emphasis',
 };
 
 export function createHudBadge(options: HudBadgeOptions): HTMLSpanElement {

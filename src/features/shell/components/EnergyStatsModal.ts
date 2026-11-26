@@ -9,7 +9,10 @@ import {
   createTextButton,
   type SegmentedControl,
 } from '../../../ui-lib/src/hud/index.ts';
-import { type AppRuntime, createAppRuntime } from '../../../app-runtime/index.ts';
+import {
+  type AppRuntime,
+  createAppRuntime,
+} from '../../../app-runtime/index.ts';
 import type { I18nService } from '../../../i18n/index.ts';
 import { EnergyLevel, type EnergyRecord } from '../energy.ts';
 import { getEnergyLevelLabel } from '../energyPresentation.ts';
@@ -122,7 +125,10 @@ export class EnergyStatsModal {
 
     if (this.error) {
       this.body.appendChild(
-        this.createMessage(this.i18n.t('energyStats.error'), 'text-rose-600')
+        this.createMessage(
+          this.i18n.t('energyStats.error'),
+          'text-destructive-emphasis'
+        )
       );
       return;
     }
@@ -161,7 +167,7 @@ export class EnergyStatsModal {
 
   private createMessage(
     text: string,
-    className: string = 'text-slate-500'
+    className: string = 'text-muted-foreground'
   ): HTMLParagraphElement {
     const message = document.createElement('p');
     message.className = `text-sm leading-6 ${className}`;
@@ -206,7 +212,7 @@ export class EnergyStatsModal {
     const chart = this.createLineChart(records, chartRegion, tooltip);
     const axis = document.createElement('div');
     axis.className =
-      'mt-3 flex items-center justify-between text-xs font-medium text-slate-400';
+      'mt-3 flex items-center justify-between text-xs font-medium text-muted-foreground';
     axis.append(
       this.createAxisLabel(this.getChartStartDate()),
       this.createAxisLabel(this.getChartEndDate(), 'text-right')
@@ -263,7 +269,10 @@ export class EnergyStatsModal {
 
     const segments = this.buildChartSegments(series, plotWidth, plotHeight);
     segments.forEach((segmentPath) => {
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const path = document.createElementNS(
+        'http://www.w3.org/2000/svg',
+        'path'
+      );
       path.setAttribute('d', segmentPath);
       path.setAttribute('fill', 'none');
       path.setAttribute('stroke', '#4f46e5');
@@ -277,7 +286,10 @@ export class EnergyStatsModal {
       if (!entry) return;
       const cx = this.getChartX(index, plotWidth, series.length);
       const cy = this.getChartY(Number(entry.record.energy), plotHeight);
-      const point = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      const point = document.createElementNS(
+        'http://www.w3.org/2000/svg',
+        'circle'
+      );
       point.setAttribute('cx', `${cx}`);
       point.setAttribute('cy', `${cy}`);
       point.setAttribute('r', '4.5');
@@ -378,9 +390,7 @@ export class EnergyStatsModal {
 
   private getChartY(level: number, plotHeight: number): number {
     const normalizedLevel = Math.min(Math.max(level, 1), 5);
-    return (
-      CHART_PADDING.top + ((5 - normalizedLevel) / 4) * plotHeight
-    );
+    return CHART_PADDING.top + ((5 - normalizedLevel) / 4) * plotHeight;
   }
 
   private getChartStartDate(): Date {
@@ -420,7 +430,7 @@ export class EnergyStatsModal {
   private createTooltip(): HTMLDivElement {
     const tooltip = document.createElement('div');
     tooltip.className =
-      'pointer-events-none absolute hidden min-w-[8rem] rounded-xl border border-slate-200 bg-white/98 px-3 py-2 shadow-lg shadow-slate-900/8';
+      'pointer-events-none absolute hidden min-w-[8rem] rounded-xl border border-border bg-card/98 px-3 py-2 shadow-lg shadow-slate-900/8';
     tooltip.setAttribute('data-role', 'energy-chart-tooltip');
     return tooltip;
   }
@@ -437,8 +447,14 @@ export class EnergyStatsModal {
     });
     const levelText = getEnergyLevelLabel(this.i18n, entry.record.energy);
     tooltip.replaceChildren(
-      this.createTooltipLine(dateText, 'text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400'),
-      this.createTooltipLine(levelText, 'mt-1 text-sm font-semibold text-slate-900')
+      this.createTooltipLine(
+        dateText,
+        'text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground'
+      ),
+      this.createTooltipLine(
+        levelText,
+        'mt-1 text-sm font-semibold text-foreground'
+      )
     );
     tooltip.style.display = 'block';
 
@@ -461,14 +477,19 @@ export class EnergyStatsModal {
     tooltip.style.display = 'none';
   }
 
-  private createTooltipLine(text: string, className: string): HTMLParagraphElement {
+  private createTooltipLine(
+    text: string,
+    className: string
+  ): HTMLParagraphElement {
     const line = document.createElement('p');
     line.className = className;
     line.textContent = text;
     return line;
   }
 
-  private getPeriodOptionLabel(days: (typeof ENERGY_STATS_PERIOD_OPTIONS)[number]): string {
+  private getPeriodOptionLabel(
+    days: (typeof ENERGY_STATS_PERIOD_OPTIONS)[number]
+  ): string {
     switch (days) {
       case 7:
         return this.i18n.t('energyStats.period7');

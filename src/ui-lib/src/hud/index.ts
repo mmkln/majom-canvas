@@ -135,7 +135,10 @@ export {
   createHudToggleSwitch as createToggleSwitch,
   type HudToggleSwitchOptions as ToggleSwitchOptions,
 } from './HudToggleSwitch.ts';
-export { HudSubmenu as Submenu, type HudSubmenuOptions as SubmenuOptions } from './HudSubmenu.ts';
+export {
+  HudSubmenu as Submenu,
+  type HudSubmenuOptions as SubmenuOptions,
+} from './HudSubmenu.ts';
 
 export { createHudSurface as createSurface } from './HudSurface.ts';
 export {

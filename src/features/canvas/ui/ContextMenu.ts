@@ -191,7 +191,7 @@ export class ContextMenu {
     this.menu = createSurface({
       elevated: true,
       className:
-        'fixed z-50 min-w-[200px] overflow-hidden rounded-xl p-0 text-sm text-slate-800',
+        'fixed z-50 min-w-[200px] overflow-hidden rounded-xl p-0 text-sm text-foreground',
     });
     this.menu.style.display = 'none';
     this.menu.setAttribute('role', 'menu');
@@ -199,7 +199,7 @@ export class ContextMenu {
     this.submenu = createSurface({
       elevated: true,
       className:
-        'fixed z-[60] min-w-[180px] overflow-hidden rounded-xl p-0 text-sm text-slate-800',
+        'fixed z-[60] min-w-[180px] overflow-hidden rounded-xl p-0 text-sm text-foreground',
     });
     this.submenu.style.display = 'none';
     this.submenu.setAttribute('role', 'menu');
@@ -427,7 +427,8 @@ export class ContextMenu {
         label: this.runtime.i18n.t('canvasContextMenu.aiAssist'),
         submenu: this.buildPlanningElementAiItems(planningElement),
         dividerAfter:
-          planningElement instanceof TaskElement && Boolean(planningElement.uuid),
+          planningElement instanceof TaskElement &&
+          Boolean(planningElement.uuid),
       });
     }
     if (planningElement instanceof TaskElement && planningElement.uuid) {
@@ -586,10 +587,8 @@ export class ContextMenu {
     const items: ContextMenuActionItem[] = [];
     const connectToTargetLabel = this.getConnectToTargetLabel(target);
 
-    const eligibleSources = this.bulkActions.getEligibleLinkSourcesToTarget(
-      selected,
-      target
-    )
+    const eligibleSources = this.bulkActions
+      .getEligibleLinkSourcesToTarget(selected, target)
       .filter((element) =>
         this.shouldExposeRequestedConnectionDirection(element, target)
       );
@@ -606,12 +605,11 @@ export class ContextMenu {
       });
     }
 
-    const redirectableSources =
-      this.bulkActions
-        .getRedirectableLinkSourcesToTarget(selected, target)
-        .filter((element) =>
-          this.shouldExposeRequestedConnectionDirection(element, target)
-        );
+    const redirectableSources = this.bulkActions
+      .getRedirectableLinkSourcesToTarget(selected, target)
+      .filter((element) =>
+        this.shouldExposeRequestedConnectionDirection(element, target)
+      );
     if (
       redirectableSources.length > 0 &&
       this.bulkActions.canRedirectToTarget(redirectableSources, target)
@@ -630,7 +628,13 @@ export class ContextMenu {
       .filter((element) =>
         this.shouldExposeRequestedConnectionDirection(target, element)
       );
-    if (this.shouldCollapseConnectTargetsAction(target, eligibleSources, eligibleTargets)) {
+    if (
+      this.shouldCollapseConnectTargetsAction(
+        target,
+        eligibleSources,
+        eligibleTargets
+      )
+    ) {
       eligibleTargets = [];
     }
     if (
@@ -650,12 +654,11 @@ export class ContextMenu {
       });
     }
 
-    const redirectableTargets =
-      this.bulkActions
-        .getRedirectableLinkTargetsFromSource(target, selected)
-        .filter((element) =>
-          this.shouldExposeRequestedConnectionDirection(target, element)
-        );
+    const redirectableTargets = this.bulkActions
+      .getRedirectableLinkTargetsFromSource(target, selected)
+      .filter((element) =>
+        this.shouldExposeRequestedConnectionDirection(target, element)
+      );
     if (
       redirectableTargets.length > 0 &&
       this.bulkActions.canRedirectFromSourceToTargets(
@@ -717,7 +720,11 @@ export class ContextMenu {
   private getConnectionUiMode(
     source: PlanningElement,
     target: PlanningElement
-  ): 'story-goal-forward' | 'story-goal-reverse' | 'directional' | 'undirected' {
+  ):
+    | 'story-goal-forward'
+    | 'story-goal-reverse'
+    | 'directional'
+    | 'undirected' {
     if (source instanceof StoryElement && target instanceof GoalElement) {
       return 'story-goal-forward';
     }
@@ -849,7 +856,7 @@ export class ContextMenu {
       if (section.title) {
         const header = document.createElement('div');
         header.className =
-          'px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400';
+          'px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground';
         header.textContent = section.title;
         this.menu.appendChild(header);
       }
@@ -933,9 +940,7 @@ export class ContextMenu {
     return 'row' in item;
   }
 
-  private isControlItem(
-    item: ContextMenuItem
-  ): item is ContextMenuControlItem {
+  private isControlItem(item: ContextMenuItem): item is ContextMenuControlItem {
     return 'control' in item;
   }
 
@@ -948,7 +953,7 @@ export class ContextMenu {
   private createSubmenuChevron(): HTMLSpanElement {
     const wrap = document.createElement('span');
     wrap.className =
-      'ml-auto inline-flex items-center justify-center text-slate-400';
+      'ml-auto inline-flex items-center justify-center text-muted-foreground';
     const chevron = createIcon('chevron-right', { size: 14, strokeWidth: 2 });
     chevron.setAttribute('aria-hidden', 'true');
     wrap.appendChild(chevron);
@@ -957,10 +962,11 @@ export class ContextMenu {
 
   private createLeadingIcon(
     name: IconName,
-    className = 'text-slate-400'
+    className = 'text-muted-foreground'
   ): HTMLSpanElement {
     const wrap = document.createElement('span');
-    wrap.className = `inline-flex items-center justify-center ${className}`.trim();
+    wrap.className =
+      `inline-flex items-center justify-center ${className}`.trim();
     const icon = createIcon(name, { size: 14, strokeWidth: 1.9 });
     icon.classList.add('shrink-0');
     icon.setAttribute('aria-hidden', 'true');
@@ -1124,9 +1130,7 @@ export class ContextMenu {
     };
   }
 
-  private buildRoutineStatusRow(
-    habit: HabitElement
-  ): ContextMenuRowItem {
+  private buildRoutineStatusRow(habit: HabitElement): ContextMenuRowItem {
     return {
       row: ROUTINE_STATUS_ORDER.map((status) => {
         const isCurrent = habit.habitStatus === status;
@@ -1210,28 +1214,28 @@ export class ContextMenu {
     if (status === ElementStatus.Done) {
       return `${baseClassName} ${
         isCurrent
-          ? 'bg-emerald-50 hover:bg-emerald-50'
-          : 'hover:bg-emerald-50 hover:text-emerald-700'
+          ? 'bg-success-subtle hover:bg-success-subtle'
+          : 'hover:bg-success-subtle hover:text-success-emphasis'
       }`;
     }
     if (status === ElementStatus.InProgress) {
       return `${baseClassName} ${
         isCurrent
-          ? 'bg-blue-50 hover:bg-blue-50'
-          : 'hover:bg-blue-50 hover:text-blue-700'
+          ? 'bg-info-subtle hover:bg-info-subtle'
+          : 'hover:bg-info-subtle hover:text-info-emphasis'
       }`;
     }
     if (status === ElementStatus.Pending) {
       return `${baseClassName} ${
         isCurrent
-          ? 'bg-amber-50 hover:bg-amber-50'
-          : 'hover:bg-amber-50 hover:text-amber-700'
+          ? 'bg-warning-subtle hover:bg-warning-subtle'
+          : 'hover:bg-warning-subtle hover:text-warning-emphasis'
       }`;
     }
     return `${baseClassName} ${
       isCurrent
-        ? 'bg-slate-100 hover:bg-slate-100 text-slate-700'
-        : 'hover:bg-slate-100 hover:text-slate-700'
+        ? 'bg-surface-muted hover:bg-surface-muted text-secondary-foreground'
+        : 'hover:bg-surface-muted hover:text-secondary-foreground'
     }`;
   }
 
@@ -1243,21 +1247,21 @@ export class ContextMenu {
     if (status === Status.Active) {
       return `${baseClassName} ${
         isCurrent
-          ? 'bg-blue-50 hover:bg-blue-50'
-          : 'hover:bg-blue-50 hover:text-blue-700'
+          ? 'bg-info-subtle hover:bg-info-subtle'
+          : 'hover:bg-info-subtle hover:text-info-emphasis'
       }`;
     }
     return `${baseClassName} ${
       isCurrent
-        ? 'bg-slate-100 hover:bg-slate-100 text-slate-700'
-        : 'hover:bg-slate-100 hover:text-slate-700'
+        ? 'bg-surface-muted hover:bg-surface-muted text-secondary-foreground'
+        : 'hover:bg-surface-muted hover:text-secondary-foreground'
     }`;
   }
 
   private createActionButton(item: ContextMenuActionItem): HTMLButtonElement {
     const warningClassName =
       item.tone === 'warning'
-        ? 'font-medium text-amber-700 hover:bg-amber-50 hover:text-amber-800'
+        ? 'font-medium text-warning-emphasis hover:bg-warning-subtle hover:text-warning-emphasis'
         : '';
     const customClassName = item.className ?? '';
     const btn = createDropdownItem({
@@ -1312,7 +1316,7 @@ export class ContextMenu {
   ): HTMLDivElement {
     const warningClassName =
       item.tone === 'warning'
-        ? 'font-medium text-amber-700 hover:bg-amber-50 hover:text-amber-800'
+        ? 'font-medium text-warning-emphasis hover:bg-warning-subtle hover:text-warning-emphasis'
         : '';
     return createSplitDropdownItem({
       label: item.label ?? '',
@@ -1405,8 +1409,8 @@ export class ContextMenu {
     expanded: boolean
   ): void {
     trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-    trigger.classList.toggle('bg-indigo-50', expanded);
-    trigger.classList.toggle('text-slate-800', expanded);
+    trigger.classList.toggle('bg-primary-subtle', expanded);
+    trigger.classList.toggle('text-foreground', expanded);
   }
 
   private renderSubmenuItems(items: ContextMenuActionItem[]): void {

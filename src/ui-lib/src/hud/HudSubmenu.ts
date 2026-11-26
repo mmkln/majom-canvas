@@ -35,9 +35,7 @@ export class HudSubmenu {
   private closeTimeoutId: number | null = null;
   private destroyed = false;
 
-  constructor(
-    private readonly options: HudSubmenuOptions
-  ) {
+  constructor(private readonly options: HudSubmenuOptions) {
     this.placement = options.placement ?? 'right-start';
     this.fallbackPlacement =
       options.fallbackPlacement ??
@@ -66,7 +64,8 @@ export class HudSubmenu {
         }
       },
       containsTarget: (target) =>
-        this.options.trigger.contains(target) || this.options.panel.contains(target),
+        this.options.trigger.contains(target) ||
+        this.options.panel.contains(target),
     });
 
     this.controller.mount();
@@ -81,8 +80,14 @@ export class HudSubmenu {
     this.options.panel.addEventListener('keydown', this.onPanelKeyDown);
 
     if (this.openMode === 'hover-or-click') {
-      this.options.trigger.addEventListener('mouseenter', this.onTriggerMouseEnter);
-      this.options.trigger.addEventListener('mouseleave', this.onTriggerMouseLeave);
+      this.options.trigger.addEventListener(
+        'mouseenter',
+        this.onTriggerMouseEnter
+      );
+      this.options.trigger.addEventListener(
+        'mouseleave',
+        this.onTriggerMouseLeave
+      );
       this.options.panel.addEventListener('mouseenter', this.onPanelMouseEnter);
       this.options.panel.addEventListener('mouseleave', this.onPanelMouseLeave);
     }
@@ -101,7 +106,9 @@ export class HudSubmenu {
     this.open = true;
     this.options.panel.classList.remove('hidden');
     this.options.trigger.setAttribute('aria-expanded', 'true');
-    this.options.trigger.classList.add(...HUD_SUBMENU_TRIGGER_OPEN_CLASS.split(' '));
+    this.options.trigger.classList.add(
+      ...HUD_SUBMENU_TRIGGER_OPEN_CLASS.split(' ')
+    );
     this.positionPanel();
     this.onOpenChange?.(true);
   }
@@ -129,7 +136,10 @@ export class HudSubmenu {
     window.removeEventListener('scroll', this.onScroll, true);
     this.options.trigger.removeEventListener('click', this.onTriggerClick);
     this.options.trigger.removeEventListener('focus', this.onTriggerFocus);
-    this.options.trigger.removeEventListener('focusout', this.onTriggerFocusOut);
+    this.options.trigger.removeEventListener(
+      'focusout',
+      this.onTriggerFocusOut
+    );
     this.options.trigger.removeEventListener('keydown', this.onTriggerKeyDown);
     this.options.panel.removeEventListener('mousedown', this.onPanelMouseDown);
     this.options.panel.removeEventListener('focusout', this.onPanelFocusOut);
@@ -190,7 +200,10 @@ export class HudSubmenu {
 
   private readonly onTriggerFocusOut = (event: FocusEvent): void => {
     const relatedTarget = event.relatedTarget;
-    if (relatedTarget instanceof Node && this.options.panel.contains(relatedTarget)) {
+    if (
+      relatedTarget instanceof Node &&
+      this.options.panel.contains(relatedTarget)
+    ) {
       return;
     }
     this.scheduleClose();
@@ -229,7 +242,8 @@ export class HudSubmenu {
     const relatedTarget = event.relatedTarget;
     if (
       relatedTarget === this.options.trigger ||
-      (relatedTarget instanceof Node && this.options.panel.contains(relatedTarget))
+      (relatedTarget instanceof Node &&
+        this.options.panel.contains(relatedTarget))
     ) {
       return;
     }
@@ -294,9 +308,9 @@ export class HudSubmenu {
     panelWidth: number
   ): HudSubmenuPlacement {
     const fitsRight =
-      triggerRect.right + this.gap + panelWidth <= window.innerWidth - this.margin;
-    const fitsLeft =
-      triggerRect.left - this.gap - panelWidth >= this.margin;
+      triggerRect.right + this.gap + panelWidth <=
+      window.innerWidth - this.margin;
+    const fitsLeft = triggerRect.left - this.gap - panelWidth >= this.margin;
 
     if (this.placement === 'right-start') {
       if (fitsRight || !fitsLeft) {
@@ -342,11 +356,18 @@ export class HudSubmenu {
     width: number;
     height: number;
   }): void {
-    let left = args.alignX === 'left' ? args.anchorX : args.anchorX - args.width;
+    let left =
+      args.alignX === 'left' ? args.anchorX : args.anchorX - args.width;
     let top = args.anchorY;
 
-    const maxLeft = Math.max(this.margin, window.innerWidth - args.width - this.margin);
-    const maxTop = Math.max(this.margin, window.innerHeight - args.height - this.margin);
+    const maxLeft = Math.max(
+      this.margin,
+      window.innerWidth - args.width - this.margin
+    );
+    const maxTop = Math.max(
+      this.margin,
+      window.innerHeight - args.height - this.margin
+    );
     left = Math.min(Math.max(left, this.margin), maxLeft);
     top = Math.min(Math.max(top, this.margin), maxTop);
 

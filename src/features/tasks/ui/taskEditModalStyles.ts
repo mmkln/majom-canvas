@@ -31,10 +31,10 @@ const TASK_EDIT_MODAL_STYLES = `
 .task-edit-modal-input,
 .task-edit-modal-textarea {
   width: 100%;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-default);
   border-radius: 10px;
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--surface-base);
+  color: var(--text-primary);
   font: inherit;
   font-size: 16px;
   line-height: 1.45;
@@ -56,21 +56,21 @@ const TASK_EDIT_MODAL_STYLES = `
 
 .task-edit-modal-input:focus,
 .task-edit-modal-textarea:focus {
-  border-color: #cbd5e1;
-  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.22);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-muted) 22%, transparent);
 }
 
 .task-edit-modal-input:disabled,
 .task-edit-modal-textarea:disabled {
-  background: #f8fafc;
-  color: #94a3b8;
+  background: var(--surface-hover);
+  color: var(--text-muted);
   cursor: not-allowed;
 }
 
 .task-edit-modal-message {
   border-radius: 10px;
-  background: #fff1f2;
-  color: #be123c;
+  background: var(--status-danger-subtle);
+  color: var(--status-danger-foreground);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.45;

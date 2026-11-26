@@ -14,9 +14,10 @@ describe('AppRuntime', () => {
     const runtime = createAppRuntime({ initialLocale: 'uk' });
 
     expect(runtime.getSnapshot().locale).toBe('uk');
-    expect(runtime.getSnapshot().theme).toBe('light');
+    expect(runtime.getSnapshot().themePreference).toBe('dark');
+    expect(runtime.getSnapshot().theme).toBe('dark');
     expect(runtime.getSnapshot().energy.level).toBeNull();
-    expect(runtime.getTheme()).toBe('light');
+    expect(runtime.getTheme()).toBe('dark');
     expect(runtime.i18n.getLocale()).toBe('uk');
   });
 
@@ -28,10 +29,10 @@ describe('AppRuntime', () => {
       themes.push(snapshot.theme);
     });
 
-    runtime.setTheme('dark');
+    runtime.setThemePreference('light');
 
-    expect(themes).toEqual(['dark']);
-    expect(runtime.getSnapshot().theme).toBe('dark');
+    expect(themes).toEqual(['light']);
+    expect(runtime.getSnapshot().theme).toBe('light');
   });
 
   it('does not emit duplicate snapshots when setting the same theme', () => {
@@ -42,10 +43,33 @@ describe('AppRuntime', () => {
       themes.push(snapshot.theme);
     });
 
-    runtime.setTheme('dark');
-    runtime.setTheme('dark');
+    runtime.setThemePreference('light');
+    runtime.setThemePreference('light');
 
-    expect(themes).toEqual(['dark']);
+    expect(themes).toEqual(['light']);
+  });
+
+  it('resolves system theme changes only while following the system', () => {
+    const runtime = createAppRuntime({
+      initialThemePreference: 'system',
+      initialSystemTheme: 'light',
+    });
+    const themes: string[] = [];
+
+    runtime.subscribe((snapshot) => {
+      themes.push(snapshot.theme);
+    });
+
+    runtime.setSystemTheme('dark');
+    runtime.setThemePreference('light');
+    runtime.setSystemTheme('light');
+    runtime.setSystemTheme('dark');
+
+    expect(themes).toEqual(['dark', 'light']);
+    expect(runtime.getSnapshot()).toMatchObject({
+      themePreference: 'light',
+      theme: 'light',
+    });
   });
 
   it('notifies subscribers when locale changes through runtime', () => {
@@ -81,9 +105,12 @@ describe('AppRuntime', () => {
     const runtime = createAppRuntime({ initialLocale: 'uk' });
     const changes: string[] = [];
 
-    runtime.subscribe((snapshot) => {
-      changes.push(snapshot.locale);
-    }, { emitCurrent: true });
+    runtime.subscribe(
+      (snapshot) => {
+        changes.push(snapshot.locale);
+      },
+      { emitCurrent: true }
+    );
 
     expect(changes).toEqual(['uk']);
   });

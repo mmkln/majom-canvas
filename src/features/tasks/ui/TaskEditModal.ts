@@ -135,7 +135,8 @@ const DEFAULT_LABELS: TaskEditModalLabels = {
   getPriorityLabel: formatEnumLabel,
   unsaved: {
     title: 'Discard unsaved changes?',
-    message: 'You have unsaved changes. If you close now, your edits will be lost.',
+    message:
+      'You have unsaved changes. If you close now, your edits will be lost.',
     keepEditing: 'Keep editing',
     discard: 'Discard',
     saveChanges: 'Save changes',
@@ -211,10 +212,12 @@ export class TaskEditModal {
     }
   }
 
-  public close(result: { saved: boolean; task: TaskEditModel | null } = {
-    saved: false,
-    task: null,
-  }): void {
+  public close(
+    result: { saved: boolean; task: TaskEditModel | null } = {
+      saved: false,
+      task: null,
+    }
+  ): void {
     if (this.closed) return;
     this.closed = true;
     this.destroyDropdowns();
@@ -274,7 +277,7 @@ export class TaskEditModal {
       });
 
       const deleteIcon = createIcon('trash', { size: 14, strokeWidth: 1.8 });
-      deleteIcon.classList.add('shrink-0', 'text-rose-600');
+      deleteIcon.classList.add('shrink-0', 'text-destructive-emphasis');
       deleteIcon.setAttribute('aria-hidden', 'true');
 
       const deleteItem = createDropdownItem({
@@ -698,7 +701,9 @@ export class TaskEditModal {
   }
 
   private hasUnsavedChanges(): boolean {
-    return !isTaskEditPatchEmpty(createTaskEditPatch(this.original, this.draft));
+    return !isTaskEditPatchEmpty(
+      createTaskEditPatch(this.original, this.draft)
+    );
   }
 
   private canDeleteTask(): boolean {

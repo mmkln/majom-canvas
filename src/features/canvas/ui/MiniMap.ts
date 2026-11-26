@@ -9,6 +9,8 @@ import { TaskElement } from '../elements/TaskElement.ts';
 import { StoryElement } from '../elements/StoryElement.ts';
 import { GoalElement } from '../elements/GoalElement.ts';
 import { createSurface, SIDEBAR_TOKENS } from './primitives/index.ts';
+import { AppRuntime, createAppRuntime } from '../../../app-runtime/index.ts';
+import { resolveCanvasTheme } from '../theme/canvasTheme.ts';
 
 type Rect = { x: number; y: number; width: number; height: number };
 
@@ -26,6 +28,7 @@ type MiniMapOptions = {
   embedded?: boolean;
   surface?: boolean;
   className?: string;
+  runtime?: AppRuntime;
 };
 
 export class MiniMap {
@@ -41,6 +44,8 @@ export class MiniMap {
   private dragOffsetX = 0;
   private dragOffsetY = 0;
   private renderRafId: number | null = null;
+  private disposeRuntimeSubscription: (() => void) | null = null;
+  private readonly runtime: AppRuntime;
   private readonly width = 260;
   private readonly height = 170;
   private readonly compactWidth = 220;
@@ -52,6 +57,7 @@ export class MiniMap {
     private readonly canvasManager: CanvasManager,
     options: MiniMapOptions = {}
   ) {
+    this.runtime = options.runtime ?? createAppRuntime();
     const embedded = options.embedded ?? false;
     const useSurface = options.surface ?? true;
     const baseClass = embedded ? '' : 'absolute bottom-4 z-20';
@@ -88,6 +94,10 @@ export class MiniMap {
 
   public mount(parent: HTMLElement = document.body): void {
     parent.appendChild(this.container);
+    this.disposeRuntimeSubscription = this.runtime.subscribe(
+      () => this.requestRender(),
+      { emitCurrent: false }
+    );
     this.subscriptions.push(
       this.scene.changes.subscribe(() => {
         if (this.progressiveLoadFrozen) return;
@@ -131,6 +141,8 @@ export class MiniMap {
   }
 
   public unmount(): void {
+    this.disposeRuntimeSubscription?.();
+    this.disposeRuntimeSubscription = null;
     this.subscriptions.forEach((subscription) => subscription.unsubscribe());
     this.subscriptions = [];
     this.canvasEl.removeEventListener('pointerdown', this.onPointerDown);
@@ -171,16 +183,17 @@ export class MiniMap {
   }
 
   private readonly render = (): void => {
+    const palette = resolveCanvasTheme(this.runtime.getSnapshot().theme);
     const metrics = this.computeMetrics();
     this.metrics = metrics;
     const ctx = this.ctx;
     const width = this.canvasEl.width;
     const height = this.canvasEl.height;
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = palette.background.surface;
     ctx.fillRect(0, 0, width, height);
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = palette.background.surface;
     ctx.fillRect(
       metrics.mapX,
       metrics.mapY,
@@ -220,6 +233,7 @@ export class MiniMap {
   }
 
   private drawElements(metrics: MiniMapMetrics): void {
+    const palette = resolveCanvasTheme(this.runtime.getSnapshot().theme);
     const loadingPlaceholders =
       this.progressiveLoadFrozen && this.loadingSnapshot
         ? this.loadingSnapshot
@@ -251,7 +265,8 @@ export class MiniMap {
       ) {
         const w = Math.max(2, element.width * metrics.sceneToMap);
         const h = Math.max(2, element.height * metrics.sceneToMap);
-        this.ctx.fillStyle = focusedId === element.id ? '#8b5cf6' : baseColor;
+        this.ctx.fillStyle =
+          focusedId === element.id ? palette.interaction.focus : baseColor;
         this.ctx.fillRect(x, y, w, h);
         return;
       }
@@ -259,7 +274,8 @@ export class MiniMap {
         const radius = Math.max(1, element.radius * metrics.sceneToMap);
         this.ctx.beginPath();
         this.ctx.arc(x, y, radius, 0, Math.PI * 2);
-        this.ctx.fillStyle = focusedId === element.id ? '#8b5cf6' : baseColor;
+        this.ctx.fillStyle =
+          focusedId === element.id ? palette.interaction.focus : baseColor;
         this.ctx.fill();
       }
     });
@@ -269,26 +285,29 @@ export class MiniMap {
     metrics: MiniMapMetrics,
     placeholders: ReadonlyArray<CanvasLoadingElementPreview>
   ): void {
+    const palette = resolveCanvasTheme(this.runtime.getSnapshot().theme);
     placeholders.forEach((placeholder) => {
       const x = metrics.mapX + placeholder.x * metrics.sceneToMap;
       const y = metrics.mapY + placeholder.y * metrics.sceneToMap;
       const width = Math.max(2, placeholder.width * metrics.sceneToMap);
       const height = Math.max(2, placeholder.height * metrics.sceneToMap);
       this.ctx.fillStyle = placeholder.isFocused
-        ? '#8b5cf6'
+        ? palette.interaction.focus
         : this.getColorByType(placeholder.elementType);
       this.ctx.fillRect(x, y, width, height);
     });
   }
 
   private getColorByType(type: 'task' | 'story' | 'goal' | 'other'): string {
-    if (type === 'task') return '#0ea5e9';
-    if (type === 'story') return '#10b981';
-    if (type === 'goal') return '#f59e0b';
-    return '#94a3b8';
+    const palette = resolveCanvasTheme(this.runtime.getSnapshot().theme);
+    if (type === 'task') return palette.nodes.task.status.defined.border;
+    if (type === 'story') return palette.nodes.story.status.defined.border;
+    if (type === 'goal') return palette.nodes.goal.status.defined.border;
+    return palette.interaction.iconMuted;
   }
 
   private drawViewport(metrics: MiniMapMetrics): Rect {
+    const palette = resolveCanvasTheme(this.runtime.getSnapshot().theme);
     const panZoom = this.canvasManager.getPanZoomManager();
     const canvas = this.canvasManager.getCanvas();
     const sceneX = panZoom.scrollX / panZoom.scale;
@@ -299,7 +318,7 @@ export class MiniMap {
     const y = metrics.mapY + sceneY * metrics.sceneToMap;
     const width = Math.max(6, sceneWidth * metrics.sceneToMap);
     const height = Math.max(6, sceneHeight * metrics.sceneToMap);
-    this.ctx.fillStyle = 'rgba(59, 130, 246, 0.1)';
+    this.ctx.fillStyle = palette.interaction.regionSelectionFill;
     this.ctx.fillRect(x, y, width, height);
     return { x, y, width, height };
   }

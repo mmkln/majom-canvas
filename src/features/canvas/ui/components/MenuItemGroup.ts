@@ -25,13 +25,13 @@ export class MenuItemGroup {
 
     this.chevronWrap = document.createElement('span');
     this.chevronWrap.className =
-      'inline-flex items-center justify-center text-slate-500';
+      'inline-flex items-center justify-center text-muted-foreground';
     this.renderChevron();
 
     this.toggleButton = document.createElement('button');
     this.toggleButton.type = 'button';
     this.toggleButton.className =
-      'flex w-full items-center justify-between px-4 py-1.5 text-left text-[12px] font-semibold uppercase tracking-wide text-slate-400 transition-colors hover:bg-indigo-50 hover:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200 focus-visible:ring-inset';
+      'flex w-full items-center justify-between px-4 py-1.5 text-left text-[12px] font-semibold uppercase tracking-wide text-muted-foreground transition-colors hover:bg-primary-subtle hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset';
     this.toggleButton.addEventListener('click', () => {
       this.setExpanded(!this.expanded);
       this.onToggle?.(this.expanded);

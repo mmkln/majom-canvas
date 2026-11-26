@@ -32,7 +32,7 @@ export function createModalActionRow(
   const variant = options.variant ?? 'confirm';
   const variantClass =
     variant === 'form'
-      ? 'flex flex-col-reverse gap-2 border-t border-slate-200 pt-3 pb-[max(0.25rem,env(safe-area-inset-bottom))] md:flex-row md:justify-end md:border-t-0 md:pt-0 md:pb-0'
+      ? 'flex flex-col-reverse gap-2 border-t border-border pt-3 pb-[max(0.25rem,env(safe-area-inset-bottom))] md:flex-row md:justify-end md:border-t-0 md:pt-0 md:pb-0'
       : 'mt-5 grid grid-cols-1 gap-2 md:flex md:justify-end';
   row.className = `${variantClass} ${options.className ?? ''}`.trim();
   return row;
@@ -60,12 +60,12 @@ export function getModalContainerClass(
   presentation: OverlayPresentation
 ): string {
   if (presentation === 'fullscreen') {
-    return 'relative flex h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-max(0.75rem,env(safe-area-inset-bottom)))] w-full max-w-[42rem] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white px-4 pb-4 pt-4 shadow-[0_24px_56px_rgba(15,23,42,0.18)] md:h-auto md:max-h-[min(88vh,56rem)] md:w-[min(42rem,calc(100vw-2rem))] md:rounded-xl md:px-6 md:pb-5 md:pt-5';
+    return 'relative flex h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-max(0.75rem,env(safe-area-inset-bottom)))] w-full max-w-[42rem] flex-col overflow-hidden rounded-2xl border border-border bg-card px-4 pb-4 pt-4 shadow-[var(--shadow-overlay)] md:h-auto md:max-h-[min(88vh,56rem)] md:w-[min(42rem,calc(100vw-2rem))] md:rounded-xl md:px-6 md:pb-5 md:pt-5';
   }
   if (presentation === 'bottom-sheet') {
-    return 'relative flex w-screen max-w-none flex-col overflow-hidden rounded-none rounded-t-2xl border-x-0 border-b-0 border-t border-slate-200 bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 shadow-[0_24px_56px_rgba(15,23,42,0.18)] md:w-[min(34rem,calc(100vw-2rem))] md:max-h-[min(88vh,56rem)] md:rounded-xl md:border md:px-6 md:pb-5 md:pt-5';
+    return 'relative flex w-screen max-w-none flex-col overflow-hidden rounded-none rounded-t-2xl border-x-0 border-b-0 border-t border-border bg-card px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 shadow-[var(--shadow-overlay)] md:w-[min(34rem,calc(100vw-2rem))] md:max-h-[min(88vh,56rem)] md:rounded-xl md:border md:px-6 md:pb-5 md:pt-5';
   }
-  return 'relative flex w-full max-w-[34rem] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white px-4 pb-4 pt-4 shadow-[0_24px_56px_rgba(15,23,42,0.18)] md:w-[min(34rem,calc(100vw-2rem))] md:max-h-[min(88vh,56rem)] md:rounded-xl md:px-6 md:pb-5 md:pt-5';
+  return 'relative flex w-full max-w-[34rem] flex-col overflow-hidden rounded-2xl border border-border bg-card px-4 pb-4 pt-4 shadow-[var(--shadow-overlay)] md:w-[min(34rem,calc(100vw-2rem))] md:max-h-[min(88vh,56rem)] md:rounded-xl md:px-6 md:pb-5 md:pt-5';
 }
 
 export function getModalContainerMaxHeight(
@@ -76,6 +76,6 @@ export function getModalContainerMaxHeight(
 
 export const MODAL_HEADER_CLASS = 'pr-8 shrink-0';
 export const MODAL_DIVIDER_CLASS =
-  'my-4 -mx-4 shrink-0 border-t border-slate-200 md:-mx-6';
+  'my-4 -mx-4 shrink-0 border-t border-border md:-mx-6';
 export const MODAL_BODY_CLASS = 'min-h-0 flex-1 overflow-y-auto';
 export const MODAL_FOOTER_CLASS = 'mt-4 shrink-0';

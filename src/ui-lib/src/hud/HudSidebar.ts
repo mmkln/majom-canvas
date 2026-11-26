@@ -12,9 +12,9 @@ export const HUD_SIDEBAR_TOKENS = {
 } as const;
 
 export const HUD_SIDEBAR_RAIL_BUTTON_CLASS =
-  'h-9 w-9 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100 active:text-slate-900 focus-visible:ring-slate-300 data-[active=true]:bg-indigo-50 data-[active=true]:text-indigo-700 data-[active=true]:hover:bg-indigo-50 data-[active=true]:hover:text-indigo-700 data-[active=true]:active:bg-indigo-100';
+  'h-9 w-9 rounded-lg text-secondary-foreground hover:bg-surface-hover hover:text-foreground active:bg-surface-muted active:text-foreground focus-visible:ring-ring data-[active=true]:bg-primary-subtle data-[active=true]:text-primary-emphasis data-[active=true]:hover:bg-primary-subtle data-[active=true]:hover:text-primary-emphasis data-[active=true]:active:bg-primary-subtle-hover';
 
-export const HUD_SIDEBAR_DIVIDER_CLASS = 'block h-px bg-slate-200/85';
+export const HUD_SIDEBAR_DIVIDER_CLASS = 'block h-px bg-surface-active/85';
 
 export type HudSidebarRailButtonBadgeVariant = 'count' | 'dot' | 'pill';
 export type HudSidebarRailButtonBadgeTone =
@@ -61,11 +61,11 @@ const HUD_SIDEBAR_RAIL_BADGE_CLASS_BY_TONE: Record<
   HudSidebarRailButtonBadgeTone,
   string
 > = {
-  accent: 'bg-indigo-500 text-white',
-  success: 'bg-emerald-500 text-white',
-  warning: 'bg-amber-500 text-white',
-  neutral: 'bg-slate-500 text-white',
-  danger: 'bg-rose-500 text-white',
+  accent: 'bg-primary-hover text-primary-foreground',
+  success: 'bg-success text-success-foreground',
+  warning: 'bg-warning text-primary-foreground',
+  neutral: 'bg-neutral-solid text-neutral-foreground',
+  danger: 'bg-destructive-hover text-primary-foreground',
 };
 
 export function createHudSidebarRailButton(

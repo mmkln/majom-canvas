@@ -66,7 +66,7 @@ export function confirmDeleteAccountModal(
     );
 
     const message = document.createElement('p');
-    message.className = 'text-sm leading-relaxed text-slate-600';
+    message.className = 'text-sm leading-relaxed text-secondary-foreground';
     message.id = `confirm-delete-account-message-${Math.random().toString(36).slice(2, 9)}`;
     container.setAttribute('aria-describedby', message.id);
     message.textContent = translate('profileSettings.delete.confirmMessage', {

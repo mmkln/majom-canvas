@@ -84,8 +84,8 @@ export class AiActionsDropdown {
       positioning: 'viewport',
       onOpenChange: (open) => {
         this.triggerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        this.triggerBtn.classList.toggle('bg-slate-100', open);
-        this.triggerBtn.classList.toggle('text-slate-800', open);
+        this.triggerBtn.classList.toggle('bg-surface-muted', open);
+        this.triggerBtn.classList.toggle('text-foreground', open);
         if (open) {
           this.renderOptions();
         }
@@ -168,7 +168,7 @@ export class AiActionsDropdown {
         size: 14,
         strokeWidth: 1.8,
       });
-      icon.classList.add('shrink-0', 'text-slate-500');
+      icon.classList.add('shrink-0', 'text-muted-foreground');
       icon.setAttribute('aria-hidden', 'true');
 
       const option = createDropdownItem({

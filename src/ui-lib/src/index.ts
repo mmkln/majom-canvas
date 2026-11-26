@@ -6,7 +6,6 @@ export { Checkbox } from './components/Checkbox.ts';
 export { InlineTextEditor } from './components/InlineTextEditor.ts';
 export { ComponentFactory } from './core/ComponentFactory.ts';
 export { UIManager } from './core/UIManager.ts';
-export { ThemeManager } from './core/Theme.ts';
 export { ToastProvider } from './components/ToastProvider.ts';
 export * from './services/NotificationService.ts';
 

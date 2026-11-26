@@ -1,4 +1,7 @@
-import { createIcon, type IconName } from '../../../../../ui-lib/src/hud/icons.ts';
+import {
+  createIcon,
+  type IconName,
+} from '../../../../../ui-lib/src/hud/icons.ts';
 
 type IconButtonTone = 'ghost' | 'subtle' | 'inverted';
 
@@ -23,13 +26,13 @@ export function IconButton(options: IconButtonOptions): HTMLButtonElement {
   button.title = options.title;
   button.setAttribute('aria-label', options.ariaLabel ?? options.title);
   button.className = [
-    'inline-flex items-center justify-center rounded-full transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300/80',
+    'inline-flex items-center justify-center rounded-full transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/80',
     size === 'md' ? 'h-9 w-9' : 'h-[34px] w-[34px]',
     tone === 'subtle'
-      ? 'bg-slate-50 text-slate-600 hover:bg-slate-100 active:bg-slate-200 active:text-slate-800'
+      ? 'bg-surface-hover text-secondary-foreground hover:bg-surface-muted active:bg-surface-active active:text-foreground'
       : tone === 'inverted'
-        ? 'bg-white/10 text-white hover:bg-white/16 active:bg-white/22'
-        : 'bg-transparent text-slate-500 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100 active:text-slate-950',
+        ? 'bg-card/10 text-primary-foreground hover:bg-card/16 active:bg-card/22'
+        : 'bg-transparent text-muted-foreground hover:bg-surface-hover hover:text-foreground active:bg-surface-muted active:text-foreground',
     options.className ?? '',
   ]
     .join(' ')

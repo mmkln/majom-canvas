@@ -1,5 +1,9 @@
+// @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest';
-import { createAppRuntime, type AppRuntimeSnapshot } from '../../app-runtime/index.ts';
+import {
+  createAppRuntime,
+  type AppRuntimeSnapshot,
+} from '../../app-runtime/index.ts';
 import { CanvasApp } from './CanvasApp.ts';
 
 type RuntimeThemeHarness = {

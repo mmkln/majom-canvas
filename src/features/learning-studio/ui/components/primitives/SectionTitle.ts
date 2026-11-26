@@ -13,10 +13,10 @@ export function SectionTitle(options: SectionTitleOptions): HTMLHeadingElement {
   element.className = [
     'text-[15px] font-medium tracking-tight',
     tone === 'muted'
-      ? 'text-slate-300'
+      ? 'text-muted-foreground'
       : tone === 'strong'
-        ? 'text-slate-950'
-        : 'text-slate-900',
+        ? 'text-foreground'
+        : 'text-foreground',
     options.className ?? '',
   ]
     .join(' ')

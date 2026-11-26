@@ -142,7 +142,8 @@ export class LearningStudioOverviewView {
     );
 
     const layout = document.createElement('div');
-    layout.className = 'mt-4 grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(280px,0.8fr)]';
+    layout.className =
+      'mt-4 grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(280px,0.8fr)]';
     layout.dataset.role = 'learning-studio-overview-readiness-layout';
 
     const messagesBlock = document.createElement('div');
@@ -239,9 +240,12 @@ export class LearningStudioOverviewView {
       lessonCount.className = rowMetaClass;
       lessonCount.dataset.role =
         'learning-studio-overview-structure-module-lessons';
-      lessonCount.textContent = i18n.t('learningStudio.overview.moduleLessons', {
-        count: String(module.lessonCount),
-      });
+      lessonCount.textContent = i18n.t(
+        'learningStudio.overview.moduleLessons',
+        {
+          count: String(module.lessonCount),
+        }
+      );
 
       const statusLabel = document.createElement('span');
       statusLabel.className = status.labelClass;
@@ -254,14 +258,15 @@ export class LearningStudioOverviewView {
 
       const order = document.createElement('div');
       order.className =
-        'flex h-12 w-12 items-center justify-center self-center rounded-2xl bg-slate-100 text-sm font-semibold tracking-[0.08em] text-slate-500';
+        'flex h-12 w-12 items-center justify-center self-center rounded-2xl bg-surface-muted text-sm font-semibold tracking-[0.08em] text-muted-foreground';
       order.dataset.role = 'learning-studio-overview-structure-module-order';
       order.textContent = String(index + 1).padStart(2, '0');
 
       const progressBar = document.createElement('div');
       progressBar.className =
-        'flex h-2 w-full self-center overflow-hidden rounded-full bg-slate-200';
-      progressBar.dataset.role = 'learning-studio-overview-structure-module-bar';
+        'flex h-2 w-full self-center overflow-hidden rounded-full bg-surface-active';
+      progressBar.dataset.role =
+        'learning-studio-overview-structure-module-bar';
 
       const progressFill = document.createElement('div');
       progressFill.className = `h-full rounded-full ${status.barClass} ${status.fillClass}`;
@@ -280,7 +285,7 @@ export class LearningStudioOverviewView {
       this.options.course.structure.length - visibleModules.length;
     if (hiddenModuleCount > 0) {
       const more = document.createElement('p');
-      more.className = 'mt-4 text-sm leading-6 text-slate-500';
+      more.className = 'mt-4 text-sm leading-6 text-muted-foreground';
       more.dataset.role = 'learning-studio-overview-structure-more';
       more.textContent = i18n.t(
         'learningStudio.overview.structureMoreModules',
@@ -340,8 +345,8 @@ export class LearningStudioOverviewView {
       return {
         label: i18n.t('learningStudio.overview.moduleNeedsLessons'),
         labelClass:
-          'text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-700',
-        barClass: 'bg-amber-400',
+          'text-[11px] font-semibold uppercase tracking-[0.08em] text-warning-emphasis',
+        barClass: 'bg-warning',
         fillClass: 'w-2/5',
       };
     }
@@ -349,8 +354,8 @@ export class LearningStudioOverviewView {
     return {
       label: i18n.t('learningStudio.overview.moduleReady'),
       labelClass:
-        'text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-700',
-      barClass: 'bg-emerald-400',
+        'text-[11px] font-semibold uppercase tracking-[0.08em] text-success-emphasis',
+      barClass: 'bg-success',
       fillClass: 'w-full',
     };
   }
@@ -380,7 +385,7 @@ export class LearningStudioOverviewView {
     title.textContent = message.title;
 
     const description = document.createElement('p');
-    description.className = 'mt-1 text-[13px] leading-6 text-slate-500';
+    description.className = 'mt-1 text-[13px] leading-6 text-muted-foreground';
     description.dataset.role =
       'learning-studio-overview-readiness-issue-description';
     description.textContent = message.description;
@@ -396,10 +401,10 @@ export class LearningStudioOverviewView {
       value: this.getInlineOverviewValue().title,
       placeholder: i18n.t('learningStudio.placeholders.courseTitle'),
       displayClassName:
-        'text-4xl font-semibold tracking-tight text-slate-950 md:text-5xl',
+        'text-4xl font-semibold tracking-tight text-foreground md:text-5xl',
       inputClassName:
-        'min-h-0 w-full resize-none overflow-hidden bg-transparent p-0 text-4xl font-semibold tracking-tight text-slate-950 outline-none placeholder:text-slate-300 md:text-5xl',
-      emptyClassName: 'text-slate-300',
+        'min-h-0 w-full resize-none overflow-hidden bg-transparent p-0 text-4xl font-semibold tracking-tight text-foreground outline-none placeholder:text-muted-foreground md:text-5xl',
+      emptyClassName: 'text-muted-foreground',
       displayDataRole: 'learning-studio-overview-course-title',
       editorDataRole: 'learning-studio-overview-course-title-editor',
       onCommit: (title) => this.saveInlineOverview({ title }),
@@ -413,10 +418,10 @@ export class LearningStudioOverviewView {
       placeholder: i18n.t('learningStudio.placeholders.courseDescription'),
       multiline: true,
       displayClassName:
-        'max-w-3xl whitespace-pre-wrap text-[15px] leading-7 text-slate-500 md:text-base',
+        'max-w-3xl whitespace-pre-wrap text-[15px] leading-7 text-muted-foreground md:text-base',
       inputClassName:
-        'min-h-0 w-full max-w-3xl resize-none overflow-hidden bg-transparent p-0 text-[15px] leading-7 text-slate-500 outline-none placeholder:text-slate-300 md:text-base',
-      emptyClassName: 'text-slate-300',
+        'min-h-0 w-full max-w-3xl resize-none overflow-hidden bg-transparent p-0 text-[15px] leading-7 text-muted-foreground outline-none placeholder:text-muted-foreground md:text-base',
+      emptyClassName: 'text-muted-foreground',
       displayDataRole: 'learning-studio-overview-course-description',
       editorDataRole: 'learning-studio-overview-course-description-editor',
       onCommit: (description) => this.saveInlineOverview({ description }),
@@ -607,7 +612,7 @@ export class LearningStudioOverviewView {
 
     const heading = document.createElement('h4');
     heading.className =
-      'mt-3.5 max-w-[18ch] text-lg font-semibold tracking-tight text-white md:text-[1.375rem]';
+      'mt-3.5 max-w-[18ch] text-lg font-semibold tracking-tight text-primary-foreground md:text-[1.375rem]';
     heading.dataset.role = 'learning-studio-overview-next-step-title';
     heading.textContent = this.getNextStepTitle();
 
@@ -658,7 +663,7 @@ export class LearningStudioOverviewView {
   private getReadinessMessageClass(
     severity: ReadinessMessage['severity']
   ): string {
-    return 'flex items-start gap-4 rounded-[18px] bg-slate-50 px-4 py-4 md:px-5';
+    return 'flex items-start gap-4 rounded-[18px] bg-surface-hover px-4 py-4 md:px-5';
   }
 
   private getReadinessMessageIconTone(
@@ -680,20 +685,16 @@ export class LearningStudioOverviewView {
   ): string {
     switch (severity) {
       case 'critical':
-        return 'text-[11px] font-semibold tracking-[0.08em] text-rose-700';
+        return 'text-[11px] font-semibold tracking-[0.08em] text-destructive-emphasis';
       case 'warning':
-        return 'text-[11px] font-semibold tracking-[0.08em] text-amber-700';
+        return 'text-[11px] font-semibold tracking-[0.08em] text-warning-emphasis';
       case 'ready':
       default:
-        return 'text-[11px] font-semibold tracking-[0.08em] text-emerald-700';
+        return 'text-[11px] font-semibold tracking-[0.08em] text-success-emphasis';
     }
   }
 
-  private getLifecycleBadgeTone():
-    | 'info'
-    | 'warning'
-    | 'success'
-    | 'danger' {
+  private getLifecycleBadgeTone(): 'info' | 'warning' | 'success' | 'danger' {
     switch (this.getWorkStatusKind()) {
       case 'ready':
         return 'success';
@@ -707,11 +708,7 @@ export class LearningStudioOverviewView {
     }
   }
 
-  private getWorkStatusKind():
-    | 'progress'
-    | 'review'
-    | 'ready'
-    | 'archived' {
+  private getWorkStatusKind(): 'progress' | 'review' | 'ready' | 'archived' {
     if (this.options.course.lifecycleState === 'archived') {
       return 'archived';
     }

@@ -11,36 +11,36 @@ import {
 import type { I18nService } from '../../../../i18n/index.ts';
 
 const STATUS_LABEL_TONE_CLASS: Record<ElementStatus, string> = {
-  [ElementStatus.Done]: 'text-emerald-700',
-  [ElementStatus.InProgress]: 'text-blue-700',
-  [ElementStatus.Pending]: 'text-yellow-700',
-  [ElementStatus.Defined]: 'text-slate-700',
+  [ElementStatus.Done]: 'text-success-emphasis',
+  [ElementStatus.InProgress]: 'text-info-emphasis',
+  [ElementStatus.Pending]: 'text-warning-emphasis',
+  [ElementStatus.Defined]: 'text-secondary-foreground',
 };
 
-const STATUS_LABEL_MIXED_TONE_CLASS = 'text-slate-700';
+const STATUS_LABEL_MIXED_TONE_CLASS = 'text-secondary-foreground';
 
 const STATUS_TRIGGER_BG_CLASS: Record<ElementStatus, string> = {
-  [ElementStatus.Done]: 'bg-emerald-100/70',
-  [ElementStatus.InProgress]: 'bg-blue-100/70',
-  [ElementStatus.Pending]: 'bg-yellow-100/70',
-  [ElementStatus.Defined]: 'bg-slate-100',
+  [ElementStatus.Done]: 'bg-success-subtle/70',
+  [ElementStatus.InProgress]: 'bg-info-subtle/70',
+  [ElementStatus.Pending]: 'bg-warning-subtle/70',
+  [ElementStatus.Defined]: 'bg-surface-muted',
 };
 
-const STATUS_TRIGGER_MIXED_BG_CLASS = 'bg-slate-100/60';
+const STATUS_TRIGGER_MIXED_BG_CLASS = 'bg-surface-muted/60';
 
 const STATUS_STEP_TONE_CLASS: Record<ElementStatus, string> = {
   [ElementStatus.Done]:
-    'bg-emerald-100/60 text-emerald-600 hover:bg-emerald-100 hover:text-emerald-700',
+    'bg-success-subtle/60 text-success-emphasis hover:bg-success-subtle hover:text-success-emphasis',
   [ElementStatus.InProgress]:
-    'bg-blue-100/60 text-blue-600 hover:bg-blue-100 hover:text-blue-700',
+    'bg-info-subtle/60 text-info-emphasis hover:bg-info-subtle hover:text-info-emphasis',
   [ElementStatus.Pending]:
-    'bg-yellow-100/60 text-yellow-600 hover:bg-yellow-100 hover:text-yellow-700',
+    'bg-warning-subtle/60 text-warning-emphasis hover:bg-warning-subtle hover:text-warning-emphasis',
   [ElementStatus.Defined]:
-    'bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-700',
+    'bg-surface-muted text-secondary-foreground hover:bg-surface-active/80 hover:text-secondary-foreground',
 };
 
 const STATUS_STEP_MIXED_TONE_CLASS =
-  'bg-slate-100/60 text-slate-600 hover:bg-slate-200/70 hover:text-slate-700';
+  'bg-surface-muted/60 text-secondary-foreground hover:bg-surface-active/70 hover:text-secondary-foreground';
 
 const STATUS_STEP_ORDER: readonly ElementStatus[] = [
   ElementStatus.Defined,
@@ -86,7 +86,7 @@ export class StatusSelector {
 
     this.panel = document.createElement('div');
     this.panel.className =
-      'absolute left-0 top-[calc(100%+8px)] z-[90] hidden min-w-[176px] max-w-[216px] overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-[0_10px_22px_rgba(15,23,42,0.10)]';
+      'absolute left-0 top-[calc(100%+8px)] z-[90] hidden min-w-[176px] max-w-[216px] overflow-hidden rounded-xl border border-border/90 bg-card shadow-[0_10px_22px_rgba(15,23,42,0.10)]';
 
     this.element.append(
       this.prevBtn,
@@ -214,13 +214,13 @@ export class StatusSelector {
       const trailing = isActive
         ? createIcon('check', { size: 14, strokeWidth: 2 })
         : null;
-      trailing?.classList.add('shrink-0', 'text-slate-700');
+      trailing?.classList.add('shrink-0', 'text-secondary-foreground');
 
       const option = document.createElement('button');
       option.type = 'button';
       option.className = isActive
-        ? 'flex w-full items-center justify-between bg-slate-100 p-3.5 text-left text-[12px] font-medium text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300'
-        : 'flex w-full items-center justify-between p-3.5 text-left text-[12px] font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300';
+        ? 'flex w-full items-center justify-between bg-surface-muted p-3.5 text-left text-[12px] font-medium text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+        : 'flex w-full items-center justify-between p-3.5 text-left text-[12px] font-medium text-secondary-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
       const content = document.createElement('span');
       content.className = 'inline-flex min-w-0 items-center gap-2';
@@ -277,7 +277,7 @@ export class StatusSelector {
     const triggerText =
       this.currentStatus !== null
         ? getStatusLabel(this.currentStatus, this.i18n)
-        : this.i18n?.t('status.mixedSelection') ?? 'Mixed status';
+        : (this.i18n?.t('status.mixedSelection') ?? 'Mixed status');
     const triggerLabel =
       this.i18n?.t('status.trigger', { status: triggerText }) ??
       `Status: ${triggerText}`;

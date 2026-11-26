@@ -19,10 +19,11 @@ export type HudFormMessage = {
 };
 
 const classByTone: Record<HudFormMessageTone, string> = {
-  error: 'border-rose-200 bg-rose-50 text-rose-700',
-  info: 'border-slate-200 bg-slate-50 text-slate-700',
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-  warning: 'border-amber-200 bg-amber-50 text-amber-800',
+  error:
+    'border-destructive-border bg-destructive-subtle text-destructive-emphasis',
+  info: 'border-border bg-surface-hover text-secondary-foreground',
+  success: 'border-success bg-success-subtle text-success-emphasis',
+  warning: 'border-warning bg-warning-subtle text-warning-emphasis',
 };
 
 function setToneClass(

@@ -13,16 +13,16 @@ const ROUTINE_STATUS_LABEL_TONE_CLASS: Record<
   Status.Active | Status.Archived,
   string
 > = {
-  [Status.Active]: 'text-blue-700',
-  [Status.Archived]: 'text-slate-700',
+  [Status.Active]: 'text-info-emphasis',
+  [Status.Archived]: 'text-secondary-foreground',
 };
 
 const ROUTINE_STATUS_TRIGGER_BG_CLASS: Record<
   Status.Active | Status.Archived,
   string
 > = {
-  [Status.Active]: 'bg-blue-100/70',
-  [Status.Archived]: 'bg-slate-100',
+  [Status.Active]: 'bg-info-subtle/70',
+  [Status.Archived]: 'bg-surface-muted',
 };
 
 const ROUTINE_STATUS_STEP_TONE_CLASS: Record<
@@ -30,9 +30,9 @@ const ROUTINE_STATUS_STEP_TONE_CLASS: Record<
   string
 > = {
   [Status.Active]:
-    'bg-blue-100/60 text-blue-600 hover:bg-blue-100 hover:text-blue-700',
+    'bg-info-subtle/60 text-info-emphasis hover:bg-info-subtle hover:text-info-emphasis',
   [Status.Archived]:
-    'bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-700',
+    'bg-surface-muted text-secondary-foreground hover:bg-surface-active/80 hover:text-secondary-foreground',
 };
 
 type RoutineStatusSelectorOptions = {
@@ -73,7 +73,7 @@ export class RoutineStatusSelector {
 
     this.panel = document.createElement('div');
     this.panel.className =
-      'absolute left-0 top-[calc(100%+8px)] z-[90] hidden min-w-[176px] max-w-[216px] overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-[0_10px_22px_rgba(15,23,42,0.10)]';
+      'absolute left-0 top-[calc(100%+8px)] z-[90] hidden min-w-[176px] max-w-[216px] overflow-hidden rounded-xl border border-border/90 bg-card shadow-[0_10px_22px_rgba(15,23,42,0.10)]';
 
     this.element.append(
       this.prevBtn,
@@ -183,21 +183,18 @@ export class RoutineStatusSelector {
         size: 14,
         strokeWidth: 1.7,
       });
-      leading.classList.add(
-        'shrink-0',
-        ROUTINE_STATUS_ICON_TONE_CLASS[status]
-      );
+      leading.classList.add('shrink-0', ROUTINE_STATUS_ICON_TONE_CLASS[status]);
 
       const trailing = isActive
         ? createIcon('check', { size: 14, strokeWidth: 2 })
         : null;
-      trailing?.classList.add('shrink-0', 'text-slate-700');
+      trailing?.classList.add('shrink-0', 'text-secondary-foreground');
 
       const option = document.createElement('button');
       option.type = 'button';
       option.className = isActive
-        ? 'flex w-full items-center justify-between bg-slate-100 p-3.5 text-left text-[12px] font-medium text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300'
-        : 'flex w-full items-center justify-between p-3.5 text-left text-[12px] font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300';
+        ? 'flex w-full items-center justify-between bg-surface-muted p-3.5 text-left text-[12px] font-medium text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+        : 'flex w-full items-center justify-between p-3.5 text-left text-[12px] font-medium text-secondary-foreground transition-colors hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
       const content = document.createElement('span');
       content.className = 'inline-flex min-w-0 items-center gap-2';
@@ -236,10 +233,10 @@ export class RoutineStatusSelector {
     const status = this.currentStatus ?? Status.Active;
     this.statusLabel.textContent = this.currentStatus
       ? getRoutineStatusLabel(status, this.i18n)
-      : this.i18n?.t('selectionMenu.changeStatus') ?? 'Status';
+      : (this.i18n?.t('selectionMenu.changeStatus') ?? 'Status');
     this.statusLabel.className = this.currentStatus
       ? `truncate ${ROUTINE_STATUS_LABEL_TONE_CLASS[status]}`
-      : 'truncate text-slate-700';
+      : 'truncate text-secondary-foreground';
     this.applyToneClasses(
       this.triggerBtn,
       Object.values(ROUTINE_STATUS_TRIGGER_BG_CLASS)
@@ -274,7 +271,9 @@ export class RoutineStatusSelector {
     element: HTMLElement,
     classGroups: readonly string[]
   ): void {
-    classGroups.forEach((group) => this.toggleClassNames(element, group, false));
+    classGroups.forEach((group) =>
+      this.toggleClassNames(element, group, false)
+    );
   }
 
   private toggleClassNames(
