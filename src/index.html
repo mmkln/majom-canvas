@@ -6,10 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Majom | Visual planning workspace for individuals</title>
+    <title>Visual planner for goals, tasks and routines | Majom</title>
     <meta
       name="description"
-      content="Majom is a visual planning workspace for individuals who want to turn goals, tasks, boards, routines, and ideas into one clear personal system."
+      content="Majom is a private visual planning workspace that connects goals, tasks, boards, routines and notes—built for people who work solo."
     />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="theme-color" content="#09090b" />
@@ -18,24 +18,28 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Majom | Visual planning workspace for individuals"
+      content="Turn scattered work into one visual plan | Majom"
     />
     <meta
       property="og:description"
-      content="Plan goals, tasks, boards, routines, and ideas in one personal visual workspace."
+      content="Connect goals, tasks, boards, routines and notes in one private visual workspace."
     />
     <meta property="og:url" content="https://gomajom.com/" />
     <meta property="og:image" content="https://gomajom.com/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="1454" />
+    <meta property="og:image:height" content="967" />
+    <meta
+      property="og:image:alt"
+      content="Majom dark visual planning workspace with a schedule and connected work on a canvas"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Majom | Visual planning workspace for individuals"
+      content="Turn scattered work into one visual plan | Majom"
     />
     <meta
       name="twitter:description"
-      content="Plan goals, tasks, boards, routines, and ideas in one personal visual workspace."
+      content="Connect goals, tasks, boards, routines and notes in one private visual workspace."
     />
     <meta name="twitter:image" content="https://gomajom.com/og-image.png" />
     <link
@@ -77,10 +81,25 @@
 
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
-        document.documentElement.setAttribute(
-          'data-majom-auth-restore',
-          'pending'
+        var shouldRestoreSession = false;
+        try {
+          shouldRestoreSession = Boolean(localStorage.getItem('refresh'));
+        } catch (_error) {
+          // A missing storage hint means the public landing can paint safely.
+        }
+        var hashParameters = new URLSearchParams(
+          window.location.hash.replace(/^#/, '')
         );
+        shouldRestoreSession =
+          shouldRestoreSession ||
+          hashParameters.has('sso_code') ||
+          hashParameters.has('sso_error');
+        if (shouldRestoreSession) {
+          document.documentElement.setAttribute(
+            'data-majom-auth-restore',
+            'pending'
+          );
+        }
         var themeColorMeta = document.querySelector('meta[name="theme-color"]');
         if (themeColorMeta) {
           themeColorMeta.setAttribute(
@@ -118,7 +137,7 @@
             "publisher": {
               "@id": "https://gomajom.com/#organization"
             },
-            "description": "A visual planning workspace for individuals who want one personal system for goals, tasks, boards, routines, and ideas."
+            "description": "A private visual planning workspace that connects goals, tasks, boards, routines, and notes for people who work solo."
           },
           {
             "@type": "SoftwareApplication",
@@ -128,7 +147,7 @@
             "operatingSystem": "Web",
             "url": "https://gomajom.com/",
             "image": "https://gomajom.com/og-image.png",
-            "description": "Majom is a visual planning workspace for individuals who want to turn goals, tasks, boards, routines, and ideas into one clear personal system.",
+            "description": "Majom turns scattered goals and tasks into one visual plan by connecting goals, tasks, boards, routines, and notes in a private workspace.",
             "publisher": {
               "@id": "https://gomajom.com/#organization"
             }
@@ -142,7 +161,7 @@
                 "name": "What is Majom?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Majom is a visual planning workspace for individuals. It helps one person connect goals, tasks, boards, routines, and ideas in a single private workspace."
+                  "text": "Majom is a private visual planning workspace for people who work solo. It connects goals, tasks, boards, routines, and notes so the next action stays visible."
                 }
               },
               {
@@ -260,88 +279,60 @@
 
       <section
         id="majom-top"
-        class="relative flex min-h-[82vh] items-end overflow-hidden bg-surface-hover px-5 pb-12 pt-24 sm:px-8 lg:px-12"
+        class="bg-surface-hover px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
       >
         <div
-          aria-hidden="true"
-          class="absolute inset-0 hidden bg-cover bg-center md:block"
-          style="
-            background-image:
-              linear-gradient(
-                90deg,
-                var(--landing-hero-overlay-start) 0%,
-                var(--landing-hero-overlay-mid) 48%,
-                var(--landing-hero-overlay-end) 100%
-              ),
-              url('/landing-hero.png');
-          "
-        ></div>
-        <div class="relative z-10 mx-auto w-full max-w-7xl">
-          <p
-            class="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-success-emphasis"
-          >
-            Visual planning for individuals
-          </p>
-          <h1
-            class="max-w-4xl text-4xl font-semibold leading-[1.04] text-foreground sm:text-5xl lg:text-6xl"
-          >
-            A personal workspace for goals, tasks, boards, routines, and ideas
-          </h1>
-          <p class="mt-6 max-w-2xl text-lg leading-8 text-secondary-foreground">
-            Majom helps solo makers, learners, and independent operators turn
-            scattered work into one clear visual system without team process
-            overhead.
-          </p>
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <button type="button" data-landing-action="sign-in">
-              Open Majom
-            </button>
-            <a
-              href="#majom-faq"
-              class="inline-flex h-11 items-center justify-center rounded-lg bg-card px-5 text-sm font-semibold text-foreground shadow-sm ring-1 ring-ring hover:bg-surface-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-              >Read the FAQ</a
+          class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]"
+        >
+          <div>
+            <p
+              class="text-sm font-semibold uppercase tracking-[0.18em] text-success-emphasis"
             >
+              Visual planning for people who work solo
+            </p>
+            <h1
+              class="mt-4 text-4xl font-semibold leading-[1.04] text-foreground sm:text-5xl lg:text-6xl"
+            >
+              Turn scattered goals and tasks into one visual plan
+            </h1>
+            <p
+              class="mt-6 max-w-2xl text-lg leading-8 text-secondary-foreground"
+            >
+              Majom connects your goals, tasks, boards, routines, and notes in
+              one private workspace—so you can see what matters and what to do
+              next.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <button type="button" data-landing-action="sign-in">
+                Start planning
+              </button>
+              <a
+                href="#how-it-works"
+                class="inline-flex h-11 items-center justify-center rounded-lg bg-card px-5 text-sm font-semibold text-foreground shadow-sm ring-1 ring-ring hover:bg-surface-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                >See how it works</a
+              >
+            </div>
+            <ul
+              class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-secondary-foreground"
+              aria-label="Product highlights"
+            >
+              <li>One private workspace</li>
+              <li>Canvas and boards</li>
+              <li>AI-assisted planning</li>
+            </ul>
           </div>
-          <dl
-            class="mt-10 grid max-w-4xl grid-cols-1 gap-4 text-sm text-secondary-foreground sm:grid-cols-3"
+          <figure
+            class="overflow-hidden rounded-2xl border border-border bg-neutral-solid shadow-2xl"
           >
-            <div
-              class="rounded-lg bg-card/80 p-4 shadow-sm ring-1 ring-ring/80"
-            >
-              <dt class="font-semibold text-foreground">Canvas first</dt>
-              <dd class="mt-1">
-                Map the work visually before it becomes a rigid list.
-              </dd>
-            </div>
-            <div
-              class="rounded-lg bg-card/80 p-4 shadow-sm ring-1 ring-ring/80"
-            >
-              <dt class="font-semibold text-foreground">Personal system</dt>
-              <dd class="mt-1">
-                Connect goals, boards, tasks, routines, and notes.
-              </dd>
-            </div>
-            <div
-              class="rounded-lg bg-card/80 p-4 shadow-sm ring-1 ring-ring/80"
-            >
-              <dt class="font-semibold text-foreground">AI-assisted</dt>
-              <dd class="mt-1">
-                Use AI to clarify, decompose, and structure your plan.
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="bg-card px-5 py-16 sm:px-8 lg:px-12">
-        <div class="mx-auto max-w-7xl">
-          <div class="overflow-hidden rounded-lg bg-neutral-solid shadow-xl">
             <img
-              src="/landing-hero.png"
-              alt="Majom visual planning workspace preview"
+              src="/product-overview-dark.png"
+              width="1454"
+              height="967"
+              alt="Majom dark visual planning workspace with a daily schedule, goal, story, and task connected on a canvas"
               class="h-auto w-full object-cover"
+              fetchpriority="high"
             />
-          </div>
+          </figure>
         </div>
       </section>
 
@@ -371,11 +362,11 @@
                 1
               </p>
               <h3 class="text-xl font-semibold text-foreground">
-                Canvas first
+                See the whole plan
               </h3>
               <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Visualize work and structure ideas on a free canvas before
-                committing them to a strict task list.
+                Connect goals, projects, tasks, and routines without losing the
+                bigger picture.
               </p>
             </article>
             <article class="rounded-lg bg-surface-hover p-6">
@@ -385,11 +376,11 @@
                 2
               </p>
               <h3 class="text-xl font-semibold text-foreground">
-                One personal system
+                Move from goal to next action
               </h3>
               <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Keep goals, current tasks, boards, project context, and daily
-                routines in one connected private workspace.
+                Break large intentions into concrete work while keeping every
+                task connected.
               </p>
             </article>
             <article class="rounded-lg bg-surface-hover p-6">
@@ -399,11 +390,11 @@
                 3
               </p>
               <h3 class="text-xl font-semibold text-foreground">
-                AI thinking support
+                Plan with AI, stay in control
               </h3>
               <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Use AI to clarify thoughts, split goals into smaller work, and
-                organize your own planning process.
+                Use AI to clarify and structure your thinking without handing
+                over ownership.
               </p>
             </article>
           </div>
@@ -665,16 +656,16 @@
             <p
               class="text-sm font-semibold uppercase tracking-[0.18em] text-success-emphasis"
             >
-              Public docs
+              Guides and comparisons
             </p>
             <h2
               class="mt-3 text-3xl font-semibold leading-tight text-foreground sm:text-4xl"
             >
-              Crawler-readable product references
+              Find the planning workflow that fits you
             </h2>
             <p class="mt-4 text-base leading-7 text-secondary-foreground">
-              These static markdown files describe Majom for search engines, AI
-              answer engines, and people who want direct product context.
+              Explore practical guides to visual planning, personal kanban,
+              privacy, and how Majom compares with other productivity tools.
             </p>
           </div>
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -734,9 +725,9 @@
                 What is Majom?
               </summary>
               <p class="mt-3 text-base leading-7 text-secondary-foreground">
-                Majom is a visual planning workspace for individuals. It helps
-                one person connect goals, tasks, boards, routines, and ideas in
-                a single private workspace.
+                Majom is a private visual planning workspace for people who work
+                solo. It connects goals, tasks, boards, routines, and notes so
+                the next action stays visible.
               </p>
             </details>
             <details class="rounded-lg bg-surface-hover p-6">
@@ -810,13 +801,34 @@
       </section>
 
       <footer
-        class="border-t border-border bg-surface-hover px-5 py-10 sm:px-8 lg:px-12"
+        class="border-t border-border bg-surface-hover px-5 py-12 sm:px-8 lg:px-12"
       >
         <div
-          class="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-secondary-foreground md:flex-row md:items-center md:justify-between"
+          class="mx-auto grid max-w-7xl gap-8 text-sm text-secondary-foreground md:grid-cols-[1fr_auto] md:items-end"
         >
-          <p class="text-base font-semibold text-foreground">Majom</p>
-          <p>&copy; 2026 Majom. A visual planning workspace for individuals.</p>
+          <div>
+            <p class="text-base font-semibold text-foreground">Majom</p>
+            <p class="mt-2 max-w-md leading-6">
+              One private visual workspace for goals, tasks, boards, routines,
+              and notes.
+            </p>
+            <p class="mt-5">&copy; 2026 Majom.</p>
+          </div>
+          <nav
+            aria-label="Footer"
+            class="flex flex-wrap gap-x-6 gap-y-3 font-medium"
+          >
+            <a href="#features" class="hover:text-foreground">Features</a>
+            <a href="#compare" class="hover:text-foreground">Compare</a>
+            <a
+              href="/docs/privacy-personal-workspace.md"
+              class="hover:text-foreground"
+              >Privacy</a
+            >
+            <a href="/llms.txt" class="hover:text-foreground"
+              >Product summary</a
+            >
+          </nav>
         </div>
       </footer>
     </main>

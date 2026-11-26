@@ -18,10 +18,21 @@ function readAuthRestoreScript(): string {
 describe('index auth restore guard', () => {
   afterEach(() => {
     window.localStorage.clear();
+    window.history.replaceState(null, '', '/');
     document.documentElement.removeAttribute('data-majom-auth-restore');
   });
 
-  it('hides the public landing until the HttpOnly session check finishes', () => {
+  it('paints the public landing immediately when there is no session hint', () => {
+    window.eval(readAuthRestoreScript());
+
+    expect(
+      document.documentElement.hasAttribute('data-majom-auth-restore')
+    ).toBe(false);
+  });
+
+  it('hides the public landing while a refresh-token session is restored', () => {
+    window.localStorage.setItem('refresh', 'refresh-token');
+
     window.eval(readAuthRestoreScript());
 
     expect(
@@ -29,9 +40,8 @@ describe('index auth restore guard', () => {
     ).toBe('pending');
   });
 
-  it('does not depend on legacy localStorage tokens that cannot represent the cookie session', () => {
-    document.documentElement.removeAttribute('data-majom-auth-restore');
-    window.localStorage.setItem('refresh', 'legacy-token');
+  it('hides the public landing while an SSO callback is processed', () => {
+    window.history.replaceState(null, '', '/#sso_code=one-time-code');
 
     window.eval(readAuthRestoreScript());
 

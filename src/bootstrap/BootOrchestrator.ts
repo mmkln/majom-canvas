@@ -21,13 +21,18 @@ import type { BootEvent, BootState } from './BootState.ts';
 import { nextBootState } from './BootStateMachine.ts';
 import { GlobalAppHeader } from './GlobalAppHeader.ts';
 import { PublicLandingPage } from './PublicLandingPage.ts';
-import { RuntimeHost } from './RuntimeHost.ts';
+import type { RuntimeHost } from './RuntimeHost.ts';
 import {
   createAppRuntime,
   readThemePreference,
   ThemeDomBinding,
   type AppRuntime,
 } from '../app-runtime/index.ts';
+
+type AuthenticatedWorkspaceRuntime = {
+  globalHeader: GlobalAppHeader;
+  runtimeHost: RuntimeHost;
+};
 
 export class BootOrchestrator {
   private readonly runtime: AppRuntime;
@@ -39,8 +44,6 @@ export class BootOrchestrator {
   private readonly wallpaperService = new WallpaperService(
     new WallpaperApiService(this.http)
   );
-  private readonly runtimeHost: RuntimeHost;
-  private readonly globalHeader: GlobalAppHeader;
   private readonly landingPage: PublicLandingPage;
   private readonly loadingScreen: LoadingScreen;
   private readonly minLoadingScreenMs: number;
@@ -53,6 +56,9 @@ export class BootOrchestrator {
   private bootInFlight = false;
   private logoutInProgress = false;
   private sessionRestoreFailureHandled = false;
+  private authenticatedRuntime: AuthenticatedWorkspaceRuntime | null = null;
+  private authenticatedRuntimePromise: Promise<AuthenticatedWorkspaceRuntime> | null =
+    null;
 
   constructor() {
     this.runtime = createAppRuntime({
@@ -62,10 +68,6 @@ export class BootOrchestrator {
     this.themeDomBinding = new ThemeDomBinding(this.runtime);
     this.themeDomBinding.mount();
 
-    this.globalHeader = new GlobalAppHeader(this.runtime);
-    this.runtimeHost = new RuntimeHost(this.wallpaperService, this.runtime, {
-      userApiService: this.userApi,
-    });
     this.landingPage = new PublicLandingPage({
       onSignIn: () => this.beginLogin(),
     });
@@ -84,8 +86,14 @@ export class BootOrchestrator {
     this.bindAuthFlow();
     window.addEventListener('focus', this.windowFocusHandler);
     document.addEventListener('visibilitychange', this.visibilityChangeHandler);
-    this.runtimeHost.hideCanvas();
     this.dispatch('app_start');
+
+    if (!this.authService.hasSessionRestoreHint()) {
+      this.dispatch('session_missing');
+      this.render();
+      return;
+    }
+
     this.render();
     void this.restoreSessionAndBoot();
   }
@@ -112,13 +120,15 @@ export class BootOrchestrator {
   }
 
   private render(): void {
+    const authenticatedRuntime = this.authenticatedRuntime;
+
     if (this.state === 'checking_session') {
       document.documentElement.setAttribute(
         'data-majom-auth-restore',
         'pending'
       );
-      this.globalHeader.unmount();
-      this.runtimeHost.hideCanvas();
+      authenticatedRuntime?.globalHeader.unmount();
+      authenticatedRuntime?.runtimeHost.hideCanvas();
       this.landingPage.hide();
       this.loadingScreen.showLoading((i18n) => i18n.t('loading.fetchingData'));
       return;
@@ -127,32 +137,32 @@ export class BootOrchestrator {
     document.documentElement.removeAttribute('data-majom-auth-restore');
 
     if (this.state === 'landing') {
-      this.globalHeader.unmount();
-      this.runtimeHost.hideCanvas();
+      authenticatedRuntime?.globalHeader.unmount();
+      authenticatedRuntime?.runtimeHost.hideCanvas();
       this.loadingScreen.hide();
       this.landingPage.show();
       return;
     }
 
     if (this.state === 'login_required') {
-      this.globalHeader.unmount();
-      this.runtimeHost.hideCanvas();
+      authenticatedRuntime?.globalHeader.unmount();
+      authenticatedRuntime?.runtimeHost.hideCanvas();
       this.landingPage.hide();
       this.loadingScreen.showLoading((i18n) => i18n.t('loading.fetchingData'));
       return;
     }
 
     if (this.state === 'booting') {
-      this.globalHeader.unmount();
-      this.runtimeHost.hideCanvas();
+      authenticatedRuntime?.globalHeader.unmount();
+      authenticatedRuntime?.runtimeHost.hideCanvas();
       this.landingPage.hide();
       this.loadingScreen.showLoading((i18n) => i18n.t('loading.fetchingData'));
       return;
     }
 
     if (this.state === 'boot_error') {
-      this.globalHeader.unmount();
-      this.runtimeHost.hideCanvas();
+      authenticatedRuntime?.globalHeader.unmount();
+      authenticatedRuntime?.runtimeHost.hideCanvas();
       this.landingPage.hide();
       this.loadingScreen.showError(
         (i18n) => i18n.t('loading.canvasFailed'),
@@ -165,8 +175,8 @@ export class BootOrchestrator {
 
     this.landingPage.hide();
     this.loadingScreen.hide();
-    this.globalHeader.mount(document.body);
-    this.runtimeHost.showCanvas();
+    authenticatedRuntime?.globalHeader.mount(document.body);
+    authenticatedRuntime?.runtimeHost.showCanvas();
   }
 
   private async restoreSessionAndBoot(): Promise<void> {
@@ -216,8 +226,9 @@ export class BootOrchestrator {
     this.bootInFlight = true;
     const startedAt = Date.now();
     try {
+      const { runtimeHost } = await this.ensureAuthenticatedRuntime();
       await this.initializeUserSessionContext();
-      await this.runtimeHost.start();
+      await runtimeHost.start();
       this.dispatch('boot_succeeded');
     } catch (error) {
       console.error('Failed to initialize authenticated app session.', error);
@@ -237,6 +248,34 @@ export class BootOrchestrator {
       this.bootInFlight = false;
       this.render();
     }
+  }
+
+  /**
+   * Keeps the authenticated canvas graph out of the anonymous landing bundle.
+   * BootOrchestrator remains the only owner of the landing/login/ready states.
+   */
+  private async ensureAuthenticatedRuntime(): Promise<AuthenticatedWorkspaceRuntime> {
+    if (this.authenticatedRuntime) return this.authenticatedRuntime;
+
+    if (!this.authenticatedRuntimePromise) {
+      this.authenticatedRuntimePromise = import('./RuntimeHost.ts')
+        .then(({ RuntimeHost }) => {
+          const authenticatedRuntime = {
+            globalHeader: new GlobalAppHeader(this.runtime),
+            runtimeHost: new RuntimeHost(this.wallpaperService, this.runtime, {
+              userApiService: this.userApi,
+            }),
+          };
+          this.authenticatedRuntime = authenticatedRuntime;
+          return authenticatedRuntime;
+        })
+        .catch((error: unknown) => {
+          this.authenticatedRuntimePromise = null;
+          throw error;
+        });
+    }
+
+    return this.authenticatedRuntimePromise;
   }
 
   private async initializeUserSessionContext(): Promise<void> {
@@ -269,8 +308,8 @@ export class BootOrchestrator {
     this.dispatch('logout');
     clearUserPreferences();
     this.themeDomBinding.dispose();
-    this.runtimeHost.dispose();
-    this.globalHeader.unmount();
+    this.authenticatedRuntime?.runtimeHost.dispose();
+    this.authenticatedRuntime?.globalHeader.unmount();
     this.render();
     try {
       await this.authService.logout();

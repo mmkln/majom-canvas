@@ -80,6 +80,21 @@ function readRefreshToken(): string | null {
   }
 }
 
+/**
+ * Reports whether the browser has enough information to attempt session
+ * restoration. This check is intentionally side-effect free so the boot owner
+ * can decide whether the public landing needs to be hidden before first paint.
+ */
+export function hasSessionRestoreHint(): boolean {
+  if (readRefreshToken()) return true;
+  if (typeof window === 'undefined') return false;
+
+  const parameters = new URLSearchParams(
+    window.location.hash.replace(/^#/, '')
+  );
+  return parameters.has('sso_code') || parameters.has('sso_error');
+}
+
 function storeRefreshToken(token: string | null): void {
   try {
     if (token) localStorage.setItem(REFRESH_TOKEN_KEY, token);
@@ -185,6 +200,10 @@ export class AuthService {
 
   constructor(baseUrl?: string) {
     if (baseUrl) this.baseUrl = baseUrl;
+  }
+
+  public hasSessionRestoreHint(): boolean {
+    return hasSessionRestoreHint();
   }
 
   public async restoreSession(): Promise<boolean> {
