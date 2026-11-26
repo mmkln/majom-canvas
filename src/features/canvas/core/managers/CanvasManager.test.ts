@@ -10,7 +10,10 @@ import { GoalElement } from '../../elements/GoalElement.ts';
 import { TaskElement } from '../../elements/TaskElement.ts';
 import { ElementStatus } from '../../elements/ElementStatus.ts';
 import { CanvasClientStorage } from '../services/CanvasClientStorage.ts';
-import { DEFAULT_CANVAS_THEME } from '../../theme/canvasTheme.ts';
+import {
+  DEFAULT_CANVAS_THEME,
+  resolveCanvasTheme,
+} from '../../theme/canvasTheme.ts';
 
 type AnimationLoopHarness = {
   isAnimationRunning: boolean;
@@ -263,6 +266,51 @@ describe('CanvasManager theme updates', () => {
     expect(harness.canvasTheme).toBe(DEFAULT_CANVAS_THEME);
     expect(harness.renderer.invalidateBackground).toHaveBeenCalledTimes(1);
     expect(harness.requestDraw).toHaveBeenCalledTimes(1);
+  });
+
+  it('draws hydration placeholders with the active canvas palette', () => {
+    const darkTheme = resolveCanvasTheme('dark');
+    const ctx = {
+      fillStyle: '',
+      save: vi.fn(),
+      restore: vi.fn(),
+      setLineDash: vi.fn(),
+      beginPath: vi.fn(),
+      roundRect: vi.fn(),
+      fill: vi.fn(),
+    };
+    const harness = {
+      ctx,
+      panZoom: { scale: 1 },
+      canvasTheme: darkTheme,
+    };
+
+    (
+      CanvasManager.prototype as unknown as {
+        drawLoadingPlaceholder: (
+          this: typeof harness,
+          placeholder: {
+            elementType: 'task';
+            elementUuid: string;
+            x: number;
+            y: number;
+            width: number;
+            height: number;
+            isFocused: false;
+          }
+        ) => void;
+      }
+    ).drawLoadingPlaceholder.call(harness, {
+      elementType: 'task',
+      elementUuid: 'loading-task',
+      x: 20,
+      y: 30,
+      width: 160,
+      height: 48,
+      isFocused: false,
+    });
+
+    expect(ctx.fillStyle).toBe(darkTheme.interaction.loadingPlaceholderFill);
   });
 });
 

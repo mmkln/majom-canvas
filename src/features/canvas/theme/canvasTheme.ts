@@ -38,6 +38,7 @@ export type CanvasThemePalette = {
     hoverOutline: string;
     regionSelectionBorder: string;
     regionSelectionFill: string;
+    loadingPlaceholderFill: string;
     taskDropPlaceholderFill: string;
     tempConnectionLine: string;
   };
@@ -105,6 +106,7 @@ const lightPalette: CanvasThemePalette = {
     hoverOutline: 'rgba(29,78,216,0.4)',
     regionSelectionBorder: '#1d4ed8',
     regionSelectionFill: 'rgba(29,78,216,0.2)',
+    loadingPlaceholderFill: '#e5e7eb',
     taskDropPlaceholderFill: 'rgba(29,78,216,0.16)',
     tempConnectionLine: '#000000',
   },
@@ -174,6 +176,7 @@ const darkPalette: CanvasThemePalette = {
     hoverOutline: 'rgba(96,165,250,0.52)',
     regionSelectionBorder: '#60a5fa',
     regionSelectionFill: 'rgba(96,165,250,0.22)',
+    loadingPlaceholderFill: 'rgba(148,163,184,0.22)',
     taskDropPlaceholderFill: 'rgba(96,165,250,0.22)',
     tempConnectionLine: '#e2e8f0',
   },

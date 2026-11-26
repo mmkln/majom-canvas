@@ -793,7 +793,7 @@ export class CanvasManager {
     const width = Math.max(1, placeholder.width);
     const height = Math.max(1, placeholder.height);
     this.ctx.save();
-    this.ctx.fillStyle = '#e5e7eb';
+    this.ctx.fillStyle = this.canvasTheme.interaction.loadingPlaceholderFill;
     this.ctx.setLineDash([]);
     if (placeholder.elementType === 'task') {
       this.ctx.beginPath();
