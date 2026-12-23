@@ -1,4 +1,14 @@
 #majom-public-landing {
+  --octagon: polygon(
+    29.289322% 0,
+    70.710678% 0,
+    100% 29.289322%,
+    100% 70.710678%,
+    70.710678% 100%,
+    29.289322% 100%,
+    0 70.710678%,
+    0 29.289322%
+  );
   --paper: #fffbf5;
   --ink: #101010;
   --blue: #103bef;
@@ -97,7 +107,7 @@
   & #majom-top,
   .closing {
     text-align: center;
-    padding: clamp(34px, 4.5vw, 82px) 0;
+    padding: clamp(34px, 2.6vw, 48px) 0;
   }
   & h1,
   & h2 {
@@ -107,7 +117,7 @@
     text-wrap: balance;
   }
   & h1 {
-    font-size: clamp(32px, 7.8vw, 118px);
+    font-size: clamp(32px, 7.5vw, 106px);
     line-height: 0.98;
   }
   & em {
@@ -129,12 +139,13 @@
     position: relative;
     padding: 32px 0;
   }
+  & .book-map:before,
   & .demo-grid:before {
     content: '';
     position: absolute;
     inset: 0;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='55.426' viewBox='0 0 96 55.426'%3E%3Cpath d='M0 27.713H32L48 0H80L96 27.713L80 55.426H48L32 27.713' stroke='%23e4dfd6' stroke-width='.8' fill='none'/%3E%3C/svg%3E");
-    mask-image: radial-gradient(ellipse, #000 20%, transparent 77%);
+    mask-image: radial-gradient(ellipse, #000 45%, transparent 85%);
   }
   & .plan-demo {
     width: min(96%, 1120px);
@@ -151,7 +162,7 @@
     pointer-events: none;
     fill: none;
     stroke: var(--blue);
-    stroke-width: 3;
+    stroke-width: 2.5;
   }
   & .goal-position {
     position: absolute;
@@ -162,19 +173,10 @@
   }
   & .demo-goal {
     width: 100%;
-    aspect-ratio: 1.25;
+    aspect-ratio: 1;
     background: var(--blue);
     color: white;
-    clip-path: polygon(
-      24% 0,
-      76% 0,
-      100% 28%,
-      100% 72%,
-      76% 100%,
-      24% 100%,
-      0 72%,
-      0 28%
-    );
+    clip-path: var(--octagon);
     cursor: grab;
     touch-action: none;
     font-size: clamp(20px, 2.4vw, 36px);
@@ -192,8 +194,8 @@
   }
   & .hint {
     position: absolute;
-    right: 94%;
-    bottom: 82%;
+    right: 86%;
+    bottom: 77%;
     white-space: nowrap;
     font:
       italic 600 clamp(17px, 2vw, 28px) Georgia,
@@ -239,22 +241,17 @@
     letter-spacing: -0.04em;
     line-height: 1.2;
   }
-  & fieldset:before,
-  & .goal-position:after {
+  & fieldset:before {
     content: '';
     position: absolute;
     top: 50%;
     left: -1px;
     transform: translate(-50%, -50%);
-    width: 17px;
-    height: 17px;
-    background: white;
-    border: 3px solid var(--blue);
+    width: 11px;
+    height: 11px;
+    background: var(--blue);
     border-radius: 50%;
     pointer-events: none;
-  }
-  & .goal-position:after {
-    left: 100%;
   }
   & label {
     display: flex;
@@ -278,7 +275,7 @@
     width: 1.12em;
     height: 1.12em;
     border: 1.7px solid;
-    border-radius: 50%;
+    border-radius: 4px;
     cursor: pointer;
     display: grid;
     place-items: center;
@@ -307,7 +304,10 @@
   }
   & .reset-demo {
     color: var(--blue);
-    text-decoration: underline;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     padding: 8px;
   }
   & .story,
@@ -321,7 +321,7 @@
   .closing {
     width: min(90%, 1120px);
     margin: auto;
-    padding: 7vw 0;
+    padding: clamp(42px, 4vw, 70px) 0;
   }
   & .story {
     display: grid;
@@ -329,8 +329,203 @@
     gap: 6%;
     align-items: center;
   }
-  & .story img {
-    border-radius: 16px;
+  & .book-map {
+    position: relative;
+    aspect-ratio: 2;
+    container-type: inline-size;
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  & .book-map svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 2;
+  }
+  & .book-map b {
+    position: absolute;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    line-height: 1.04;
+    color: white;
+    background: var(--blue);
+    clip-path: var(--octagon);
+    width: 16%;
+    aspect-ratio: 1;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    font-size: 3cqw;
+  }
+  & .book-map b:first-of-type {
+    width: 21%;
+    font-size: 4cqw;
+  }
+  & .book-map b:not(:first-of-type) {
+    left: 41%;
+    top: 25.33%;
+  }
+  & .book-map b:last-of-type {
+    top: 74.67%;
+  }
+  & .book-map div {
+    position: absolute;
+    top: 25.33%;
+    left: 66%;
+    width: 32%;
+    transform: translateY(-50%);
+    padding: 1.4%;
+    border: 1px dashed var(--blue);
+    border-radius: 2cqw;
+    display: grid;
+    gap: 1cqw;
+    background: var(--paper);
+  }
+  & .book-map div:last-child {
+    top: 74.67%;
+  }
+  & .book-map span {
+    font-size: 2.55cqw;
+    display: flex;
+    align-items: center;
+    gap: 1cqw;
+    border: 1px solid #bbb;
+    border-radius: 1cqw;
+    background: white;
+    height: 7.6cqw;
+    padding-left: 1cqw;
+  }
+  & .book-map span:before {
+    content: '';
+    border: 1px solid;
+    border-radius: 0.4cqw;
+    width: 2cqw;
+    height: 2cqw;
+  }
+  & .demo-actions output {
+    border-left: 1px solid #aaa;
+    padding-left: 20px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  & .reset-demo span {
+    font-size: 22px;
+  }
+  & .demo-goal:hover {
+    background: #0528bf;
+  }
+  & .demo-goal:active {
+    background: #254efe;
+  }
+  & .guide-links svg {
+    width: 60%;
+    max-height: 155px;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin: 0 auto 24px;
+  }
+  & .guide-links strong {
+    display: block;
+    font-size: clamp(21px, 2vw, 27px);
+    letter-spacing: -0.045em;
+  }
+  & .guide-links small {
+    display: block;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.45;
+    margin-top: 6px;
+  }
+  & summary {
+    list-style: none;
+  }
+  & summary::-webkit-details-marker {
+    display: none;
+  }
+  & #majom-faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  & #majom-faq summary:after {
+    content: '+';
+    font: 24px/1 Arial;
+  }
+  & #majom-faq details[open] summary:after {
+    transform: rotate(45deg);
+  }
+  & summary:hover,
+  & details[open] strong {
+    color: var(--blue);
+  }
+  & .guide-links details {
+    border: 0;
+  }
+  & .guide-links details[open] svg,
+  & .guide-links summary:hover svg {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+  & .guide-links details[open] strong span {
+    display: inline-block;
+    transform: rotate(90deg);
+  }
+  & footer nav {
+    display: flex;
+    gap: 24px;
+    font-weight: 600;
+  }
+  & footer small {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-left: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & button,
+    & label,
+    & input,
+    & summary,
+    & summary:after,
+    & .guide-links svg {
+      transition:
+        background-color 0.2s,
+        color 0.2s,
+        transform 0.28s,
+        border-color 0.2s;
+    }
+    & .branches path {
+      stroke-dasharray: 1;
+      animation: majom-line 0.65s 0.15s ease-out backwards;
+    }
+    & .task-groups fieldset {
+      animation: majom-fade 0.45s ease-out backwards;
+    }
+    & .demo-goal {
+      animation: majom-rise 0.45s ease-out backwards;
+    }
+    & fieldset:first-child {
+      animation-delay: 0.24s;
+    }
+    & fieldset:last-child {
+      animation-delay: 0.36s;
+    }
+    & input:checked {
+      animation: majom-check 0.32s ease-out;
+    }
+    & details[open] p {
+      animation: majom-rise 0.25s ease-out;
+    }
+    & section [data-landing-action]:hover {
+      transform: translateY(-2px);
+    }
   }
   & h2 {
     font-size: clamp(34px, 4vw, 60px);
@@ -343,7 +538,7 @@
     font-size: 18px;
   }
   & .reading {
-    max-width: 880px;
+    max-width: 1120px;
   }
   & .reading h2,
   .closing h2 {
@@ -351,10 +546,9 @@
   }
   & .guide-links {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     column-gap: 35px;
   }
-  & .guide-links a,
   & details {
     padding: 18px 0;
     border-bottom: 1px solid var(--rule);
@@ -368,9 +562,7 @@
     font-size: 14px;
     padding-block: 32px;
   }
-  & footer a:first-child {
-    margin-left: auto;
-  }
+
   @media (max-width: 760px) {
     & .wide-links {
       display: none;
@@ -396,7 +588,7 @@
       grid-template-columns: 1fr;
       gap: 0;
     }
-    & .story img {
+    & .book-map {
       margin-top: 25px;
     }
     & .story,
@@ -426,18 +618,65 @@
     }
     & .hint {
       right: 20%;
-      bottom: 104%;
+      bottom: 99%;
     }
     & .hint svg {
       margin-left: 15%;
       width: 52%;
     }
-    & .demo-actions span {
+    & .guide-links svg {
+      width: 135px;
+      margin: 0 auto 10px;
+    }
+    & .guide-links details {
+      text-align: center;
+    }
+    & footer {
+      flex-wrap: wrap;
+    }
+    & footer small {
+      order: 4;
+      width: 100%;
+      justify-content: center;
+    }
+    & footer nav {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+    }
+    & .book-map {
       width: 100%;
     }
     & footer {
       gap: 12px;
       font-size: 12px;
     }
+  }
+}
+@keyframes majom-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes majom-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes majom-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes majom-check {
+  0% {
+    transform: scale(0.88);
+  }
+  55% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
   }
 }
