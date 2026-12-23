@@ -110,6 +110,7 @@
       })();
     </script>
     <link href="./styles.css" rel="stylesheet" />
+    <link href="./landing.css" rel="stylesheet" />
     <style>
       html[data-majom-auth-restore='pending'] #majom-public-landing {
         display: none;
@@ -213,623 +214,179 @@
   <body>
     <main
       id="majom-public-landing"
-      class="fixed inset-0 z-[180] overflow-y-auto bg-surface-hover text-foreground"
+      class="fixed inset-0 z-[180] overflow-y-auto"
     >
-      <nav
-        class="sticky top-0 z-50 border-b border-border bg-card/90 backdrop-blur-md"
-      >
-        <div
-          class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12"
+      <header>
+        <a class="brand" href="#majom-top"
+          ><img
+            src="/favicon-96x96.png"
+            width="40"
+            height="40"
+            alt=""
+          />Majom</a
         >
-          <a
-            href="#majom-top"
-            class="text-xl font-semibold tracking-tight text-foreground"
-            >Majom</a
-          >
+        <nav class="wide-links">
+          <a href="#how-it-works">How it works</a><a href="#docs">Guides</a
+          ><a href="#majom-faq">FAQ</a>
+        </nav>
+        <button data-landing-action="sign-in">Sign in ↗</button>
+        <button
+          data-landing-action="toggle-menu"
+          aria-controls="majom-mobile-menu"
+          aria-expanded="false"
+        >
+          Menu
+        </button>
+        <nav id="majom-mobile-menu" data-landing-mobile-menu hidden>
+          <a href="#how-it-works">How it works</a><a href="#docs">Guides</a
+          ><a href="#majom-faq">FAQ</a>
+        </nav>
+      </header>
+      <section id="majom-top">
+        <h1>See the plan.<br />Know what’s <em>next.</em></h1>
+        <p>Connect goals to daily tasks on one visual canvas.</p>
+        <button data-landing-action="sign-in">Start planning →</button>
+        <div class="demo-grid">
           <div
-            class="hidden items-center gap-7 text-sm font-medium text-secondary-foreground md:flex"
+            class="plan-demo"
+            role="group"
+            aria-label="Interactive podcast plan"
           >
-            <a href="#features" class="hover:text-foreground">Features</a>
-            <a href="#use-cases" class="hover:text-foreground">Use cases</a>
-            <a href="#how-it-works" class="hover:text-foreground"
-              >How it works</a
-            >
-            <a href="#audience" class="hover:text-foreground">For whom</a>
-            <a href="#compare" class="hover:text-foreground">Compare</a>
-            <a href="#docs" class="hover:text-foreground">Docs</a>
-            <a href="#majom-faq" class="hover:text-foreground">FAQ</a>
-          </div>
-          <div class="hidden md:block">
-            <button type="button" data-landing-action="sign-in">Sign in</button>
-          </div>
-          <button
-            type="button"
-            data-landing-action="toggle-menu"
-            aria-controls="majom-mobile-menu"
-            aria-expanded="false"
-            class="md:hidden"
-          >
-            Menu
-          </button>
-        </div>
-        <div
-          id="majom-mobile-menu"
-          data-landing-mobile-menu
-          hidden
-          class="border-t border-border bg-card px-5 py-4 md:hidden"
-        >
-          <div
-            class="flex flex-col gap-3 text-sm font-medium text-secondary-foreground"
-          >
-            <a href="#features" class="py-2 hover:text-foreground">Features</a>
-            <a href="#use-cases" class="py-2 hover:text-foreground"
-              >Use cases</a
-            >
-            <a href="#how-it-works" class="py-2 hover:text-foreground"
-              >How it works</a
-            >
-            <a href="#audience" class="py-2 hover:text-foreground">For whom</a>
-            <a href="#compare" class="py-2 hover:text-foreground">Compare</a>
-            <a href="#docs" class="py-2 hover:text-foreground">Docs</a>
-            <a href="#majom-faq" class="py-2 hover:text-foreground">FAQ</a>
-            <button type="button" data-landing-action="sign-in">Sign in</button>
-          </div>
-        </div>
-      </nav>
-
-      <section
-        id="majom-top"
-        class="bg-surface-hover px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
-      >
-        <div
-          class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]"
-        >
-          <div>
-            <p
-              class="text-sm font-semibold uppercase tracking-[0.18em] text-success-emphasis"
-            >
-              Visual planning for people who work solo
-            </p>
-            <h1
-              class="mt-4 text-4xl font-semibold leading-[1.04] text-foreground sm:text-5xl lg:text-6xl"
-            >
-              Turn scattered goals and tasks into one visual plan
-            </h1>
-            <p
-              class="mt-6 max-w-2xl text-lg leading-8 text-secondary-foreground"
-            >
-              Majom connects your goals, tasks, boards, routines, and notes in
-              one private workspace—so you can see what matters and what to do
-              next.
-            </p>
-            <div class="mt-8 flex flex-wrap items-center gap-3">
-              <button type="button" data-landing-action="sign-in">
-                Start planning
+            <svg aria-hidden="true" class="branches">
+              <path />
+              <path />
+            </svg>
+            <div class="goal-position">
+              <span class="hint" aria-hidden="true"
+                >start here<svg viewBox="0 0 90 55">
+                  <path d="M8 3 Q12 42 79 46 M65 33 L81 46 L62 52" /></svg
+              ></span>
+              <button class="demo-goal" aria-describedby="demo-help">
+                Launch my<br />podcast
               </button>
-              <a
-                href="#how-it-works"
-                class="inline-flex h-11 items-center justify-center rounded-lg bg-card px-5 text-sm font-semibold text-foreground shadow-sm ring-1 ring-ring hover:bg-surface-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                >See how it works</a
-              >
             </div>
-            <ul
-              class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-secondary-foreground"
-              aria-label="Product highlights"
-            >
-              <li>One private workspace</li>
-              <li>Canvas and boards</li>
-              <li>AI-assisted planning</li>
-            </ul>
+            <div class="task-groups">
+              <fieldset>
+                <legend>First episode</legend>
+                <label><input type="checkbox" checked />Write outline</label
+                ><label><input type="checkbox" />Record intro</label>
+              </fieldset>
+              <fieldset>
+                <legend>Cover art</legend>
+                <label><input type="checkbox" />Pick colors</label
+                ><label><input type="checkbox" />Draw cover</label>
+              </fieldset>
+            </div>
           </div>
-          <figure
-            class="overflow-hidden rounded-2xl border border-border bg-neutral-solid shadow-2xl"
+        </div>
+        <div class="demo-actions">
+          <span id="demo-help"
+            >Drag the goal or use arrow keys. Check off tasks.</span
+          ><output aria-live="polite">1 of 4 done</output
+          ><button type="button" class="reset-demo">Reset</button>
+        </div>
+      </section>
+      <section class="story" id="how-it-works">
+        <div id="features">
+          <h2>From one goal to a whole project.</h2>
+          <p>
+            Majom is a private visual planner for people working solo. Start
+            with a goal, group related tasks, then switch to a board to decide
+            what to do today.
+          </p>
+          <p id="use-cases">
+            Planning a podcast? Keep episode notes beside the outline, make
+            recording a weekly routine, and ask AI to break down the next
+            episode.
+          </p>
+        </div>
+        <img
+          src="/product-overview-dark.png"
+          width="1454"
+          height="967"
+          loading="lazy"
+          alt="A zoomed-out Majom project with connected goals and groups of tasks in dark mode"
+        />
+      </section>
+      <section class="reading" id="docs">
+        <h2>Guides</h2>
+        <div class="guide-links">
+
+          <a href="/docs/privacy-personal-workspace.md"
+            >Privacy and personal workspace ↗</a
           >
-            <img
-              src="/product-overview-dark.png"
-              width="1454"
-              height="967"
-              alt="Majom dark canvas showing goals, tasks, routines, and boards connected in one visual plan"
-              class="h-auto w-full object-cover"
-              fetchpriority="high"
-            />
-          </figure>
-        </div>
-      </section>
-
-      <section id="features" class="bg-card px-5 py-20 sm:px-8 lg:px-12">
-        <div class="mx-auto max-w-7xl">
-          <div class="mx-auto max-w-3xl text-center">
-            <p
-              class="text-sm font-semibold uppercase tracking-[0.18em] text-success-emphasis"
-            >
-              Core features
-            </p>
-            <h2
-              class="mt-3 text-3xl font-semibold leading-tight text-foreground sm:text-4xl"
-            >
-              Plan the way you think
-            </h2>
-            <p class="mt-4 text-base leading-7 text-secondary-foreground">
-              Majom gives individual planning a structure that can hold messy
-              ideas, concrete next actions, and the relationships between them.
-            </p>
-          </div>
-          <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <article class="rounded-lg bg-surface-hover p-6">
-              <p
-                class="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-success-subtle text-lg font-semibold text-success-emphasis"
-              >
-                1
-              </p>
-              <h3 class="text-xl font-semibold text-foreground">
-                See the whole plan
-              </h3>
-              <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Connect goals, projects, tasks, and routines without losing the
-                bigger picture.
-              </p>
-            </article>
-            <article class="rounded-lg bg-surface-hover p-6">
-              <p
-                class="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-info-subtle text-lg font-semibold text-info-emphasis"
-              >
-                2
-              </p>
-              <h3 class="text-xl font-semibold text-foreground">
-                Move from goal to next action
-              </h3>
-              <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Break large intentions into concrete work while keeping every
-                task connected.
-              </p>
-            </article>
-            <article class="rounded-lg bg-surface-hover p-6">
-              <p
-                class="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-subtle text-lg font-semibold text-primary-emphasis"
-              >
-                3
-              </p>
-              <h3 class="text-xl font-semibold text-foreground">
-                Plan with AI, stay in control
-              </h3>
-              <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Use AI to clarify and structure your thinking without handing
-                over ownership.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="use-cases"
-        class="bg-surface-hover px-5 py-20 sm:px-8 lg:px-12"
-      >
-        <div class="mx-auto max-w-7xl">
-          <div class="max-w-3xl">
-            <p
-              class="text-sm font-semibold uppercase tracking-[0.18em] text-success-emphasis"
-            >
-              Use cases
-            </p>
-            <h2
-              class="mt-3 text-3xl font-semibold leading-tight text-foreground sm:text-4xl"
-            >
-              What you can do with Majom
-            </h2>
-            <p class="mt-4 text-base leading-7 text-secondary-foreground">
-              Majom is built for personal planning moments where ideas, goals,
-              routines, and tasks need to become one coherent system.
-            </p>
-          </div>
-          <div
-            class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
+          <a href="/docs/ai-planning-workspace.md">AI planning workspace ↗</a>
+          <a href="/docs/personal-kanban-with-canvas.md"
+            >Personal kanban with canvas ↗</a
           >
-            <article class="rounded-lg bg-card p-5 shadow-sm ring-1 ring-ring">
-              <h3 class="text-base font-semibold text-foreground">
-                Plan a product idea
-              </h3>
-              <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Map a concept, connect the goal to tasks, and keep execution
-                visible as the idea becomes real.
-              </p>
-            </article>
-            <article class="rounded-lg bg-card p-5 shadow-sm ring-1 ring-ring">
-              <h3 class="text-base font-semibold text-foreground">
-                Turn notes into action
-              </h3>
-              <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Convert research, study notes, and loose thoughts into a visual
-                action map with clear next steps.
-              </p>
-            </article>
-            <article class="rounded-lg bg-card p-5 shadow-sm ring-1 ring-ring">
-              <h3 class="text-base font-semibold text-foreground">
-                Connect boards to goals
-              </h3>
-              <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Use boards for execution while keeping each card connected to
-                the broader planning context.
-              </p>
-            </article>
-            <article class="rounded-lg bg-card p-5 shadow-sm ring-1 ring-ring">
-              <h3 class="text-base font-semibold text-foreground">
-                Clarify with AI
-              </h3>
-              <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Use AI assistance to break down goals, organize ideas, and
-                refine your personal planning process.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="how-it-works"
-        class="bg-surface-hover px-5 py-20 sm:px-8 lg:px-12"
-      >
-        <div
-          class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center"
-        >
-          <div>
-            <h2
-              class="text-3xl font-semibold leading-tight text-foreground sm:text-4xl"
-            >
-              One private place to reason through your work
-            </h2>
-            <p class="mt-4 text-base leading-7 text-secondary-foreground">
-              Majom helps individuals plan at the level where thinking actually
-              happens: goals, tasks, habits, notes, and the connections between
-              them.
-            </p>
-          </div>
-          <div class="space-y-6">
-            <article class="grid grid-cols-[2.5rem_1fr] gap-4">
-              <p
-                class="flex h-10 w-10 items-center justify-center rounded-lg bg-success-subtle text-sm font-semibold text-success-emphasis"
-              >
-                01
-              </p>
-              <div>
-                <h3 class="text-lg font-semibold text-foreground">
-                  Break down goals and tasks
-                </h3>
-                <p class="mt-2 text-sm leading-6 text-secondary-foreground">
-                  Turn large intentions into stories, tasks, and next actions
-                  without losing the bigger picture.
-                </p>
-              </div>
-            </article>
-            <article class="grid grid-cols-[2.5rem_1fr] gap-4">
-              <p
-                class="flex h-10 w-10 items-center justify-center rounded-lg bg-info-subtle text-sm font-semibold text-info-emphasis"
-              >
-                02
-              </p>
-              <div>
-                <h3 class="text-lg font-semibold text-foreground">
-                  Use boards without team noise
-                </h3>
-                <p class="mt-2 text-sm leading-6 text-secondary-foreground">
-                  Track execution on boards while keeping the planning context
-                  connected to the canvas.
-                </p>
-              </div>
-            </article>
-            <article class="grid grid-cols-[2.5rem_1fr] gap-4">
-              <p
-                class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-subtle text-sm font-semibold text-primary-emphasis"
-              >
-                03
-              </p>
-              <div>
-                <h3 class="text-lg font-semibold text-foreground">
-                  Keep routines and focus visible
-                </h3>
-                <p class="mt-2 text-sm leading-6 text-secondary-foreground">
-                  Treat recurring work and focused sessions as part of the same
-                  personal operating system.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="audience"
-        class="bg-neutral-solid px-5 py-20 text-primary-foreground sm:px-8 lg:px-12"
-      >
-        <div class="mx-auto max-w-7xl">
-          <div class="mx-auto max-w-3xl text-center">
-            <h2 class="text-3xl font-semibold leading-tight sm:text-4xl">
-              Built for solo operators, makers, and learners
-            </h2>
-            <p class="mt-4 text-base leading-7 text-neutral-foreground/75">
-              Majom is for people who need a clear personal workspace before
-              they need a company workflow. It favors individual clarity, visual
-              reasoning, and low-friction planning.
-            </p>
-          </div>
-          <div
-            class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          <a href="/docs/visual-planning-for-individuals.md"
+            >Visual planning for individuals ↗</a
           >
-            <article class="rounded-lg bg-neutral-foreground/10 p-5">
-              <h3 class="text-base font-semibold">Product makers</h3>
-              <p class="mt-3 text-sm leading-6 text-neutral-foreground/75">
-                Plan an idea from high-level goal to concrete tasks.
-              </p>
-            </article>
-            <article class="rounded-lg bg-neutral-foreground/10 p-5">
-              <h3 class="text-base font-semibold">Students and learners</h3>
-              <p class="mt-3 text-sm leading-6 text-neutral-foreground/75">
-                Turn research notes and study plans into action maps.
-              </p>
-            </article>
-            <article class="rounded-lg bg-neutral-foreground/10 p-5">
-              <h3 class="text-base font-semibold">Independent builders</h3>
-              <p class="mt-3 text-sm leading-6 text-neutral-foreground/75">
-                Keep routines, boards, and priorities connected.
-              </p>
-            </article>
-            <article class="rounded-lg bg-neutral-foreground/10 p-5">
-              <h3 class="text-base font-semibold">AI-assisted planners</h3>
-              <p class="mt-3 text-sm leading-6 text-neutral-foreground/75">
-                Use AI help without losing ownership of the plan.
-              </p>
-            </article>
-          </div>
+          <a href="/docs/what-is-majom.md">What is Majom? ↗</a>
+          <a href="/docs/majom-vs-notion.md">Majom vs Notion ↗</a>
+          <a href="/docs/majom-vs-miro.md">Majom vs Miro ↗</a>
+          <a href="/docs/majom-vs-trello.md">Majom vs Trello ↗</a>
         </div>
       </section>
-
-      <section id="compare" class="bg-card px-5 py-20 sm:px-8 lg:px-12">
-        <div class="mx-auto max-w-7xl">
-          <div class="mx-auto max-w-3xl text-center">
-            <p
-              class="text-sm font-semibold uppercase tracking-[0.18em] text-success-emphasis"
-            >
-              Comparison
-            </p>
-            <h2
-              class="mt-3 text-3xl font-semibold leading-tight text-foreground sm:text-4xl"
-            >
-              How Majom compares
-            </h2>
-            <p class="mt-4 text-base leading-7 text-secondary-foreground">
-              Majom is individual planning-first. It is not trying to be a team
-              board, a collaborative whiteboard, or a document database.
-            </p>
-          </div>
-          <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <article class="rounded-lg bg-surface-hover p-6">
-              <h3 class="text-lg font-semibold text-foreground">
-                Majom vs Trello
-              </h3>
-              <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Trello is board-first. Majom connects boards to visual planning,
-                goals, routines, and AI-assisted personal thinking.
-              </p>
-              <a
-                href="/docs/majom-vs-trello.md"
-                class="mt-4 inline-flex text-sm font-semibold text-success-emphasis hover:text-success-emphasis"
-                >Read comparison</a
-              >
-            </article>
-            <article class="rounded-lg bg-surface-hover p-6">
-              <h3 class="text-lg font-semibold text-foreground">
-                Majom vs Miro
-              </h3>
-              <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Miro is collaborative whiteboard-first. Majom is a private
-                visual planning workspace for one person's ongoing work.
-              </p>
-              <a
-                href="/docs/majom-vs-miro.md"
-                class="mt-4 inline-flex text-sm font-semibold text-success-emphasis hover:text-success-emphasis"
-                >Read comparison</a
-              >
-            </article>
-            <article class="rounded-lg bg-surface-hover p-6">
-              <h3 class="text-lg font-semibold text-foreground">
-                Majom vs Notion
-              </h3>
-              <p class="mt-3 text-sm leading-6 text-secondary-foreground">
-                Notion is document and database-first. Majom is for visual
-                reasoning across goals, tasks, boards, routines, and ideas.
-              </p>
-              <a
-                href="/docs/majom-vs-notion.md"
-                class="mt-4 inline-flex text-sm font-semibold text-success-emphasis hover:text-success-emphasis"
-                >Read comparison</a
-              >
-            </article>
-          </div>
-        </div>
+      <section class="reading" id="majom-faq">
+        <h2>Common questions</h2>
+        <details open>
+          <summary>What is Majom?</summary>
+          <p>
+            Majom is a private visual planning workspace for people who work
+            solo. It connects goals, tasks, boards, routines, and notes so the
+            next action stays visible.
+          </p>
+        </details>
+        <details>
+          <summary>Who is Majom for?</summary>
+          <p>
+            It is for individual makers, creators, students, independent
+            builders, and people who want a personal planning system instead of
+            a team-first project management tool.
+          </p>
+        </details>
+        <details>
+          <summary>How is it different from Trello, Miro, or Notion?</summary>
+          <p>
+            Trello is board-first, Miro is whiteboard-first, and Notion is
+            document/database-first. Majom is designed as a personal visual
+            planning workspace that connects canvas thinking, tasks, boards,
+            routines, and AI-assisted planning.
+          </p>
+        </details>
+        <details>
+          <summary>Is Majom built for teams?</summary>
+          <p>
+            Majom is currently positioned for individuals rather than teams. It
+            focuses on private personal planning, visual reasoning, and
+            individual execution.
+          </p>
+        </details>
+        <details>
+          <summary>What can you do with Majom?</summary>
+          <p>
+            You can plan goals, map ideas visually, break work into tasks, use
+            personal boards, track routines, and use AI assistance to clarify
+            and structure plans.
+          </p>
+        </details>
+        <details>
+          <summary>Does Majom support AI-assisted planning?</summary>
+          <p>
+            Majom includes AI-assisted planning to help individuals clarify
+            goals, decompose work, organize ideas, and improve their personal
+            planning process.
+          </p>
+        </details>
       </section>
-
-      <section id="docs" class="bg-surface-hover px-5 py-20 sm:px-8 lg:px-12">
-        <div
-          class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start"
-        >
-          <div>
-            <p
-              class="text-sm font-semibold uppercase tracking-[0.18em] text-success-emphasis"
-            >
-              Guides and comparisons
-            </p>
-            <h2
-              class="mt-3 text-3xl font-semibold leading-tight text-foreground sm:text-4xl"
-            >
-              Find the planning workflow that fits you
-            </h2>
-            <p class="mt-4 text-base leading-7 text-secondary-foreground">
-              Explore practical guides to visual planning, personal kanban,
-              privacy, and how Majom compares with other productivity tools.
-            </p>
-          </div>
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <a
-              href="/docs/what-is-majom.md"
-              class="rounded-lg bg-card p-4 text-sm font-semibold text-foreground shadow-sm ring-1 ring-ring hover:text-success-emphasis"
-              >What is Majom?</a
-            >
-            <a
-              href="/docs/visual-planning-for-individuals.md"
-              class="rounded-lg bg-card p-4 text-sm font-semibold text-foreground shadow-sm ring-1 ring-ring hover:text-success-emphasis"
-              >Visual planning for individuals</a
-            >
-            <a
-              href="/docs/personal-kanban-with-canvas.md"
-              class="rounded-lg bg-card p-4 text-sm font-semibold text-foreground shadow-sm ring-1 ring-ring hover:text-success-emphasis"
-              >Personal kanban with canvas</a
-            >
-            <a
-              href="/docs/ai-planning-workspace.md"
-              class="rounded-lg bg-card p-4 text-sm font-semibold text-foreground shadow-sm ring-1 ring-ring hover:text-success-emphasis"
-              >AI planning workspace</a
-            >
-            <a
-              href="/docs/privacy-personal-workspace.md"
-              class="rounded-lg bg-card p-4 text-sm font-semibold text-foreground shadow-sm ring-1 ring-ring hover:text-success-emphasis"
-              >Privacy and personal workspace</a
-            >
-            <a
-              href="/llms.txt"
-              class="rounded-lg bg-card p-4 text-sm font-semibold text-foreground shadow-sm ring-1 ring-ring hover:text-success-emphasis"
-              >AI-readable summary</a
-            >
-          </div>
-        </div>
+      <section class="closing">
+        <h2>What will you plan first?</h2>
+        <button data-landing-action="sign-in">Start planning →</button>
       </section>
-
-      <section id="majom-faq" class="bg-card px-5 py-20 sm:px-8 lg:px-12">
-        <div class="mx-auto max-w-4xl">
-          <div class="text-center">
-            <p
-              class="text-sm font-semibold uppercase tracking-[0.18em] text-success-emphasis"
-            >
-              FAQ
-            </p>
-            <h2
-              class="mt-3 text-3xl font-semibold leading-tight text-foreground"
-            >
-              Common questions
-            </h2>
-          </div>
-          <div class="mt-10 space-y-4">
-            <details class="rounded-lg bg-surface-hover p-6" open>
-              <summary
-                class="cursor-pointer text-lg font-semibold text-foreground"
-              >
-                What is Majom?
-              </summary>
-              <p class="mt-3 text-base leading-7 text-secondary-foreground">
-                Majom is a private visual planning workspace for people who work
-                solo. It connects goals, tasks, boards, routines, and notes so
-                the next action stays visible.
-              </p>
-            </details>
-            <details class="rounded-lg bg-surface-hover p-6">
-              <summary
-                class="cursor-pointer text-lg font-semibold text-foreground"
-              >
-                Who is Majom for?
-              </summary>
-              <p class="mt-3 text-base leading-7 text-secondary-foreground">
-                It is for individual makers, creators, students, independent
-                builders, and people who want a personal planning system instead
-                of a team-first project management tool.
-              </p>
-            </details>
-            <details class="rounded-lg bg-surface-hover p-6">
-              <summary
-                class="cursor-pointer text-lg font-semibold text-foreground"
-              >
-                How is it different from Trello, Miro, or Notion?
-              </summary>
-              <p class="mt-3 text-base leading-7 text-secondary-foreground">
-                Trello is board-first, Miro is whiteboard-first, and Notion is
-                document/database-first. Majom is designed as a personal visual
-                planning workspace that connects canvas thinking, tasks, boards,
-                routines, and AI-assisted planning.
-              </p>
-            </details>
-            <details class="rounded-lg bg-surface-hover p-6">
-              <summary
-                class="cursor-pointer text-lg font-semibold text-foreground"
-              >
-                Is Majom built for teams?
-              </summary>
-              <p class="mt-3 text-base leading-7 text-secondary-foreground">
-                Majom is currently positioned for individuals rather than teams.
-                It focuses on private personal planning, visual reasoning, and
-                individual execution.
-              </p>
-            </details>
-            <details class="rounded-lg bg-surface-hover p-6">
-              <summary
-                class="cursor-pointer text-lg font-semibold text-foreground"
-              >
-                What can you do with Majom?
-              </summary>
-              <p class="mt-3 text-base leading-7 text-secondary-foreground">
-                You can plan goals, map ideas visually, break work into tasks,
-                use personal boards, track routines, and use AI assistance to
-                clarify and structure plans.
-              </p>
-            </details>
-            <details class="rounded-lg bg-surface-hover p-6">
-              <summary
-                class="cursor-pointer text-lg font-semibold text-foreground"
-              >
-                Does Majom support AI-assisted planning?
-              </summary>
-              <p class="mt-3 text-base leading-7 text-secondary-foreground">
-                Majom includes AI-assisted planning to help individuals clarify
-                goals, decompose work, organize ideas, and improve their
-                personal planning process.
-              </p>
-            </details>
-          </div>
-          <div class="mt-10 flex justify-center">
-            <button type="button" data-landing-action="sign-in">
-              Sign in to Majom
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <footer
-        class="border-t border-border bg-surface-hover px-5 py-12 sm:px-8 lg:px-12"
-      >
-        <div
-          class="mx-auto grid max-w-7xl gap-8 text-sm text-secondary-foreground md:grid-cols-[1fr_auto] md:items-end"
-        >
-          <div>
-            <p class="text-base font-semibold text-foreground">Majom</p>
-            <p class="mt-2 max-w-md leading-6">
-              One private visual workspace for goals, tasks, boards, routines,
-              and notes.
-            </p>
-            <p class="mt-5">&copy; 2026 Majom.</p>
-          </div>
-          <nav
-            aria-label="Footer"
-            class="flex flex-wrap gap-x-6 gap-y-3 font-medium"
-          >
-            <a href="#features" class="hover:text-foreground">Features</a>
-            <a href="#compare" class="hover:text-foreground">Compare</a>
-            <a
-              href="/docs/privacy-personal-workspace.md"
-              class="hover:text-foreground"
-              >Privacy</a
-            >
-            <a href="/llms.txt" class="hover:text-foreground"
-              >Product summary</a
-            >
-          </nav>
-        </div>
+      <footer>
+        © 2026 Majom <a href="/docs/privacy-personal-workspace.md">Privacy</a
+        ><a href="/llms.txt">Product summary</a>
       </footer>
     </main>
     <noscript>

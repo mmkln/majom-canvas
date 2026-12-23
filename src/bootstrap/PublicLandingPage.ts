@@ -1,5 +1,7 @@
 import { createIconButton, createTextButton } from '../ui-lib/src/hud/index.ts';
 
+import { bindPlanDemo } from './PlanDemo.ts';
+
 type PublicLandingPageOptions = {
   onSignIn: () => void;
 };
@@ -9,7 +11,7 @@ export class PublicLandingPage {
   private readonly signInHandler: (event: Event) => void;
   private readonly menuToggleHandler: (event: Event) => void;
   private readonly menuLinkHandler: () => void;
-  private listenersBound = false;
+  private unbindDemo?: () => void;
 
   constructor(private readonly options: PublicLandingPageOptions) {
     this.root = this.resolveRoot();
@@ -48,7 +50,8 @@ export class PublicLandingPage {
   }
 
   private bindListeners(): void {
-    if (this.listenersBound) return;
+    if (this.unbindDemo) return;
+    this.unbindDemo = bindPlanDemo(this.root);
     this.getSignInTriggers().forEach((trigger) => {
       trigger.addEventListener('click', this.signInHandler);
     });
@@ -58,11 +61,11 @@ export class PublicLandingPage {
     this.getMobileMenuLinks().forEach((link) => {
       link.addEventListener('click', this.menuLinkHandler);
     });
-    this.listenersBound = true;
   }
 
   private unbindListeners(): void {
-    if (!this.listenersBound) return;
+    if (!this.unbindDemo) return;
+    this.unbindDemo();
     this.getSignInTriggers().forEach((trigger) => {
       trigger.removeEventListener('click', this.signInHandler);
     });
@@ -72,7 +75,7 @@ export class PublicLandingPage {
     this.getMobileMenuLinks().forEach((link) => {
       link.removeEventListener('click', this.menuLinkHandler);
     });
-    this.listenersBound = false;
+    this.unbindDemo = undefined;
   }
 
   private getSignInTriggers(): HTMLElement[] {
