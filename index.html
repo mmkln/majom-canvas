@@ -208,8 +208,8 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-Bb-_tMiA.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CPY70KwN.css">
+    <script type="module" crossorigin src="/assets/index-oHHmzVVD.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DBcI_9zG.css">
   </head>
   <body>
     <main
@@ -253,16 +253,16 @@
             aria-label="Interactive podcast plan"
           >
             <svg aria-hidden="true" class="branches">
-              <path />
-              <path />
+              <path pathLength="1" />
+              <path pathLength="1" />
             </svg>
             <div class="goal-position">
               <span class="hint" aria-hidden="true"
-                >start here<svg viewBox="0 0 90 55">
+                >drag me<svg viewBox="0 0 90 55">
                   <path d="M8 3 Q12 42 79 46 M65 33 L81 46 L62 52" /></svg
               ></span>
               <button class="demo-goal" aria-describedby="demo-help">
-                Launch my<br />podcast
+                Launch<br />my<br />podcast
               </button>
             </div>
             <div class="task-groups">
@@ -280,57 +280,99 @@
           </div>
         </div>
         <div class="demo-actions">
-          <span id="demo-help"
+          <span id="demo-help" class="sr-only"
             >Drag the goal or use arrow keys. Check off tasks.</span
-          ><output aria-live="polite">1 of 4 done</output
-          ><button type="button" class="reset-demo">Reset</button>
+          >
+          <button type="button" class="reset-demo">
+            <span aria-hidden="true">↺</span> Reset
+          </button>
+          <output aria-live="polite">Progress: 1 of 4 (25%)</output>
         </div>
       </section>
       <section class="story" id="how-it-works">
         <div id="features">
           <h2>From one goal to a whole project.</h2>
           <p>
-            Majom is a private visual planner for people working solo. Start
-            with a goal, group related tasks, then switch to a board to decide
-            what to do today.
+            Break a big goal into smaller parts, then turn each part into daily
+            tasks.
           </p>
           <p id="use-cases">
-            Planning a podcast? Keep episode notes beside the outline, make
-            recording a weekly routine, and ask AI to break down the next
-            episode.
+            Keep your next step in sight while you plan the whole project on one
+            private canvas.
           </p>
         </div>
-        <img
-          src="/product-overview-dark.png"
-          width="1454"
-          height="967"
-          loading="lazy"
-          alt="A zoomed-out Majom project with connected goals and groups of tasks in dark mode"
-        />
+        <div
+          class="book-map"
+          role="img"
+          aria-label="Write my book branches into outlining chapters and drafting the first two chapters"
+        >
+          <svg viewBox="0 0 600 300" aria-hidden="true">
+            <path
+              d="M151 150 C210 150 194 76 251 76 M151 150 C210 150 194 224 251 224 M340 76 C375 76 370 50 402 50 M340 76 C375 76 370 102 402 102 M340 224 C375 224 370 198 402 198 M340 224 C375 224 370 250 402 250"
+            /></svg
+          ><b>Write<br />my<br />book</b><b>Outline</b><b>Draft</b>
+          <div><span>Map chapters</span><span>Make a chapter list</span></div>
+          <div><span>Draft chapter 1</span><span>Draft chapter 2</span></div>
+        </div>
       </section>
       <section class="reading" id="docs">
         <h2>Guides</h2>
         <div class="guide-links">
-
-          <a href="/docs/privacy-personal-workspace.md"
-            >Privacy and personal workspace ↗</a
-          >
-          <a href="/docs/ai-planning-workspace.md">AI planning workspace ↗</a>
-          <a href="/docs/personal-kanban-with-canvas.md"
-            >Personal kanban with canvas ↗</a
-          >
-          <a href="/docs/visual-planning-for-individuals.md"
-            >Visual planning for individuals ↗</a
-          >
-          <a href="/docs/what-is-majom.md">What is Majom? ↗</a>
-          <a href="/docs/majom-vs-notion.md">Majom vs Notion ↗</a>
-          <a href="/docs/majom-vs-miro.md">Majom vs Miro ↗</a>
-          <a href="/docs/majom-vs-trello.md">Majom vs Trello ↗</a>
+          <details>
+            <summary>
+              <svg viewBox="0 0 210 130" aria-hidden="true">
+                <path
+                  d="M15 111L30 26L86 9L138 29L193 12L181 98L127 117L70 96Z M30 26L86 11L138 31L192 12 M86 11L70 96 M138 30L127 117 M154 48L169 61 M169 46L153 63"
+                />
+                <path stroke-dasharray="4 6" d="M39 85Q64 39 92 66T156 57" />
+                <circle cx="39" cy="85" r="4" /></svg
+              ><strong>Visual planning <span>→</span></strong
+              ><small>Turn big ideas into a visual plan you can follow.</small>
+            </summary>
+            <p>
+              Start with a goal in the center of your canvas. Add a branch for
+              each milestone. Pick one branch and write down the smallest task
+              you could finish today.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <svg viewBox="0 0 210 130" aria-hidden="true">
+                <path
+                  d="M18 18L186 13L192 109L14 113Z M17 33L187 29 M72 17L70 111 M130 15L132 110 M15 112L192 107 M30 45h29v20H30Z M30 77h28v18H30Z M85 43h32v21H85Z M144 41h31v20H144Z M36 51h16 M90 50h20 M149 48h18"
+                /></svg
+              ><strong>Personal kanban <span>→</span></strong
+              ><small>Organize your work and see what’s moving.</small>
+            </summary>
+            <p>
+              Make three columns on a board: Next, Doing and Done. Pull one task
+              into Doing. Finish it before starting another, then check how it
+              moves your goal forward.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <svg viewBox="0 0 210 130" aria-hidden="true">
+                <g transform="rotate(-10 100 65)">
+                  <rect x="46" y="12" width="117" height="101" rx="8" />
+                  <path
+                    d="M53 114L158 118Q169 118 168 106V21 M38 30h17 M38 49h17 M38 68h17 M38 87h17 M72 33l5 5 10-12 M72 55l5 5 10-12 M72 76h12v12H72Z M97 33h44 M97 55h32 M97 82h42 M177 22l13-8 M177 34h17"
+                  />
+                </g></svg
+              ><strong>Planning with AI <span>→</span></strong
+              ><small>Break down a goal and find your next move.</small>
+            </summary>
+            <p>
+              Select a goal and ask AI for three small tasks you can do this
+              week. Review the suggestions, adjust the scope and keep only the
+              steps that fit your schedule.
+            </p>
+          </details>
         </div>
       </section>
       <section class="reading" id="majom-faq">
         <h2>Common questions</h2>
-        <details open>
+        <details>
           <summary>What is Majom?</summary>
           <p>
             Majom is a private visual planning workspace for people who work
@@ -385,8 +427,23 @@
         <button data-landing-action="sign-in">Start planning →</button>
       </section>
       <footer>
-        © 2026 Majom <a href="/docs/privacy-personal-workspace.md">Privacy</a
-        ><a href="/llms.txt">Product summary</a>
+        <a class="brand" href="#majom-top"
+          ><img
+            src="/favicon-96x96.png"
+            width="36"
+            height="36"
+            alt=""
+          />Majom</a
+        >
+        <nav>
+          <a href="#how-it-works">How it works</a><a href="#docs">Guides</a
+          ><a href="#majom-faq">FAQ</a>
+        </nav>
+        <small>
+          <a href="/docs/privacy-personal-workspace.md">Privacy</a>
+          <a href="/llms.txt">Product summary</a>
+          © 2026 Majom
+        </small>
       </footer>
     </main>
     <noscript>
