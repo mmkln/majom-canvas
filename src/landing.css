@@ -44,9 +44,7 @@
     margin-right: auto;
   }
   & .brand img {
-    image-rendering: pixelated;
-    filter: drop-shadow(1px 1px 0 #161616) drop-shadow(-1px -1px 0 #161616);
-    transform: translateY(-5px);
+    height: auto;
   }
   & .wide-links {
     display: flex;

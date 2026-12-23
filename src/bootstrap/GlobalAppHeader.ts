@@ -149,7 +149,7 @@ export class GlobalAppHeader {
     brandBadge.className = GLOBAL_APP_SIDEBAR_BRAND_BADGE_CLASS;
 
     const brandIcon = document.createElement('img');
-    brandIcon.src = '/favicon.svg';
+    brandIcon.src = '/majom.svg';
     brandIcon.alt = 'Majom';
     brandIcon.width = 24;
     brandIcon.height = 24;

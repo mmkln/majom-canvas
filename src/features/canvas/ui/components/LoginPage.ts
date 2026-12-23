@@ -72,7 +72,7 @@ export class LoginPage {
     header.className = 'mb-8 flex flex-col items-center text-center';
 
     const logo = document.createElement('img');
-    logo.src = '/favicon.svg';
+    logo.src = '/majom.svg';
     logo.alt = 'Majom logo';
     logo.width = 48;
     logo.height = 48;

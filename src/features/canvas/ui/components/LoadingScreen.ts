@@ -63,7 +63,7 @@ export class LoadingScreen {
     content.setAttribute('aria-label', this.i18n.t('loading.screenAria'));
 
     const logo = document.createElement('img');
-    logo.src = '/favicon.svg';
+    logo.src = '/majom.svg';
     logo.alt = 'Majom logo';
     logo.width = 40;
     logo.height = 40;
